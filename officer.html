@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Officer Profile – The Secretariat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,700;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#316593;--bg:#f9edeb;--ink:#111;--mute:#2e3e41;--red:#c2352b;--line:#e3c6c1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cabinet Grotesk",system-ui,sans-serif;line-height:1.3;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button{font:inherit;cursor:pointer}
+.w{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,36px)}
+.bar{background:#234f78;color:#fff;font-size:11px;height:22px}.bar .w{display:flex;justify-content:space-between;align-items:center;height:22px}
+.bar a{background:#316593;padding:3px 10px;border-radius:3px}
+header{background:var(--blue);position:sticky;top:0;z-index:50}
+header .w{display:flex;align-items:center;gap:28px;height:64px}
+.lg{height:34px;width:auto;display:block}
+.search{flex:0 1 480px;margin:0 auto;position:relative}
+.search input{width:100%;border:0;border-radius:999px;height:36px;padding:0 44px 0 16px;font:500 14px "Cabinet Grotesk",sans-serif;outline:0}
+.search svg{position:absolute;right:14px;top:10px;color:var(--blue)}
+header nav{display:flex;gap:22px;align-items:center}header nav a{color:#fff;font-weight:700;font-size:13px}
+.ham{background:none;border:0;color:#fff;padding:0}
+.sec{padding:26px 0 18px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sh h2{margin:0;font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--blue)}
+.va{font-weight:800;font-size:10px;letter-spacing:.05em;color:var(--blue)}
+.arr{display:flex;gap:10px}.arr button{background:none;border:0;font-size:26px;line-height:1;color:#555;padding:0 4px}
+h3{margin:0;font-weight:500}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font:400 10px Literata,serif;color:var(--mute)}
+.by{display:flex;gap:6px;align-items:center}.more{color:var(--blue);display:inline-flex;gap:2px;align-items:center;font-weight:700}
+.acts{display:flex;gap:14px}.acts button{background:none;border:0;padding:0;color:#444;display:flex}
+.spot{display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.hero img{width:100%;aspect-ratio:1278/825;object-fit:cover;display:block}
+.hero h3{font-size:25px;margin:18px 0 10px;line-height:1.2}
+.hero p,.si p{font:400 13px/1.5 Literata,serif;color:var(--mute);margin:0}
+.side{display:flex;flex-direction:column}
+.si{display:grid;grid-template-columns:1fr 92px;gap:6px 14px;padding:0 0 18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.si:last-child{border:0}
+.si h3{font-size:15px;line-height:1.25;margin-bottom:8px}.si p{font-size:11px;line-height:1.5}
+.sth{grid-column:2;grid-row:1}.sth img,.ph{width:92px;height:92px;object-fit:cover;display:block}
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#f3c13a,#e89a2f);color:#316593;font:italic 500 12px Literata,serif;text-align:center;line-height:1}.ph b{font-style:normal;font-size:11px}
+.si .meta{grid-column:1/-1;margin-top:0}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.track::-webkit-scrollbar{display:none}
+.vcard{flex:0 0 calc((100% - 48px)/3.5);min-width:260px;scroll-snap-align:start;background:#f6e1de;border:2px solid transparent}
+
+.vcard img,.pcard img{width:100%;aspect-ratio:1278/825;object-fit:cover;display:block;background:#e6d3cf}
+.vb{padding:12px 12px 14px}.lbl{font:800 8px "Cabinet Grotesk";letter-spacing:.08em;color:var(--red);margin-bottom:6px}
+.vb h3{font-size:14px;line-height:1.3;min-height:56px}
+.sec+.sec{border-top:0}
+.nl{background:#aadbe9;padding:0;margin:14px 0}.nl.pk{background:#f2d4d4}
+.nlw{display:flex;align-items:center;gap:36px;height:98px}
+.nlt small{display:block;font:700 8px "Cabinet Grotesk";letter-spacing:.35em;margin-bottom:6px;color:#111}.nlt h2{font:500 24px Literata,serif;margin:0}
+.nl p{flex:1;margin:0;font-size:13px}
+.sb{background:#2b3a3d;color:#fff;font:800 9px "Cabinet Grotesk";letter-spacing:.12em;padding:12px 0;width:146px;text-align:center}.nl.pk .sb{background:var(--blue)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px}
+.pcard h3{font-size:14px;margin:12px 0 0;line-height:1.3;min-height:36px}.pcard .meta{margin-top:18px}
+.pcard{flex:0 0 calc((100% - 48px)/3.5);min-width:260px;scroll-snap-align:start}.g3 .pcard{flex:none;min-width:0}
+.ni{display:flex;gap:6px}.n{font:400 24px Literata,serif;color:#222;min-width:26px;line-height:1.1}
+.ni h3{font-size:14px;line-height:1.3}.ni .meta{margin-top:14px}
+.ed{background:#e8b6ad;margin:30px 0 0;padding:20px 0 30px}
+.tr{background:#ddd5d6;margin-top:30px;padding:24px 0 30px}
+.tc{flex:0 0 calc((100% - 48px)/3.5);min-width:240px;background:#fff;border:1px solid #cfc5c6;padding:14px 14px 10px;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;scroll-snap-align:start}
+.tc p{margin:0;font-size:14px;line-height:1.4}.tc a{color:var(--blue);font-weight:700;text-decoration:underline}.tcf{display:flex;justify-content:flex-end;color:#444;margin-top:12px}
+footer{padding:36px 0 18px;background:#f5dbd7;margin-top:40px}
+.fm{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.fm .lg{height:34px}
+.dl{text-align:center;font-size:10px;letter-spacing:.04em}.stores{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.store{background:#000;color:#fff;border-radius:5px;padding:4px 12px;display:flex;flex-direction:column;line-height:1.1;text-align:left}.store small{font-size:6px}.store b{font-size:12px}
+.fl{text-align:right;font-size:10px;letter-spacing:.04em}.fl div{display:flex;gap:12px;justify-content:flex-end;margin-top:8px}
+.so{width:30px;height:30px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;text-decoration:none!important}
+.fb{display:flex;justify-content:space-between;margin-top:34px;font-size:9px;color:var(--mute);gap:14px;flex-wrap:wrap}.fb span a{margin-right:12px}
+@media(max-width:1000px){.spot{grid-template-columns:1fr}.g3{grid-template-columns:repeat(2,1fr)}header nav a{display:none}.vcard,.pcard,.tc{flex-basis:70%}.nlw{flex-wrap:wrap;height:auto;padding-block:16px;gap:12px}.fm{grid-template-columns:1fr;text-align:center}.fl,.fl div{text-align:center;justify-content:center}.fm .lg{margin:auto}}
+@media(max-width:600px){.g3{grid-template-columns:1fr}.search{display:none}header .w{justify-content:space-between}.bar a{display:none}}
+
+header nav a.on{position:relative}header nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;border-bottom:2px dotted #fff}
+.pg{min-height:60vh}
+.cs{text-align:center;padding:70px 16px 90px}.cs svg{max-width:280px;height:auto}.cs p{font-size:15px;margin:26px 0 0}
+.eyebrow{font:700 10px "Cabinet Grotesk";letter-spacing:.14em;color:var(--blue);display:flex;gap:8px;align-items:center}.eyebrow::before{content:"";width:22px;border-top:2px dotted var(--blue)}
+.dark{background:#1c5f8d;color:#fff}
+em.sf{font:italic 500 1em Literata,serif;color:var(--blue)}
+.bt-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;padding:60px 0 30px}
+.bt-hero h1{font-size:clamp(32px,4.4vw,48px);line-height:1.15;margin:16px 0;font-weight:700}
+.bt-hero h1 em{font:italic 400 1em Literata,serif;color:var(--blue)}
+.bt-hero p.l{font-size:15px;line-height:1.55;max-width:420px;color:#222}
+.sbox{background:#f2d2cd;border-radius:14px;padding:22px 24px;margin-top:26px;max-width:600px}
+.chips{display:flex;gap:8px;align-items:center}.chip{border:1px solid #222;border-radius:999px;padding:4px 14px;font:700 12px "Cabinet Grotesk";background:transparent}.chip.on{background:#111;color:#fff}
+.cadre{margin-left:auto;font-size:12px;display:flex;gap:10px;align-items:center}.cadre select{border:0;border-bottom:1px solid #222;background:none;font:700 12px "Cabinet Grotesk";width:130px}
+.sfield{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:5px 5px 5px 16px;margin-top:14px;border:1px solid #e4c3be}
+.sfield input{flex:1;border:0;outline:0;font:400 13px "Cabinet Grotesk";min-width:0}.sfield button{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 20px;font-weight:700;font-size:12px}
+.try{display:flex;gap:8px;margin-top:12px;font-size:11px;align-items:center;flex-wrap:wrap}.try a{border:1px solid #d6aaa3;border-radius:999px;padding:3px 12px;background:#f8e4e1}
+.tip{font-size:11px;color:#444;margin-top:18px}
+.phone{justify-self:center;position:relative;width:min(300px,80%);aspect-ratio:300/430;border:6px solid #111;border-radius:34px;background:#f9edeb;box-shadow:0 20px 40px rgba(0,0,0,.15);transform:rotate(7deg);padding:46px 18px 0}
+.phone h4{text-align:center;margin:0 0 14px;font-size:12px}.pcrd{background:#f2d2cd;border-radius:8px;padding:12px;font-size:9px;line-height:1.5}
+.pg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.pg4 span{background:#f2d2cd;border-radius:6px;height:34px}
+.tagp{position:absolute;background:#fff;border-radius:8px;padding:7px 12px;font:700 10px "Cabinet Grotesk";box-shadow:0 6px 16px rgba(0,0,0,.12);white-space:nowrap;display:flex;gap:6px;align-items:center;z-index:2}
+.tagp::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0 0}
+.svc{background:#f5dbd7;border:1px solid #e6c4bf;border-radius:10px;padding:16px;display:flex;gap:12px;align-items:center}
+.svc b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;font-size:9px;border:1px dashed #bbb;flex:none}
+.svc strong{display:block;font-size:12px}.svc small{font-size:10px;color:#444}
+.h2{font-size:26px;font-weight:700;margin:70px 0 6px}.sub{font-size:12px;color:#333;margin:0 0 26px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#f5dbd7;border-radius:12px;padding:26px 22px}.step i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#111;color:#fff;font:700 10px sans-serif;margin-bottom:22px;font-style:normal}
+.step h4{margin:0 0 8px;font-weight:500;font-size:14px}.step p{margin:0 0 14px;font-size:11px;line-height:1.6;color:#444}.step .ex{background:#fff;border-radius:4px;padding:9px 12px;font-size:10px;color:#777}.step .ex b{color:#111}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cm{border-radius:12px;padding:26px 24px;border:1px solid #e0c3be;background:#f9edeb}.cm.app{background:#1c5f8d;color:#fff;border:0}
+.cm h4{margin:0 0 4px;font-weight:500;font-size:15px}.cm>small{font-size:10px;opacity:.7}
+.cm ul{list-style:none;margin:16px 0 0;padding:0}.cm li{display:flex;gap:10px;padding:12px 0;border-top:1px solid rgba(0,0,0,.12);font-size:11px}.cm.app li{border-color:rgba(255,255,255,.25)}
+.cm li:first-child{border-top:0}.cm li::before{content:"✓";flex:none;width:16px;height:16px;border-radius:50%;background:#111;color:#fff;font-size:9px;display:grid;place-items:center;margin-top:2px}.cm.app li::before{background:#fff;color:#1c5f8d}
+.cm li b{display:block;font-weight:700;font-size:11px}.cm li span{opacity:.75;font-size:10px}
+.pill{display:inline-block;background:#fff;color:#1c5f8d;font:800 8px "Cabinet Grotesk";letter-spacing:.1em;padding:3px 8px;border-radius:4px;margin-bottom:12px}
+.cta{background:#1c5f8d;color:#fff;border-radius:14px;padding:40px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px;margin:50px 0 0;flex-wrap:wrap}
+.cta h3{font-size:clamp(22px,3vw,30px);font-weight:500;line-height:1.2;margin:0 0 16px;max-width:520px}.cta h3 em{font:italic 400 1em Literata,serif}.cta p{font-size:12px;opacity:.9;max-width:440px;line-height:1.5;margin:0 0 22px}
+.qr{background:#fff;color:#111;border-radius:8px;padding:16px;text-align:center;font-size:10px;font-weight:700}.qr canvas,.qr img{display:block;margin:0 auto 10px;width:110px;height:110px}
+.faqw{background:#fdf3f1;padding:50px 0 40px;margin-top:70px}
+details{background:#f5dbd7;border-radius:6px;padding:15px 18px;margin-bottom:10px;max-width:820px}
+summary{font-weight:700;font-size:11px;cursor:pointer;display:flex;justify-content:space-between;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";width:18px;height:18px;border:1px solid #888;border-radius:50%;display:grid;place-items:center;font-weight:400}details[open] summary::after{content:"×"}
+details p{font-size:11px;line-height:1.7;color:#444;margin:14px 0 0}
+.disc{font-size:9px;color:#555;margin-top:30px}.disc b{display:block;color:#222}
+@media(max-width:900px){.bt-hero,.cmp,.steps,.svcs{grid-template-columns:1fr}.phone{margin:30px auto}}
+
+/* ---- match reference ---- */
+:root{--blue:#1f6699}
+.w{max-width:1600px;padding:0 max(16px,5.9vw)}
+.bar{background:#1f6699;height:48px;font-size:12px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.18)}
+.bar .w{height:47px}
+.bar a{background:#1b557f;padding:10px 22px;border-radius:5px;font-size:14px;font-weight:500}
+header{background:#1f6699}
+header .w{height:78px;gap:32px}
+.lg{height:36px}
+.search{flex:0 1 520px}.search input{height:36px;font-size:15px}
+header nav{gap:20px}header nav a{font-size:14px;font-weight:500}
+.hero img{aspect-ratio:1.43}
+.spot{grid-template-columns:1fr 1fr;gap:40px}
+.si{grid-template-columns:1fr 88px}
+.sec{padding:30px 0 20px}
+.nl{background:none;margin:14px 0}
+.nl>.w{padding:0 max(16px,5.9vw)}
+.nl .nlw{background:#aadbe9;height:118px;padding:0 50px 0 34px;max-width:none;margin:0 max(16px,5.9vw);width:auto}
+.nl.pk .nlw{background:#f2d4d4}
+.nl{border-top:1px solid #b9604f;padding-top:12px}
+.nlt{min-width:150px}.nlt h2{font-size:30px}
+.nl p{text-align:center;font-size:14px}
+.sb{width:166px;font-size:11px;padding:14px 0}
+.tr{margin-inline:10px}
+footer .fm{padding-top:6px}
+@media(max-width:1000px){.nl .nlw{padding:16px 20px}}
+
+/* ---- sizing pass 2 ---- */
+.meta{font-size:11px}
+.hero .meta{margin-top:34px}.hero h3{font-size:26px}.hero p{font-size:14px}
+.si h3{font-size:16px}.si p{font-size:12px}.si .meta{margin-top:2px}
+.sec{padding:40px 0 30px}
+.sh{margin-bottom:18px}.sh h2{font-size:13px}.va{font-size:11px}
+.vb h3{font-size:15.5px;min-height:62px}.vb{padding:14px 14px 16px}.lbl{font-size:9px}
+.nl{margin:20px 0}
+.g3{gap:40px 24px}
+.pcard h3{font-size:16px;min-height:42px;margin-top:14px}.pcard .meta{margin-top:30px}
+.ni h3{font-size:18px}.n{font-size:30px;min-width:32px}.ni .meta{margin-top:18px}
+.ed{padding:44px 0 56px;margin-top:40px}
+.tr{padding:36px 0 44px;margin-top:40px}
+.tc{min-height:190px;padding:18px 18px 12px}.tc p{font-size:16px}
+footer{padding:46px 0 26px}.fb{font-size:10px;margin-top:40px}.dl,.fl{font-size:12px}
+
+/* ---- sizing pass 3 ---- */
+.g3.num{gap:18px 24px}.ni .meta{margin-top:12px}
+.ed{margin-top:0}
+.tr{margin-top:20px;padding:30px 0 34px}.tc{min-height:170px}
+footer{margin-top:0}
+.sec.bz{padding-bottom:10px}
+
+header nav a{white-space:nowrap}.osearch{flex:0 1 640px;display:flex;align-items:center;gap:0;background:#fff;border:2px solid #e6b5ac;border-radius:999px;height:44px;padding:0 18px 0 0;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.osearch select{border:0;background:none;font:700 13px "Cabinet Grotesk",sans-serif;height:100%;outline:0;padding:0 8px 0 18px;cursor:pointer}
+.osearch .svc-s{width:78px;border-right:1px solid #ddd;padding-right:0}.osearch .cad-s{width:150px;font-weight:500;border-right:1px solid #ddd;padding-left:14px;margin-right:14px}
+.osearch input{position:static!important;flex:1;border:0;outline:0;height:100%;padding:0 0 0 12px!important;font:400 15px "Cabinet Grotesk",sans-serif;border-radius:0;min-width:0;background:none}
+.osearch svg{position:static!important;order:0;flex:none}
+.of{display:grid;grid-template-columns:278px 1fr;gap:42px;max-width:980px;margin:0 auto;padding:30px 0 70px;align-items:start}
+.pc{background:#f5dbd7;border-radius:16px;padding:40px 18px 30px;text-align:center;position:sticky;top:100px}
+.av{width:84px;height:84px;border-radius:50%;border:1.5px dashed #c98d86;margin:0 auto 22px;display:grid;place-items:center;color:#1f6699}
+.pc h1{font-size:23px;font-weight:700;margin:0 0 12px}.pc .sv{font-size:13px;white-space:nowrap;font-weight:700;padding-bottom:20px;border-bottom:1px solid #e5b9b3;margin-bottom:22px}.pc .sv i{font-style:normal;margin:0 6px;font-weight:400}.pc .role{font-size:14px;color:#444;margin:0}
+.ph2{display:flex;align-items:center;gap:14px;font-size:20px;font-weight:500;margin:0 0 20px}.ph2 span{width:28px;height:28px;border:1px dashed #c98d86;border-radius:50%;display:grid;place-items:center;flex:none}
+.blk{background:#f6e1de;border-radius:14px;padding:26px 28px;margin-bottom:34px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px}
+.fg small,.blk small{display:block;font-size:12px;color:#555;margin-bottom:6px}.fg b,.blk b{font-size:16px;font-weight:700}
+.crow{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.crow h4{margin:0;font-size:19px;font-weight:700}
+.cur{background:#1d1d1d;color:#fff;border-radius:999px;font:700 13px "Cabinet Grotesk";padding:9px 16px}
+.dis{text-align:center;font-size:12px;color:#444;padding:20px 16px 0}.dis a{text-decoration:underline;color:#222}
+@media(max-width:900px){.of{grid-template-columns:1fr}.pc{position:static}.osearch .cad-s{display:none}.fg{grid-template-columns:1fr}}
+@media(max-width:600px){.osearch{display:flex!important;flex:1}}
+.search input{height:44px!important}.search svg{top:14px!important}.osearch{height:44px!important}.osearch input{height:100%!important}
+.osearch{border:0!important;box-shadow:none!important;outline:0}
+.osearch select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23222' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center;padding-right:44px!important}.osearch .svc-s{width:96px!important;background-position:right 16px center}.osearch .cad-s{width:170px!important}
+header .search,header .osearch{flex:0 1 560px!important;width:560px;max-width:100%;margin-left:auto;margin-right:auto}
+
+/* ===== exact values measured from live thesecretariat.in/home ===== */
+:root{--blue:#1b6698;--maroon:#93402f;--ink:#000;--mute:#2e3e41}
+.w{padding-inline:max(16px,calc(9.09vw - 47px))}
+.bar{height:56px;background:#1b6698;color:#f9edeb;font:700 12px/15px "Cabinet Grotesk",sans-serif}.bar .w{height:55px}
+.bar a{background:rgba(46,62,65,.3);color:#fff;font:500 16px/36px "Cabinet Grotesk",sans-serif;height:36px;padding:0 24px;border-radius:4px}
+header{background:#1b6698}header .w{height:91px}
+header nav a{font:500 14px/20px "Cabinet Grotesk",sans-serif;color:#f9edeb}
+header .search,header .osearch{flex:0 1 600px!important;width:600px}
+.search input{font:400 18px "Cabinet Grotesk",sans-serif;color:#2e3e41}
+.sh h2,.bt-hero .eyebrow{font:800 20px/24px "Cabinet Grotesk",sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#93402f}
+.va{font:600 14px/20px "Cabinet Grotesk",sans-serif;color:#1b6698;letter-spacing:0}
+.meta{font:400 12px/20px Literata,serif;color:#2e3e41}
+.hero img{aspect-ratio:1278/825}.hero h3{font:500 32px/38px "Cabinet Grotesk",sans-serif;margin:20px 0 14px}
+.hero p{font:400 18px/24px Literata,serif;color:#2e3e41}.hero .meta{margin-top:26px}
+.spot{grid-template-columns:1fr 1fr;gap:40px}
+.si{grid-template-columns:1fr 100px}.si h3{font:500 20px/26px "Cabinet Grotesk",sans-serif;margin-bottom:8px}.si p{font:400 14px/20px Literata,serif;color:#2e3e41}
+.sth img,.ph{width:100px;height:100px}
+.vcard{background:#f4dcd7}.vb h3{font:500 20px/26px "Cabinet Grotesk",sans-serif;min-height:0}.lbl{font:800 11px "Cabinet Grotesk";letter-spacing:.1em;color:#c2352b}
+.nl .nlw{height:140px}.nl .nlw{background:#afdfe8}.nl.pk .nlw{background:#eecfcf;height:140px}
+.nlt small{font:700 14px/20px "Cabinet Grotesk";letter-spacing:5px;color:#000;margin-bottom:6px}.nlt h2{font:500 36px/40px Literata,serif}
+.nl p{font:400 16px "Cabinet Grotesk",sans-serif;color:#2e3e41}
+.pcard h3{font:500 22px/28px "Cabinet Grotesk",sans-serif;min-height:0}
+.ni h3{font:500 22px/28px "Cabinet Grotesk",sans-serif}.n{font:400 40px/40px "Cabinet Grotesk",sans-serif;color:#2e3e41;min-width:50px}
+.ed{background:#e8b8af}.tr{background:#d9c9c9}.tc{background:#fff}.tc p{font:400 13px/19.5px "Cabinet Grotesk",sans-serif}
+footer{background:#f4dcd7}.dl,.fl{font:400 18px/24px "Cabinet Grotesk",sans-serif;letter-spacing:0;color:#000}
+.fb{font:500 12px/15px "Cabinet Grotesk",sans-serif;color:#2e3e41}.fb span:first-child a{font-size:14px;line-height:20px}
+/* bureautrack/policytrack/officer content in same scale */
+.bsv h3,.bsv .h3{font:500 22px/28px "Cabinet Grotesk",sans-serif}.bp{font:400 14px/20px Literata,serif;color:#2e3e41}
+.bsv{background:#f4dcd7}.bsub{font:400 18px/24px Literata,serif;color:#2e3e41}
+.bt{font:500 36px/40px Literata,serif}.cl li b{font:500 20px/26px "Cabinet Grotesk",sans-serif}.cl li span{font:400 14px/20px Literata,serif;color:#2e3e41}
+.band.pk2{background:#eecfcf}.band.bl2{background:#afdfe8}.nlk{font:700 14px/20px "Cabinet Grotesk";letter-spacing:5px}
+.bt-hero h1{font:500 32px/38px "Cabinet Grotesk",sans-serif}.bt-hero h1 em{font:500 32px/38px Literata,serif;color:#1b6698}
+.bt-hero p.l{font:400 18px/24px Literata,serif;color:#2e3e41}
+.sbox{background:#eecfcf}.bfaq{background:#e8b8af}.bfaq summary{font:500 22px/28px "Cabinet Grotesk",sans-serif}.bfaq details p{font:400 14px/20px Literata,serif;color:#2e3e41}
+.chipline,.try,.tip{font-family:Literata,serif;color:#2e3e41}
+.of .blk,.pc{background:#f4dcd7}.ph2{font:500 22px/28px "Cabinet Grotesk",sans-serif}.fg small,.blk small{font:400 14px/20px Literata,serif;color:#2e3e41}.fg b,.blk b{font:500 20px/26px "Cabinet Grotesk",sans-serif}
+.pc h1{font:500 32px/38px "Cabinet Grotesk",sans-serif}
+.spot{grid-template-columns:1.03fr 1fr}.sh{margin-bottom:15px}main>.sec:first-child{padding-top:34px}.vcard,.tc{flex-basis:calc((100% - 60px)/3.35)}.track{gap:20px}
+header nav a{white-space:nowrap}
+
+/* ---- footer exactly as live ---- */
+footer{background:#f4dcd7;padding:0;margin-top:0}
+footer .fw{max-width:none;padding:0 72px}
+footer .fm{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:32px 0 30px;border-bottom:1px solid #555;gap:20px}
+footer .fm>a:first-child{display:block;padding-top:16px;padding-left:11px}
+footer .lg{height:40px;width:auto}
+footer .dl{text-align:center;font:400 18px/24px "Cabinet Grotesk",sans-serif;letter-spacing:0;color:#000;text-transform:uppercase}
+footer .stores{display:flex;gap:16px;justify-content:center;margin-top:10px}
+footer .stb{display:block;line-height:0}
+footer .fl{text-align:right;font:400 18px/24px "Cabinet Grotesk",sans-serif;letter-spacing:0;color:#000;padding-top:5px;text-transform:uppercase}
+footer .fl div{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+footer .so{width:30px;height:30px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}
+footer .so svg{width:20px;height:20px}
+footer .fb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:0;padding:30px 0 28px;font:500 12px/15px "Cabinet Grotesk",sans-serif;color:#2e3e41}
+footer .fb span:first-child{justify-self:start;font-size:14px;line-height:20px}footer .fb span:first-child a{margin-right:15px}
+footer .fb span:nth-child(2){justify-self:center}footer .fb span:nth-child(2) a{margin:0 3px}
+footer .fb span:last-child{justify-self:end}
+footer .fb a{color:#2e3e41}
+@media(max-width:900px){footer .fm,footer .fb{grid-template-columns:1fr;text-align:center}footer .fl,footer .fl div,footer .fb span{justify-self:center!important;text-align:center;justify-content:center}footer .fw{padding:0 16px}footer .fm>a:first-child{padding:0}}
+footer .stores,footer .stb{text-transform:none;letter-spacing:0}
+
+/* ---- loading skeleton (same pattern as live site: grey bars + progress shimmer) ---- */
+main{position:relative}
+#skel{position:absolute;inset:0;z-index:40;background:#f9edeb;overflow:hidden;transition:opacity .35s ease}
+#skel.out{opacity:0;pointer-events:none}
+#skel .w{padding-top:34px}
+#skel .sk{position:relative;overflow:hidden;display:block;background:rgba(0,0,0,.09);border-radius:4px;height:20px;margin-bottom:10px;width:100%}
+#skel .sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background-image:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.6),rgba(255,255,255,0));animation:skp 2s ease-in-out infinite}
+@keyframes skp{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+#skel .row{display:grid;gap:24px;margin-bottom:34px}
+#skel .r2{grid-template-columns:1.03fr 1fr}#skel .r3{grid-template-columns:repeat(3,1fr)}#skel .r4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:800px){#skel .r2,#skel .r3,#skel .r4{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#skel .sk::after{animation:none}}
+
+/* ---- section lines like live ---- */
+.bsec,.bsec2{border-top:2px solid #93402f!important}
+.bar{border-bottom:1px solid rgba(175,223,232,.2)}
+
+/* header search: smaller text so the placeholder fits */
+.osearch input{font:400 14px "Cabinet Grotesk",sans-serif!important;color:#2e3e41}
+.osearch input::placeholder{color:#2e3e41;opacity:.65}
+.osearch .svc-s{width:84px!important}.osearch .cad-s{width:118px!important;margin-right:8px!important}
+.osearch select{font-size:13px}
+
+/* ---- footer: pixel values measured from live site ---- */
+footer .fm{padding:30px 12px 31px!important}
+footer .fm>a:first-child{padding:18px 0 0 0!important}
+footer .lg{width:150px!important;height:auto!important}
+footer .stores{margin-top:8px!important}
+footer .fl{padding-top:5px!important}
+footer .fb{align-items:start!important;padding:29px 0 31px!important}
+footer .fb span:nth-child(2),footer .fb span:last-child{line-height:15px}
+footer{padding:0!important}
+@media(max-width:900px){footer .fm{padding:30px 0 28px!important}footer .fm>a:first-child{padding:0!important}footer .lg{width:150px!important;margin:auto}}
+footer .lg{width:150px!important;height:auto!important}
+footer .lg{width:150px!important;height:37px!important}
+</style></head><body><div class="bar"><div class="w"><span id="d">Tue, Dec 01, 2026</span><a href="#">Subscribe to TS</a></div></div><header><div class="w"><a href="index.html" aria-label="The Secretariat"><svg class="lg" width="512" height="138" viewBox="0 0 512 138" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#hclip0_1300_401)">
+<path d="M54.8466 78.8258C52.0905 67.7037 45.7038 61.5063 39.5151 61.5063C33.9205 61.5063 29.7781 64.5637 29.7781 71.6369C29.7781 79.5034 36.858 82.9574 43.8389 86.494C51.4964 90.2289 60.2596 94.2778 60.2596 106.672C60.2596 116.423 55.1436 127.049 36.5775 127.049C30.7848 127.049 23.1108 126.256 17.7968 121.629L16.328 104.508H18.3744C22.0051 116.423 29.2831 124.488 36.561 124.488C45.2087 124.488 46.8755 118.687 46.8755 114.06C46.8755 107.565 43.1458 103.929 34.5971 99.5993C26.4445 95.4677 17.4007 91.5345 17.4007 78.644C17.4007 67.0261 24.2826 58.9613 40.0102 58.9613C44.5321 58.9613 51.711 60.0355 56.8105 63.192V78.8423H54.8466V78.8258Z" fill="#F9EDEB"/>
+<path d="M82.9533 101.266C82.9533 112.388 86.0064 120.353 94.9511 120.353C100.546 120.353 104.886 118.882 108.517 111.297L110.184 112.09C106.949 120.948 101.14 126.65 90.0332 126.65C72.6387 126.749 68.0178 115.429 68.0178 102.736C68.0178 90.0443 73.6124 78.9221 90.4292 78.9221C108.517 78.9221 110.58 90.8375 110.58 97.7124C110.58 100.869 108.814 101.266 105.464 101.266H82.9533V101.266ZM93.3668 98.6048C95.2317 98.6048 96.1229 98.3074 96.1229 95.845C96.1229 88.6561 95.1492 81.4672 89.9341 81.4672C84.7191 81.4672 82.9533 90.3252 82.9533 98.5883H93.3668V98.6048Z" fill="#F9EDEB"/>
+<path d="M159.71 111.694C156.756 122.518 148.801 126.551 139.361 126.551C126.093 126.551 118.039 118.783 118.039 103.232C118.039 87.681 126.687 78.9221 141.622 78.9221C149.676 78.9221 159.017 82.3596 159.017 89.251C159.017 93.3826 154.297 95.1509 150.963 95.1509C148.405 95.1509 146.639 94.0601 146.243 91.6969C145.071 84.9046 144.081 81.4672 140.153 81.4672C136.226 81.4672 132.975 88.1603 132.975 100.274C132.975 116.023 139.361 120.353 144.675 120.353C149.395 120.353 154.61 118.883 158.142 110.999L159.71 111.694V111.694Z" fill="#F9EDEB"/>
+<path d="M183.495 118.784C183.495 122.618 183.99 122.816 190.971 123.213V125.477H163.642V123.213C168.659 122.915 169.137 122.618 169.137 118.784V89.0529C169.137 85.4172 168.444 84.6239 167.174 84.3264L164.219 83.9298V81.7649L182.01 79.005L183.083 88.458C188.677 82.0623 191.433 78.9224 195.46 78.9224C199.487 78.9224 202.144 81.3848 202.144 85.7146C202.144 89.2678 199.487 93.8786 195.262 93.8786C193.397 93.8786 192.308 93.0853 191.037 92.1103C188.974 90.4411 187.588 89.4496 186.218 89.4496C184.056 89.4496 183.462 91.5153 183.462 96.0435V118.784H183.495Z" fill="#F9EDEB"/>
+<path d="M221.727 101.266C221.727 112.388 224.78 120.353 233.725 120.353C239.319 120.353 243.643 118.882 247.29 111.297L248.957 112.09C245.723 120.948 239.913 126.65 228.807 126.65C211.412 126.749 206.791 115.429 206.791 102.736C206.791 90.0443 212.386 78.9221 229.203 78.9221C247.29 78.9221 249.353 90.8375 249.353 97.7124C249.353 100.869 247.587 101.266 244.237 101.266H221.727V101.266ZM232.14 98.6048C234.005 98.6048 234.896 98.3074 234.896 95.845C234.896 88.6561 233.906 81.4672 228.708 81.4672C223.509 81.4672 221.727 90.3252 221.727 98.5883H232.14V98.6048Z" fill="#F9EDEB"/>
+<path d="M273.517 83.5517V112.489C273.517 118.091 275.382 120.851 278.732 120.851C280.696 120.851 282.263 120.356 283.452 119.86L284.046 121.529C278.336 125.66 273.137 126.652 269.605 126.652C264.39 126.652 259.274 123.413 259.274 114.538V83.5352H254.059V80.0812H259.77L268.219 68.4633H273.533V80.0812H282.577V83.5352H273.533L273.517 83.5517Z" fill="#F9EDEB"/>
+<path d="M328.447 115.149C328.447 120.471 329.339 121.545 330.807 122.239C331.897 122.636 333.167 122.636 334.356 122.636L334.257 124.107C331.104 125.875 327.177 126.668 322.259 126.668C317.341 126.668 315.377 123.809 314.585 120.768C311.251 122.933 307.703 126.668 301.811 126.668C292.371 126.668 288.245 120.074 288.245 113.084C288.245 107.762 290.407 103.73 297.982 101.763C304.468 100.193 312.043 98.0283 314.288 95.665V89.5669C314.288 84.0471 312.126 81.4856 308.693 81.4856C305.557 81.4856 302.801 83.4522 300.639 92.9052C300.144 95.3676 298.577 96.1443 296.514 96.1443C294.055 96.1443 289.632 94.7726 289.632 90.4262C289.632 85.4023 296.316 78.9075 310.079 78.9075C326.682 78.9075 328.464 86.9723 328.464 92.6903V115.133L328.447 115.149ZM314.288 98.4249C312.027 99.4 308.974 100.986 306.333 102.656C303.775 104.226 302.801 106.391 302.801 110.72C302.801 116.521 305.161 121.148 309.485 121.148C311.251 121.148 314.304 119.959 314.304 115.249V98.4249H314.288Z" fill="#F9EDEB"/>
+<path d="M358.142 118.784C358.142 122.618 358.637 122.816 365.618 123.213V125.477H338.289V123.213C343.306 122.915 343.784 122.618 343.784 118.784V89.0529C343.784 85.4172 343.091 84.6239 341.82 84.3264L338.866 83.9298V81.7649L356.657 79.005L357.729 88.458C363.324 82.0623 366.08 78.9224 370.107 78.9224C374.134 78.9224 376.791 81.3848 376.791 85.7146C376.791 89.2678 374.134 93.8786 369.909 93.8786C368.044 93.8786 366.955 93.0853 365.684 92.1103C363.621 90.4411 362.235 89.4496 360.865 89.4496C358.703 89.4496 358.109 91.5153 358.109 96.0435V118.784H358.142Z" fill="#F9EDEB"/>
+<path d="M386.052 89.0697C386.052 85.3347 385.359 84.6406 384.089 84.3432L381.233 83.9465V81.7816L399.915 79.0217L400.41 79.3192V118.784C400.41 122.519 400.806 122.915 405.823 123.213V125.477H380.656V123.213C385.376 123.015 386.069 122.519 386.069 118.784V89.0531L386.052 89.0697Z" fill="#F9EDEB"/>
+<path d="M451.506 115.149C451.506 120.471 452.397 121.545 453.866 122.239C454.939 122.636 456.226 122.636 457.398 122.636L457.299 124.107C454.147 125.875 450.219 126.668 445.301 126.668C440.383 126.668 438.419 123.809 437.643 120.768C434.31 122.933 430.762 126.668 424.87 126.668C415.43 126.668 411.304 120.074 411.304 113.084C411.304 107.762 413.466 103.73 421.041 101.763C427.527 100.193 435.102 98.0283 437.363 95.665V89.5669C437.363 84.0471 435.201 81.4856 431.768 81.4856C428.616 81.4856 425.877 83.4522 423.715 92.9052C423.22 95.3676 421.652 96.1443 419.589 96.1443C417.13 96.1443 412.707 94.7726 412.707 90.4262C412.707 85.4023 419.391 78.9075 433.155 78.9075C449.773 78.9075 451.539 86.9723 451.539 92.6903V115.133L451.506 115.149ZM437.346 98.4249C435.085 99.4 432.032 100.986 429.392 102.656C426.834 104.226 425.86 106.391 425.86 110.72C425.86 116.521 428.22 121.148 432.544 121.148C434.31 121.148 437.363 119.959 437.363 115.249V98.4249H437.346Z" fill="#F9EDEB"/>
+<path d="M480.397 83.5514V112.489C480.397 118.091 482.261 120.851 485.612 120.851C487.575 120.851 489.143 120.355 490.332 119.86L490.926 121.529C485.216 125.66 480.017 126.652 476.485 126.652C471.27 126.652 466.154 123.413 466.154 114.538V83.5349H460.939V80.0809H466.649L475.099 68.463H480.413V80.0809H489.457V83.5349H480.413L480.397 83.5514Z" fill="#F9EDEB"/>
+<path d="M327.775 31.7958L321.405 57.8577C320.927 59.6756 321.009 61.1629 322.346 61.1629C324.392 61.1629 328.403 56.4364 330.135 53.5278L332.099 55.0978C329.112 60.7663 324.161 65.8068 318.022 65.8068C314.325 65.8068 313.071 62.6503 314.177 58.2543L320.778 31.7958H314.639L315.497 28.5732H321.554L323.204 21.8801L330.119 17.8643L331.225 18.4923L328.469 28.5732H337.347L336.489 31.7958H327.759H327.775Z" fill="#F9EDEB"/>
+<path d="M377.316 55.1C374.725 60.8511 370.318 65.809 364.889 65.809C360.4 65.809 359.146 62.5038 360.565 57.4633L366.456 37.2352C367.315 34.2439 366.456 32.1947 364.179 32.1947C358.122 32.1947 351.207 43.2177 348.93 49.2002C347.115 53.844 345.778 57.3145 343.748 64.867L336.833 65.7264L347.445 18.0152C348.072 15.1727 347.841 14.71 346.025 14.4786L341.85 13.9332L342.329 11.884L356.158 10L356.555 10.3966L348.534 43.2342H348.765C353.32 34.5745 361.027 27.65 368.024 27.65C373.998 27.65 375.187 32.6905 373.371 38.673L367.628 57.3311C366.919 59.6943 366.836 61.2643 368.173 61.2643C370.219 61.2643 373.602 56.1412 374.939 53.4639L377.299 55.1165L377.316 55.1Z" fill="#F9EDEB"/>
+<path d="M410.728 55.0109C405.612 63.4393 398.928 65.8025 392.723 65.8025C387.92 65.8025 381.633 63.8359 381.633 53.5236C381.633 47.3758 383.91 40.6827 387.772 35.8075C391.865 30.767 397.212 27.6105 403.961 27.6105C410.101 27.6105 413.005 31.2297 413.005 35.3282C413.005 45.7232 397.129 48.5492 389.571 49.4251C389.488 49.9704 389.488 51.557 389.488 51.9536C389.488 57.6221 391.056 61.7867 396.007 61.7867C401.585 61.7867 405.76 57.2915 408.665 53.3583L410.711 55.0109H410.728ZM406.008 34.7828C406.008 32.2709 404.589 30.5356 402.08 30.5356C396.337 30.5356 390.99 37.3775 389.818 46.5991C399.341 45.1778 406.008 41.79 406.008 34.7828Z" fill="#F9EDEB"/>
+</g>
+<defs>
+<clipPath id="hclip0_1300_401">
+<rect width="492" height="117.016" fill="white" transform="translate(10 10)"/>
+</clipPath>
+</defs>
+</svg>
+</a>
+<form class="search osearch" onsubmit="return false"><select class="svc-s" aria-label="Service"><option>IRS</option><option>IAS</option><option>IPS</option></select><select class="cad-s" aria-label="Cadre"><option disabled>Cadre</option><option>Gujarat</option><option selected>All</option><option>Andaman &amp; Nicobar</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli</option><option>Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu &amp; Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Pondicherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Tripura</option><option>Uttarakhand</option><option>Uttar Pradesh</option><option>West Bengal</option><option>Telangana</option></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5 5"/></svg><input placeholder="Search IRS officers by name, department or batch" aria-label="Search"></form>
+<nav><a href="deep-dive.html">Deep Dive</a><a href="bureautrack.html" class="on">Bureautrack</a><a href="policytrack.html">Policytrack</a><button class="ham" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></nav></div></header><main class="pg"><script>(function(){var m=document.querySelector("main");if(!m)return;var home=/(^|\/)(index\.html)?$/.test(location.pathname)||/index\.html$/.test(location.pathname);
+function b(h,w,c){return '<span class="sk" style="height:'+h+'px'+(w?';width:'+w:'')+'"></span>'}
+function col(h,n){var s='';for(var i=0;i<(n||1);i++)s+=b(h);return s}
+var h='<div class="w">'+b(35,'160px');
+if(home){h+='<div class="row r2"><div>'+b(400)+b(70)+b(20,'60%')+'</div><div>'+col(150,3)+'</div></div>'+b(35,'140px')+'<div class="row r4"><div>'+b(250)+b(70)+'</div><div>'+b(250)+b(70)+'</div><div>'+b(250)+b(70)+'</div><div>'+b(250)+b(70)+'</div></div>'+b(35,'180px')+'<div class="row r3"><div>'+b(250)+b(70)+'</div><div>'+b(250)+b(70)+'</div><div>'+b(250)+b(70)+'</div></div>'}
+else{h+=b(70,'60%')+b(20,'45%')+'<div class="row r2"><div>'+b(250)+'</div><div>'+b(400)+'</div></div>'+'<div class="row r3"><div>'+b(150)+'</div><div>'+b(150)+'</div><div>'+b(150)+'</div></div>'}
+h+='</div>';
+var s=document.createElement("div");s.id="skel";s.setAttribute("aria-hidden","true");s.innerHTML=h;m.insertBefore(s,m.firstChild);
+var t0=Date.now(),done=false;function hide(){if(done)return;done=true;var wait=Math.max(0,900-(Date.now()-t0));setTimeout(function(){s.classList.add("out");setTimeout(function(){s.remove()},400)},wait)}
+if(document.readyState==="complete")hide();else window.addEventListener("load",hide);setTimeout(hide,6000)})();</script><div class="w"><div class="of"><aside class="pc"><div class="av"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.2"/><path d="M5.5 18.5c1.5-3 4-4 6.5-4s5 1 6.5 4"/></svg></div>
+<h1>Mohan Kumar Singh</h1><div class="sv">IRS<i>|</i>Customs &amp; Indirect Taxes<i>|</i>1989</div><p class="role">Member, CBIC, Delhi</p></aside>
+<div><div class="ph2"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="13" rx="2"/><path d="M9 6V4h6v2M8 12h3M8 15h5"/></svg></span>Personal Information</div>
+<div class="blk"><div class="fg"><div><small>Branch</small><b>Customs &amp; Indirect Taxes</b></div><div><small>Batch</small><b>1989</b></div><div><small>Date of Birth</small><b>XX/XX/1967</b></div><div><small>Source of Recruitment</small><b>Direct Recruit</b></div></div></div>
+<div class="ph2"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>Education</div>
+<div class="blk"><small>Qualification</small><b>B.E., M.Tech</b></div>
+<div class="ph2"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V5h6v3"/></svg></span>Career Details</div>
+<div class="blk"><div class="crow"><h4>Dec 2024</h4><span class="cur">Current Role</span></div><small>Designation</small><b>Member</b><div style="height:20px"></div><small>Ministry, Department, Location</small><b>CBIC, Delhi</b></div></div></div>
+<div class="dis"><a href="#">Data source and disclaimer</a><br>Discrepancies in data from Government sources are possible. Please send feedback to our verification team to update any information.</div></div></main><footer><div class="fw"><div class="fm"><a href="index.html" aria-label="The Secretariat"><svg class="lg" width="512" height="138" viewBox="16.3 10 474.6 117" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#fclip0_1300_401)">
+<path d="M54.8466 78.8258C52.0905 67.7037 45.7038 61.5063 39.5151 61.5063C33.9205 61.5063 29.7781 64.5637 29.7781 71.6369C29.7781 79.5034 36.858 82.9574 43.8389 86.494C51.4964 90.2289 60.2596 94.2778 60.2596 106.672C60.2596 116.423 55.1436 127.049 36.5775 127.049C30.7848 127.049 23.1108 126.256 17.7968 121.629L16.328 104.508H18.3744C22.0051 116.423 29.2831 124.488 36.561 124.488C45.2087 124.488 46.8755 118.687 46.8755 114.06C46.8755 107.565 43.1458 103.929 34.5971 99.5993C26.4445 95.4677 17.4007 91.5345 17.4007 78.644C17.4007 67.0261 24.2826 58.9613 40.0102 58.9613C44.5321 58.9613 51.711 60.0355 56.8105 63.192V78.8423H54.8466V78.8258Z" fill="#2a6798"/>
+<path d="M82.9533 101.266C82.9533 112.388 86.0064 120.353 94.9511 120.353C100.546 120.353 104.886 118.882 108.517 111.297L110.184 112.09C106.949 120.948 101.14 126.65 90.0332 126.65C72.6387 126.749 68.0178 115.429 68.0178 102.736C68.0178 90.0443 73.6124 78.9221 90.4292 78.9221C108.517 78.9221 110.58 90.8375 110.58 97.7124C110.58 100.869 108.814 101.266 105.464 101.266H82.9533V101.266ZM93.3668 98.6048C95.2317 98.6048 96.1229 98.3074 96.1229 95.845C96.1229 88.6561 95.1492 81.4672 89.9341 81.4672C84.7191 81.4672 82.9533 90.3252 82.9533 98.5883H93.3668V98.6048Z" fill="#2a6798"/>
+<path d="M159.71 111.694C156.756 122.518 148.801 126.551 139.361 126.551C126.093 126.551 118.039 118.783 118.039 103.232C118.039 87.681 126.687 78.9221 141.622 78.9221C149.676 78.9221 159.017 82.3596 159.017 89.251C159.017 93.3826 154.297 95.1509 150.963 95.1509C148.405 95.1509 146.639 94.0601 146.243 91.6969C145.071 84.9046 144.081 81.4672 140.153 81.4672C136.226 81.4672 132.975 88.1603 132.975 100.274C132.975 116.023 139.361 120.353 144.675 120.353C149.395 120.353 154.61 118.883 158.142 110.999L159.71 111.694V111.694Z" fill="#2a6798"/>
+<path d="M183.495 118.784C183.495 122.618 183.99 122.816 190.971 123.213V125.477H163.642V123.213C168.659 122.915 169.137 122.618 169.137 118.784V89.0529C169.137 85.4172 168.444 84.6239 167.174 84.3264L164.219 83.9298V81.7649L182.01 79.005L183.083 88.458C188.677 82.0623 191.433 78.9224 195.46 78.9224C199.487 78.9224 202.144 81.3848 202.144 85.7146C202.144 89.2678 199.487 93.8786 195.262 93.8786C193.397 93.8786 192.308 93.0853 191.037 92.1103C188.974 90.4411 187.588 89.4496 186.218 89.4496C184.056 89.4496 183.462 91.5153 183.462 96.0435V118.784H183.495Z" fill="#2a6798"/>
+<path d="M221.727 101.266C221.727 112.388 224.78 120.353 233.725 120.353C239.319 120.353 243.643 118.882 247.29 111.297L248.957 112.09C245.723 120.948 239.913 126.65 228.807 126.65C211.412 126.749 206.791 115.429 206.791 102.736C206.791 90.0443 212.386 78.9221 229.203 78.9221C247.29 78.9221 249.353 90.8375 249.353 97.7124C249.353 100.869 247.587 101.266 244.237 101.266H221.727V101.266ZM232.14 98.6048C234.005 98.6048 234.896 98.3074 234.896 95.845C234.896 88.6561 233.906 81.4672 228.708 81.4672C223.509 81.4672 221.727 90.3252 221.727 98.5883H232.14V98.6048Z" fill="#2a6798"/>
+<path d="M273.517 83.5517V112.489C273.517 118.091 275.382 120.851 278.732 120.851C280.696 120.851 282.263 120.356 283.452 119.86L284.046 121.529C278.336 125.66 273.137 126.652 269.605 126.652C264.39 126.652 259.274 123.413 259.274 114.538V83.5352H254.059V80.0812H259.77L268.219 68.4633H273.533V80.0812H282.577V83.5352H273.533L273.517 83.5517Z" fill="#2a6798"/>
+<path d="M328.447 115.149C328.447 120.471 329.339 121.545 330.807 122.239C331.897 122.636 333.167 122.636 334.356 122.636L334.257 124.107C331.104 125.875 327.177 126.668 322.259 126.668C317.341 126.668 315.377 123.809 314.585 120.768C311.251 122.933 307.703 126.668 301.811 126.668C292.371 126.668 288.245 120.074 288.245 113.084C288.245 107.762 290.407 103.73 297.982 101.763C304.468 100.193 312.043 98.0283 314.288 95.665V89.5669C314.288 84.0471 312.126 81.4856 308.693 81.4856C305.557 81.4856 302.801 83.4522 300.639 92.9052C300.144 95.3676 298.577 96.1443 296.514 96.1443C294.055 96.1443 289.632 94.7726 289.632 90.4262C289.632 85.4023 296.316 78.9075 310.079 78.9075C326.682 78.9075 328.464 86.9723 328.464 92.6903V115.133L328.447 115.149ZM314.288 98.4249C312.027 99.4 308.974 100.986 306.333 102.656C303.775 104.226 302.801 106.391 302.801 110.72C302.801 116.521 305.161 121.148 309.485 121.148C311.251 121.148 314.304 119.959 314.304 115.249V98.4249H314.288Z" fill="#2a6798"/>
+<path d="M358.142 118.784C358.142 122.618 358.637 122.816 365.618 123.213V125.477H338.289V123.213C343.306 122.915 343.784 122.618 343.784 118.784V89.0529C343.784 85.4172 343.091 84.6239 341.82 84.3264L338.866 83.9298V81.7649L356.657 79.005L357.729 88.458C363.324 82.0623 366.08 78.9224 370.107 78.9224C374.134 78.9224 376.791 81.3848 376.791 85.7146C376.791 89.2678 374.134 93.8786 369.909 93.8786C368.044 93.8786 366.955 93.0853 365.684 92.1103C363.621 90.4411 362.235 89.4496 360.865 89.4496C358.703 89.4496 358.109 91.5153 358.109 96.0435V118.784H358.142Z" fill="#2a6798"/>
+<path d="M386.052 89.0697C386.052 85.3347 385.359 84.6406 384.089 84.3432L381.233 83.9465V81.7816L399.915 79.0217L400.41 79.3192V118.784C400.41 122.519 400.806 122.915 405.823 123.213V125.477H380.656V123.213C385.376 123.015 386.069 122.519 386.069 118.784V89.0531L386.052 89.0697Z" fill="#2a6798"/>
+<path d="M451.506 115.149C451.506 120.471 452.397 121.545 453.866 122.239C454.939 122.636 456.226 122.636 457.398 122.636L457.299 124.107C454.147 125.875 450.219 126.668 445.301 126.668C440.383 126.668 438.419 123.809 437.643 120.768C434.31 122.933 430.762 126.668 424.87 126.668C415.43 126.668 411.304 120.074 411.304 113.084C411.304 107.762 413.466 103.73 421.041 101.763C427.527 100.193 435.102 98.0283 437.363 95.665V89.5669C437.363 84.0471 435.201 81.4856 431.768 81.4856C428.616 81.4856 425.877 83.4522 423.715 92.9052C423.22 95.3676 421.652 96.1443 419.589 96.1443C417.13 96.1443 412.707 94.7726 412.707 90.4262C412.707 85.4023 419.391 78.9075 433.155 78.9075C449.773 78.9075 451.539 86.9723 451.539 92.6903V115.133L451.506 115.149ZM437.346 98.4249C435.085 99.4 432.032 100.986 429.392 102.656C426.834 104.226 425.86 106.391 425.86 110.72C425.86 116.521 428.22 121.148 432.544 121.148C434.31 121.148 437.363 119.959 437.363 115.249V98.4249H437.346Z" fill="#2a6798"/>
+<path d="M480.397 83.5514V112.489C480.397 118.091 482.261 120.851 485.612 120.851C487.575 120.851 489.143 120.355 490.332 119.86L490.926 121.529C485.216 125.66 480.017 126.652 476.485 126.652C471.27 126.652 466.154 123.413 466.154 114.538V83.5349H460.939V80.0809H466.649L475.099 68.463H480.413V80.0809H489.457V83.5349H480.413L480.397 83.5514Z" fill="#2a6798"/>
+<path d="M327.775 31.7958L321.405 57.8577C320.927 59.6756 321.009 61.1629 322.346 61.1629C324.392 61.1629 328.403 56.4364 330.135 53.5278L332.099 55.0978C329.112 60.7663 324.161 65.8068 318.022 65.8068C314.325 65.8068 313.071 62.6503 314.177 58.2543L320.778 31.7958H314.639L315.497 28.5732H321.554L323.204 21.8801L330.119 17.8643L331.225 18.4923L328.469 28.5732H337.347L336.489 31.7958H327.759H327.775Z" fill="#2a6798"/>
+<path d="M377.316 55.1C374.725 60.8511 370.318 65.809 364.889 65.809C360.4 65.809 359.146 62.5038 360.565 57.4633L366.456 37.2352C367.315 34.2439 366.456 32.1947 364.179 32.1947C358.122 32.1947 351.207 43.2177 348.93 49.2002C347.115 53.844 345.778 57.3145 343.748 64.867L336.833 65.7264L347.445 18.0152C348.072 15.1727 347.841 14.71 346.025 14.4786L341.85 13.9332L342.329 11.884L356.158 10L356.555 10.3966L348.534 43.2342H348.765C353.32 34.5745 361.027 27.65 368.024 27.65C373.998 27.65 375.187 32.6905 373.371 38.673L367.628 57.3311C366.919 59.6943 366.836 61.2643 368.173 61.2643C370.219 61.2643 373.602 56.1412 374.939 53.4639L377.299 55.1165L377.316 55.1Z" fill="#2a6798"/>
+<path d="M410.728 55.0109C405.612 63.4393 398.928 65.8025 392.723 65.8025C387.92 65.8025 381.633 63.8359 381.633 53.5236C381.633 47.3758 383.91 40.6827 387.772 35.8075C391.865 30.767 397.212 27.6105 403.961 27.6105C410.101 27.6105 413.005 31.2297 413.005 35.3282C413.005 45.7232 397.129 48.5492 389.571 49.4251C389.488 49.9704 389.488 51.557 389.488 51.9536C389.488 57.6221 391.056 61.7867 396.007 61.7867C401.585 61.7867 405.76 57.2915 408.665 53.3583L410.711 55.0109H410.728ZM406.008 34.7828C406.008 32.2709 404.589 30.5356 402.08 30.5356C396.337 30.5356 390.99 37.3775 389.818 46.5991C399.341 45.1778 406.008 41.79 406.008 34.7828Z" fill="#2a6798"/>
+</g>
+<defs>
+<clipPath id="fclip0_1300_401">
+<rect width="492" height="117.016" fill="white" transform="translate(10 10)"/>
+</clipPath>
+</defs>
+</svg></a>
+<div class="dl">Download The Secretariat App<div class="stores"><a class="stb" href="#" aria-label="Get it on Google Play"><svg viewBox="0 0 121 40" width="121" height="40"><rect x=".5" y=".5" width="120" height="39" rx="4.5" fill="#000" stroke="#a6a6a6"/><g transform="translate(9 8)"><path d="M0 1.2v21.6c0 .5.3 1 .7 1.2L12.4 12 .7 0C.3.2 0 .7 0 1.2z" fill="#00d2ff"/><path d="M16.3 15.9L12.4 12l3.9-3.9 4.7 2.7c1.1.6 1.1 1.7 0 2.3z" fill="#ffd400"/><path d="M12.4 12L.7 24c.4.3 1 .3 1.6-.1l14-8-3.9-3.9z" fill="#f43249"/><path d="M12.4 12l3.9-3.9-14-8C1.700-.3 1.100-.3.700 0z" fill="#00f076"/></g><text x="35" y="14" fill="#fff" font-family="Cabinet Grotesk,sans-serif" font-size="7" font-weight="500" letter-spacing=".5">GET IT ON</text><text x="34" y="30" fill="#fff" font-family="Cabinet Grotesk,sans-serif" font-size="15.5" font-weight="500">Google Play</text></svg></a><a class="stb" href="#" aria-label="Download on the App Store"><svg viewBox="0 0 120 40" width="120" height="40"><rect x=".5" y=".5" width="119" height="39" rx="4.5" fill="#000" stroke="#a6a6a6"/><g transform="translate(10 7) scale(.95)" fill="#fff"><path d="M15.1 1.3c.1 1.2-.4 2.4-1.100 3.200-.8.9-2 1.500-3.100 1.400-.1-1.100.4-2.300 1.100-3.100.8-.9 2.200-1.500 3.100-1.500zM19.500 17.700c-.6 1.400-.9 2-1.600 3.200-1 1.700-2.500 3.700-4.300 3.800-1.600 0-2-1-4.200-1s-2.600 1-4.200 1c-1.800 0-3.200-1.900-4.200-3.600C-1.700 16.200-2 11 .2 8c1.400-2 3.500-3.200 5.500-3.200 2 0 3.300 1.100 5 1.100 1.600 0 2.600-1.100 5-1.100 1.800 0 3.700 1 5 2.600-4.400 2.400-3.700 8.700-.2 10.300z" transform="translate(1 .5)"/></g><text x="38" y="14" fill="#fff" font-family="Cabinet Grotesk,sans-serif" font-size="7.5" font-weight="500" letter-spacing=".3">Download on the</text><text x="37" y="31" fill="#fff" font-family="Cabinet Grotesk,sans-serif" font-size="17" font-weight="500">App Store</text></svg></a></div></div>
+<div class="fl">Follow us on<div><a href="#" class="so" aria-label="f"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M14 8h2V5h-2.500C11 5 10 6.500 10 8.500V10H8v3h2v6h3v-6h2l.5-3H13V8.700c0-.5.2-.7 1-.7z" fill="currentColor"/></svg></a><a href="#" class="so" aria-label="x"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M5.500 5h3.400l3.600 5 4.200-5h1.800l-5.200 6.200L19 19h-3.400l-3.900-5.400L7.100 19H5.300l5.600-6.600z" fill="currentColor"/></svg></a><a href="#" class="so" aria-label="ig"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="5" y="5" width="14" height="14" rx="4" stroke="currentColor" stroke-width="2.400" fill="none"/><circle cx="12" cy="12" r="3.200" stroke="currentColor" stroke-width="2.400" fill="none"/><circle cx="16.200" cy="7.800" r="1" fill="currentColor"/></svg></a><a href="#" class="so" aria-label="in"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 10h3v8H6zM7.500 5.500a1.700 1.700 0 110 3.400 1.700 1.700 0 010-3.400zM11 10h3v1.200c.6-1 1.600-1.400 2.800-1.400 2.200 0 3.200 1.400 3.200 3.800V18h-3v-4c0-1.200-.4-2-1.500-2s-1.500.8-1.500 2v4h-3z" fill="currentColor"/></svg></a></div></div></div>
+<div class="fb"><span><a href="https://thesecretariat.in/about-us">About Us</a><a href="https://thesecretariat.in/contact-us">Contact Us</a><a href="https://thesecretariat.in/write-for-us">Write For Us</a></span><span><a href="https://thesecretariat.in/privacy-policy">Privacy Policy</a> · <a href="#">Terms &amp; Conditions</a> · <a href="https://thesecretariat.in/payment-policy">Payment Policy</a></span><span>Copyright © 2026 SML Digital. All rights reserved.</span></div></div></footer>
+<script>document.getElementById('d').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'2-digit',year:'numeric'})</script><script>var s=document.querySelector(".svc-s"),i=document.querySelector(".osearch input");s.onchange=function(){i.placeholder="Search "+s.value+" officers by name, department or batch"}</script></body></html>

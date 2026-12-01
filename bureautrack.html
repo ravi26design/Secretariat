@@ -1,0 +1,826 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bureautrack – The Secretariat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,700;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#316593;--bg:#f9edeb;--ink:#111;--mute:#2e3e41;--red:#c2352b;--line:#e3c6c1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cabinet Grotesk",system-ui,sans-serif;line-height:1.3;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button{font:inherit;cursor:pointer}
+.w{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,36px)}
+.bar{background:#234f78;color:#fff;font-size:11px;height:22px}.bar .w{display:flex;justify-content:space-between;align-items:center;height:22px}
+.bar a{background:#316593;padding:3px 10px;border-radius:3px}
+header{background:var(--blue);position:sticky;top:0;z-index:50}
+header .w{display:flex;align-items:center;gap:28px;height:64px}
+.lg{height:34px;width:auto;display:block}
+.search{flex:0 1 480px;margin:0 auto;position:relative}
+.search input{width:100%;border:0;border-radius:999px;height:36px;padding:0 44px 0 16px;font:500 14px "Cabinet Grotesk",sans-serif;outline:0}
+.search svg{position:absolute;right:14px;top:10px;color:var(--blue)}
+header nav{display:flex;gap:22px;align-items:center}header nav a{color:#fff;font-weight:700;font-size:13px}
+.ham{background:none;border:0;color:#fff;padding:0}
+.sec{padding:26px 0 18px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sh h2{margin:0;font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--blue)}
+.va{font-weight:800;font-size:10px;letter-spacing:.05em;color:var(--blue)}
+.arr{display:flex;gap:10px}.arr button{background:none;border:0;font-size:26px;line-height:1;color:#555;padding:0 4px}
+h3{margin:0;font-weight:500}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font:400 10px Literata,serif;color:var(--mute)}
+.by{display:flex;gap:6px;align-items:center}.more{color:var(--blue);display:inline-flex;gap:2px;align-items:center;font-weight:700}
+.acts{display:flex;gap:14px}.acts button{background:none;border:0;padding:0;color:#444;display:flex}
+.spot{display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.hero img{width:100%;aspect-ratio:1278/825;object-fit:cover;display:block}
+.hero h3{font-size:25px;margin:18px 0 10px;line-height:1.2}
+.hero p,.si p{font:400 13px/1.5 Literata,serif;color:var(--mute);margin:0}
+.side{display:flex;flex-direction:column}
+.si{display:grid;grid-template-columns:1fr 92px;gap:6px 14px;padding:0 0 18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.si:last-child{border:0}
+.si h3{font-size:15px;line-height:1.25;margin-bottom:8px}.si p{font-size:11px;line-height:1.5}
+.sth{grid-column:2;grid-row:1}.sth img,.ph{width:92px;height:92px;object-fit:cover;display:block}
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#f3c13a,#e89a2f);color:#316593;font:italic 500 12px Literata,serif;text-align:center;line-height:1}.ph b{font-style:normal;font-size:11px}
+.si .meta{grid-column:1/-1;margin-top:0}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.track::-webkit-scrollbar{display:none}
+.vcard{flex:0 0 calc((100% - 48px)/3.5);min-width:260px;scroll-snap-align:start;background:#f6e1de;border:2px solid transparent}
+
+.vcard img,.pcard img{width:100%;aspect-ratio:1278/825;object-fit:cover;display:block;background:#e6d3cf}
+.vb{padding:12px 12px 14px}.lbl{font:800 8px "Cabinet Grotesk";letter-spacing:.08em;color:var(--red);margin-bottom:6px}
+.vb h3{font-size:14px;line-height:1.3;min-height:56px}
+.sec+.sec{border-top:0}
+.nl{background:#aadbe9;padding:0;margin:14px 0}.nl.pk{background:#f2d4d4}
+.nlw{display:flex;align-items:center;gap:36px;height:98px}
+.nlt small{display:block;font:700 8px "Cabinet Grotesk";letter-spacing:.35em;margin-bottom:6px;color:#111}.nlt h2{font:500 24px Literata,serif;margin:0}
+.nl p{flex:1;margin:0;font-size:13px}
+.sb{background:#2b3a3d;color:#fff;font:800 9px "Cabinet Grotesk";letter-spacing:.12em;padding:12px 0;width:146px;text-align:center}.nl.pk .sb{background:var(--blue)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px}
+.pcard h3{font-size:14px;margin:12px 0 0;line-height:1.3;min-height:36px}.pcard .meta{margin-top:18px}
+.pcard{flex:0 0 calc((100% - 48px)/3.5);min-width:260px;scroll-snap-align:start}.g3 .pcard{flex:none;min-width:0}
+.ni{display:flex;gap:6px}.n{font:400 24px Literata,serif;color:#222;min-width:26px;line-height:1.1}
+.ni h3{font-size:14px;line-height:1.3}.ni .meta{margin-top:14px}
+.ed{background:#e8b6ad;margin:30px 0 0;padding:20px 0 30px}
+.tr{background:#ddd5d6;margin-top:30px;padding:24px 0 30px}
+.tc{flex:0 0 calc((100% - 48px)/3.5);min-width:240px;background:#fff;border:1px solid #cfc5c6;padding:14px 14px 10px;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;scroll-snap-align:start}
+.tc p{margin:0;font-size:14px;line-height:1.4}.tc a{color:var(--blue);font-weight:700;text-decoration:underline}.tcf{display:flex;justify-content:flex-end;color:#444;margin-top:12px}
+footer{padding:36px 0 18px;background:#f5dbd7;margin-top:40px}
+.fm{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.fm .lg{height:34px}
+.dl{text-align:center;font-size:10px;letter-spacing:.04em}.stores{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.store{background:#000;color:#fff;border-radius:5px;padding:4px 12px;display:flex;flex-direction:column;line-height:1.1;text-align:left}.store small{font-size:6px}.store b{font-size:12px}
+.fl{text-align:right;font-size:10px;letter-spacing:.04em}.fl div{display:flex;gap:12px;justify-content:flex-end;margin-top:8px}
+.so{width:30px;height:30px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;text-decoration:none!important}
+.fb{display:flex;justify-content:space-between;margin-top:34px;font-size:9px;color:var(--mute);gap:14px;flex-wrap:wrap}.fb span a{margin-right:12px}
+@media(max-width:1000px){.spot{grid-template-columns:1fr}.g3{grid-template-columns:repeat(2,1fr)}header nav a{display:none}.vcard,.pcard,.tc{flex-basis:70%}.nlw{flex-wrap:wrap;height:auto;padding-block:16px;gap:12px}.fm{grid-template-columns:1fr;text-align:center}.fl,.fl div{text-align:center;justify-content:center}.fm .lg{margin:auto}}
+@media(max-width:600px){.g3{grid-template-columns:1fr}.search{display:none}header .w{justify-content:space-between}.bar a{display:none}}
+
+header nav a.on{position:relative}header nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;border-bottom:2px dotted #fff}
+.pg{min-height:60vh}
+.cs{text-align:center;padding:70px 16px 90px}.cs svg{max-width:280px;height:auto}.cs p{font-size:15px;margin:26px 0 0}
+.eyebrow{font:700 10px "Cabinet Grotesk";letter-spacing:.14em;color:var(--blue);display:flex;gap:8px;align-items:center}.eyebrow::before{content:"";width:22px;border-top:2px dotted var(--blue)}
+.dark{background:#1c5f8d;color:#fff}
+em.sf{font:italic 500 1em Literata,serif;color:var(--blue)}
+.bt-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;padding:60px 0 30px}
+.bt-hero h1{font-size:clamp(32px,4.4vw,48px);line-height:1.15;margin:16px 0;font-weight:700}
+.bt-hero h1 em{font:italic 400 1em Literata,serif;color:var(--blue)}
+.bt-hero p.l{font-size:15px;line-height:1.55;max-width:420px;color:#222}
+.sbox{background:#f2d2cd;border-radius:14px;padding:22px 24px;margin-top:26px;max-width:600px}
+.chips{display:flex;gap:8px;align-items:center}.chip{border:1px solid #222;border-radius:999px;padding:4px 14px;font:700 12px "Cabinet Grotesk";background:transparent}.chip.on{background:#111;color:#fff}
+.cadre{margin-left:auto;font-size:12px;display:flex;gap:10px;align-items:center}.cadre select{border:0;border-bottom:1px solid #222;background:none;font:700 12px "Cabinet Grotesk";width:130px}
+.sfield{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:5px 5px 5px 16px;margin-top:14px;border:1px solid #e4c3be}
+.sfield input{flex:1;border:0;outline:0;font:400 13px "Cabinet Grotesk";min-width:0}.sfield button{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 20px;font-weight:700;font-size:12px}
+.try{display:flex;gap:8px;margin-top:12px;font-size:11px;align-items:center;flex-wrap:wrap}.try a{border:1px solid #d6aaa3;border-radius:999px;padding:3px 12px;background:#f8e4e1}
+.tip{font-size:11px;color:#444;margin-top:18px}
+.phone{justify-self:center;position:relative;width:min(300px,80%);aspect-ratio:300/430;border:6px solid #111;border-radius:34px;background:#f9edeb;box-shadow:0 20px 40px rgba(0,0,0,.15);transform:rotate(7deg);padding:46px 18px 0}
+.phone h4{text-align:center;margin:0 0 14px;font-size:12px}.pcrd{background:#f2d2cd;border-radius:8px;padding:12px;font-size:9px;line-height:1.5}
+.pg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.pg4 span{background:#f2d2cd;border-radius:6px;height:34px}
+.tagp{position:absolute;background:#fff;border-radius:8px;padding:7px 12px;font:700 10px "Cabinet Grotesk";box-shadow:0 6px 16px rgba(0,0,0,.12);white-space:nowrap;display:flex;gap:6px;align-items:center;z-index:2}
+.tagp::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0 0}
+.svc{background:#f5dbd7;border:1px solid #e6c4bf;border-radius:10px;padding:16px;display:flex;gap:12px;align-items:center}
+.svc b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;font-size:9px;border:1px dashed #bbb;flex:none}
+.svc strong{display:block;font-size:12px}.svc small{font-size:10px;color:#444}
+.h2{font-size:26px;font-weight:700;margin:70px 0 6px}.sub{font-size:12px;color:#333;margin:0 0 26px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#f5dbd7;border-radius:12px;padding:26px 22px}.step i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#111;color:#fff;font:700 10px sans-serif;margin-bottom:22px;font-style:normal}
+.step h4{margin:0 0 8px;font-weight:500;font-size:14px}.step p{margin:0 0 14px;font-size:11px;line-height:1.6;color:#444}.step .ex{background:#fff;border-radius:4px;padding:9px 12px;font-size:10px;color:#777}.step .ex b{color:#111}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cm{border-radius:12px;padding:26px 24px;border:1px solid #e0c3be;background:#f9edeb}.cm.app{background:#1c5f8d;color:#fff;border:0}
+.cm h4{margin:0 0 4px;font-weight:500;font-size:15px}.cm>small{font-size:10px;opacity:.7}
+.cm ul{list-style:none;margin:16px 0 0;padding:0}.cm li{display:flex;gap:10px;padding:12px 0;border-top:1px solid rgba(0,0,0,.12);font-size:11px}.cm.app li{border-color:rgba(255,255,255,.25)}
+.cm li:first-child{border-top:0}.cm li::before{content:"✓";flex:none;width:16px;height:16px;border-radius:50%;background:#111;color:#fff;font-size:9px;display:grid;place-items:center;margin-top:2px}.cm.app li::before{background:#fff;color:#1c5f8d}
+.cm li b{display:block;font-weight:700;font-size:11px}.cm li span{opacity:.75;font-size:10px}
+.pill{display:inline-block;background:#fff;color:#1c5f8d;font:800 8px "Cabinet Grotesk";letter-spacing:.1em;padding:3px 8px;border-radius:4px;margin-bottom:12px}
+.cta{background:#1c5f8d;color:#fff;border-radius:14px;padding:40px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px;margin:50px 0 0;flex-wrap:wrap}
+.cta h3{font-size:clamp(22px,3vw,30px);font-weight:500;line-height:1.2;margin:0 0 16px;max-width:520px}.cta h3 em{font:italic 400 1em Literata,serif}.cta p{font-size:12px;opacity:.9;max-width:440px;line-height:1.5;margin:0 0 22px}
+.qr{background:#fff;color:#111;border-radius:8px;padding:16px;text-align:center;font-size:10px;font-weight:700}.qr canvas,.qr img{display:block;margin:0 auto 10px;width:110px;height:110px}
+.faqw{background:#fdf3f1;padding:50px 0 40px;margin-top:70px}
+details{background:#f5dbd7;border-radius:6px;padding:15px 18px;margin-bottom:10px;max-width:820px}
+summary{font-weight:700;font-size:11px;cursor:pointer;display:flex;justify-content:space-between;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";width:18px;height:18px;border:1px solid #888;border-radius:50%;display:grid;place-items:center;font-weight:400}details[open] summary::after{content:"×"}
+details p{font-size:11px;line-height:1.7;color:#444;margin:14px 0 0}
+.disc{font-size:9px;color:#555;margin-top:30px}.disc b{display:block;color:#222}
+@media(max-width:900px){.bt-hero,.cmp,.steps,.svcs{grid-template-columns:1fr}.phone{margin:30px auto}}
+
+/* ---- match reference ---- */
+:root{--blue:#1f6699}
+.w{max-width:1600px;padding:0 max(16px,5.9vw)}
+.bar{background:#1f6699;height:48px;font-size:12px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.18)}
+.bar .w{height:47px}
+.bar a{background:#1b557f;padding:10px 22px;border-radius:5px;font-size:14px;font-weight:500}
+header{background:#1f6699}
+header .w{height:78px;gap:32px}
+.lg{height:36px}
+.search{flex:0 1 520px}.search input{height:36px;font-size:15px}
+header nav{gap:20px}header nav a{font-size:14px;font-weight:500}
+.hero img{aspect-ratio:1.43}
+.spot{grid-template-columns:1fr 1fr;gap:40px}
+.si{grid-template-columns:1fr 88px}
+.sec{padding:30px 0 20px}
+.nl{background:none;margin:14px 0}
+.nl>.w{padding:0 max(16px,5.9vw)}
+.nl .nlw{background:#aadbe9;height:118px;padding:0 50px 0 34px;max-width:none;margin:0 max(16px,5.9vw);width:auto}
+.nl.pk .nlw{background:#f2d4d4}
+.nl{border-top:1px solid #b9604f;padding-top:12px}
+.nlt{min-width:150px}.nlt h2{font-size:30px}
+.nl p{text-align:center;font-size:14px}
+.sb{width:166px;font-size:11px;padding:14px 0}
+.tr{margin-inline:10px}
+footer .fm{padding-top:6px}
+@media(max-width:1000px){.nl .nlw{padding:16px 20px}}
+
+/* ---- sizing pass 2 ---- */
+.meta{font-size:11px}
+.hero .meta{margin-top:34px}.hero h3{font-size:26px}.hero p{font-size:14px}
+.si h3{font-size:16px}.si p{font-size:12px}.si .meta{margin-top:2px}
+.sec{padding:40px 0 30px}
+.sh{margin-bottom:18px}.sh h2{font-size:13px}.va{font-size:11px}
+.vb h3{font-size:15.5px;min-height:62px}.vb{padding:14px 14px 16px}.lbl{font-size:9px}
+.nl{margin:20px 0}
+.g3{gap:40px 24px}
+.pcard h3{font-size:16px;min-height:42px;margin-top:14px}.pcard .meta{margin-top:30px}
+.ni h3{font-size:18px}.n{font-size:30px;min-width:32px}.ni .meta{margin-top:18px}
+.ed{padding:44px 0 56px;margin-top:40px}
+.tr{padding:36px 0 44px;margin-top:40px}
+.tc{min-height:190px;padding:18px 18px 12px}.tc p{font-size:16px}
+footer{padding:46px 0 26px}.fb{font-size:10px;margin-top:40px}.dl,.fl{font-size:12px}
+
+/* ---- sizing pass 3 ---- */
+.g3.num{gap:18px 24px}.ni .meta{margin-top:12px}
+.ed{margin-top:0}
+.tr{margin-top:20px;padding:30px 0 34px}.tc{min-height:170px}
+footer{margin-top:0}
+.sec.bz{padding-bottom:10px}
+
+header nav a{white-space:nowrap}.osearch{flex:0 1 640px;display:flex;align-items:center;gap:0;background:#fff;border:2px solid #e6b5ac;border-radius:999px;height:44px;padding:0 18px 0 0;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.osearch select{border:0;background:none;font:700 13px "Cabinet Grotesk",sans-serif;height:100%;outline:0;padding:0 8px 0 18px;cursor:pointer}
+.osearch .svc-s{width:78px;border-right:1px solid #ddd;padding-right:0}.osearch .cad-s{width:150px;font-weight:500;border-right:1px solid #ddd;padding-left:14px;margin-right:14px}
+.osearch input{position:static!important;flex:1;border:0;outline:0;height:100%;padding:0 0 0 12px!important;font:400 15px "Cabinet Grotesk",sans-serif;border-radius:0;min-width:0;background:none}
+.osearch svg{position:static!important;order:0;flex:none}
+.search input{height:44px!important}.search svg{top:14px!important}.osearch{height:44px!important}.osearch input{height:100%!important}
+.osearch{border:0!important;box-shadow:none!important;outline:0}
+.osearch select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23222' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center;padding-right:44px!important}.osearch .svc-s{width:96px!important;background-position:right 16px center}.osearch .cad-s{width:170px!important}
+header .search,header .osearch{flex:0 1 560px!important;width:560px;max-width:100%;margin-left:auto;margin-right:auto}
+
+/* ---- bureautrack: home-page content style ---- */
+.bsec{border-top:1px solid #b9604f;padding:26px 0 18px}
+.bsub{font:400 14px Literata,serif;color:var(--mute);margin:-4px 0 22px}
+.bp{font:400 13px/1.5 Literata,serif;color:var(--mute);margin:8px 0 0}
+.bsv{flex:none;min-width:0;background:#f6e1de}.bsv .vb{padding:20px 20px 22px}.bsv h3{font-size:18px;min-height:0}.bsv .lbl{font-size:10px}
+.ni .chipline{margin-top:12px;font:400 11px Literata,serif;color:var(--blue);border-top:1px solid var(--line);padding-top:10px}
+.ni h3{margin-bottom:0}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.band{padding:26px 30px 30px}.pk2{background:#f2d4d4}.bl2{background:#aadbe9}
+.nlk{display:block;font:700 9px "Cabinet Grotesk";letter-spacing:.35em;margin-bottom:10px;color:#111}
+.bt{font:500 26px Literata,serif;margin:0 0 14px}
+.cl{list-style:none;margin:10px 0 0;padding:0}.cl li{padding:12px 0;border-top:1px solid rgba(0,0,0,.14);display:flex;flex-direction:column;gap:4px}
+.cl li b{font-size:15px;font-weight:700}.cl li span{font:400 12px Literata,serif;color:#333}
+.bsec2{border-top:1px solid #b9604f;margin-top:40px}
+.bigband{height:auto!important;min-height:160px;flex-wrap:wrap;padding-top:26px!important;padding-bottom:26px!important}
+.bigband .nlt h2{font-size:30px;max-width:420px;line-height:1.2}
+.bigband .qr{padding:12px;border-radius:6px}.bigband .qr img{width:96px;height:96px}
+.bfaq{margin-top:50px!important}.bfaq details{background:transparent;border:0;border-bottom:1px solid rgba(0,0,0,.18);border-radius:0;padding:16px 0;max-width:none;margin:0}
+.bfaq summary{font:500 18px "Cabinet Grotesk";}
+.bfaq details p{font:400 13px/1.6 Literata,serif;color:#333}
+.bfaq .disc{margin-top:24px;font-size:11px}
+@media(max-width:900px){.cmp2{grid-template-columns:1fr}}
+
+/* ---- hero UX pass ---- */
+.bt-hero{grid-template-columns:1.1fr 1fr;gap:56px;padding:56px 0 44px}
+.bt-hero h1{font-size:clamp(30px,3.5vw,44px);line-height:1.15;text-wrap:balance;max-width:560px;margin:14px 0 14px}
+.bt-hero h1 em{display:block;margin-top:4px}
+.bt-hero p.l{font-size:16px;max-width:460px}
+.sbox{max-width:600px;padding:24px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px rgba(147,64,47,.08)}
+.chip{transition:.15s;cursor:pointer;padding:6px 16px;font-size:13px}.chip:hover{background:rgba(0,0,0,.06)}.chip.on{background:#111;color:#fff}.chip:focus-visible,.try button:focus-visible,.bsv:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sfield{padding:5px 5px 5px 18px;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:box-shadow .15s,border-color .15s}
+.sfield:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,102,153,.18)}
+.sfield input{font-size:14px;padding:8px 0}.sfield button{padding:11px 24px;font-size:13px;transition:.15s}.sfield button:hover{background:#17527c}
+.try{margin-top:14px;color:#444}.try button{border:1px solid #d6aaa3;border-radius:999px;padding:4px 13px;background:#f8e4e1;font:500 12px "Cabinet Grotesk";cursor:pointer;transition:.15s}.try button:hover{background:#fff;border-color:var(--blue);color:var(--blue)}
+.tip{margin-top:16px;padding-top:14px;border-top:1px solid rgba(147,64,47,.18);font-size:12px;color:#555}
+.phw{display:flex;justify-content:center;padding:10px 0}
+.phone2{position:relative;width:270px;aspect-ratio:9/18.5;border:7px solid #111;border-radius:38px;background:#111;transform:rotate(-4deg);box-shadow:0 30px 50px -12px rgba(0,0,0,.28)}
+.scr{position:absolute;inset:0;border-radius:30px;background:#f9edeb;overflow:hidden;padding:34px 16px 0}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:70px;height:16px;border-radius:10px;background:#111}
+.scr h4{text-align:center;margin:0 0 12px;font-size:13px}.scr .pcrd{border-radius:10px;padding:12px;font-size:10px}
+.scr .pg4{gap:6px}.scr .pg4 span{height:30px;border-radius:7px}
+.scr p{margin:0}.scr .d{font:700 10px "Cabinet Grotesk";margin:12px 0 8px}.scr .k{font-size:8px;color:#777;margin-top:7px}.scr .v{font:700 10px/1.45 "Cabinet Grotesk"}
+.ex2{position:absolute;left:16px;right:16px;bottom:18px;border:1px solid #111;border-radius:999px;text-align:center;font:700 8px "Cabinet Grotesk";letter-spacing:.08em;padding:9px}
+.tagp{font-size:11px;padding:8px 14px;box-shadow:0 8px 20px rgba(0,0,0,.14);animation:fl 4s ease-in-out infinite}.tagp:last-of-type{animation-delay:-2s}
+@keyframes fl{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.tagp{animation:none}}
+.bsv{text-align:left;border:1px solid transparent;cursor:pointer;font:inherit;color:inherit;display:block;width:100%;padding:0;transition:.18s}
+.bsv .vb{display:flex;flex-direction:column;padding:20px}.bsv .h3{font-size:18px;font-weight:500;margin:0}.bsv .lbl{display:block}
+.bsv .go{margin-top:16px;font:800 11px "Cabinet Grotesk";letter-spacing:.05em;color:var(--blue);opacity:0;transform:translateX(-4px);transition:.18s}
+.bsv.act{background:#fff;border-color:var(--blue);box-shadow:0 10px 24px rgba(31,102,153,.12)}.bsv.act .go{opacity:1;transform:none}
+@media(max-width:900px){.bt-hero{grid-template-columns:1fr;gap:30px}.phone2{width:230px}}
+
+/* ---- hero: home-page editorial style ---- */
+.bt-hero{padding:34px 0 38px;gap:48px;align-items:start}
+.bt-hero .eyebrow{font:800 13px "Cabinet Grotesk";letter-spacing:.06em;color:var(--blue)}.bt-hero .eyebrow::before{display:none}
+.bt-hero h1{font:500 34px/1.22 "Cabinet Grotesk",sans-serif;max-width:520px;margin:16px 0 12px;letter-spacing:0}
+.bt-hero h1 em{display:block;font:500 30px/1.25 Literata,serif;font-style:normal;color:var(--blue);margin-top:6px}
+.bt-hero p.l{font:400 14px/1.6 Literata,serif;color:var(--mute);max-width:470px;margin:0}
+.sbox{border-radius:0;background:#f2d4d4;box-shadow:none;margin-top:24px;padding:22px 24px 20px}
+.chip{border-radius:0;border:1px solid #2b3a3d;padding:7px 18px;font:800 11px "Cabinet Grotesk";letter-spacing:.1em;color:#111;background:transparent}
+.chip.on{background:#2b3a3d;color:#fff}
+.cadre{font:700 9px "Cabinet Grotesk";letter-spacing:.2em;text-transform:uppercase}.cadre select{font:500 13px "Cabinet Grotesk";letter-spacing:0;text-transform:none}
+.sfield{border-radius:0;border:1px solid #d6aaa3;box-shadow:none;background:#fff;padding:4px 4px 4px 14px}
+.sfield:focus-within{border-color:var(--blue);box-shadow:none;outline:1px solid var(--blue)}
+.sfield button{border-radius:0;background:var(--blue);font:800 10px "Cabinet Grotesk";letter-spacing:.14em;text-transform:uppercase;padding:13px 26px}
+.try{font:400 12px Literata,serif}.try button{border-radius:0;border:1px solid #c98d86;background:transparent;font:500 12px Literata,serif;padding:4px 12px}.try button:hover{background:#fff}
+.tip{font:400 12px Literata,serif;border-top:1px solid rgba(185,96,79,.45)}
+.phone2{transform:none;box-shadow:none;border:1px solid #2b3a3d;border-radius:0;background:#f9edeb;width:260px}
+.scr{border-radius:0;background:#f9edeb;padding-top:22px}.notch{display:none}
+.scr h4{font:800 11px "Cabinet Grotesk";letter-spacing:.06em;color:var(--blue);text-align:left;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #b9604f}
+.scr .pcrd{border-radius:0;background:#f2d4d4;font:400 10px/1.5 Literata,serif}.scr .pcrd b{font:500 12px "Cabinet Grotesk"}
+.scr .pg4 span{border-radius:0;background:#f2d4d4}.scr .d{font-family:Literata,serif}.scr .v{font-family:Literata,serif;font-weight:500}
+.ex2{border-radius:0;background:#2b3a3d;color:#fff;border:0;letter-spacing:.14em}
+.tagp{border-radius:0;box-shadow:none;border:1px solid #c98d86;background:#f9edeb;font:700 10px "Cabinet Grotesk";letter-spacing:.04em;animation:none!important}
+.tagp::before{border-radius:0}
+.phw{padding-top:4px}
+.phone2{aspect-ratio:9/15.5}
+.bsv.act{box-shadow:none}
+
+/* ===== exact values measured from live thesecretariat.in/home ===== */
+:root{--blue:#1b6698;--maroon:#93402f;--ink:#000;--mute:#2e3e41}
+.w{padding-inline:max(16px,calc(9.09vw - 47px))}
+.bar{height:56px;background:#1b6698;color:#f9edeb;font:700 12px/15px "Cabinet Grotesk",sans-serif}.bar .w{height:55px}
+.bar a{background:rgba(46,62,65,.3);color:#fff;font:500 16px/36px "Cabinet Grotesk",sans-serif;height:36px;padding:0 24px;border-radius:4px}
+header{background:#1b6698}header .w{height:91px}
+header nav a{font:500 14px/20px "Cabinet Grotesk",sans-serif;color:#f9edeb}
+header .search,header .osearch{flex:0 1 600px!important;width:600px}
+.search input{font:400 18px "Cabinet Grotesk",sans-serif;color:#2e3e41}
+.sh h2,.bt-hero .eyebrow{font:800 20px/24px "Cabinet Grotesk",sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#93402f}
+.va{font:600 14px/20px "Cabinet Grotesk",sans-serif;color:#1b6698;letter-spacing:0}
+.meta{font:400 12px/20px Literata,serif;color:#2e3e41}
+.hero img{aspect-ratio:1278/825}.hero h3{font:500 32px/38px "Cabinet Grotesk",sans-serif;margin:20px 0 14px}
+.hero p{font:400 18px/24px Literata,serif;color:#2e3e41}.hero .meta{margin-top:26px}
+.spot{grid-template-columns:1fr 1fr;gap:40px}
+.si{grid-template-columns:1fr 100px}.si h3{font:500 20px/26px "Cabinet Grotesk",sans-serif;margin-bottom:8px}.si p{font:400 14px/20px Literata,serif;color:#2e3e41}
+.sth img,.ph{width:100px;height:100px}
+.vcard{background:#f4dcd7}.vb h3{font:500 20px/26px "Cabinet Grotesk",sans-serif;min-height:0}.lbl{font:800 11px "Cabinet Grotesk";letter-spacing:.1em;color:#c2352b}
+.nl .nlw{height:140px}.nl .nlw{background:#afdfe8}.nl.pk .nlw{background:#eecfcf;height:140px}
+.nlt small{font:700 14px/20px "Cabinet Grotesk";letter-spacing:5px;color:#000;margin-bottom:6px}.nlt h2{font:500 36px/40px Literata,serif}
+.nl p{font:400 16px "Cabinet Grotesk",sans-serif;color:#2e3e41}
+.pcard h3{font:500 22px/28px "Cabinet Grotesk",sans-serif;min-height:0}
+.ni h3{font:500 22px/28px "Cabinet Grotesk",sans-serif}.n{font:400 40px/40px "Cabinet Grotesk",sans-serif;color:#2e3e41;min-width:50px}
+.ed{background:#e8b8af}.tr{background:#d9c9c9}.tc{background:#fff}.tc p{font:400 13px/19.5px "Cabinet Grotesk",sans-serif}
+footer{background:#f4dcd7}.dl,.fl{font:400 18px/24px "Cabinet Grotesk",sans-serif;letter-spacing:0;color:#000}
+.fb{font:500 12px/15px "Cabinet Grotesk",sans-serif;color:#2e3e41}.fb span:first-child a{font-size:14px;line-height:20px}
+/* bureautrack/policytrack/officer content in same scale */
+.bsv h3,.bsv .h3{font:500 22px/28px "Cabinet Grotesk",sans-serif}.bp{font:400 14px/20px Literata,serif;color:#2e3e41}
+.bsv{background:#f4dcd7}.bsub{font:400 18px/24px Literata,serif;color:#2e3e41}
+.bt{font:500 36px/40px Literata,serif}.cl li b{font:500 20px/26px "Cabinet Grotesk",sans-serif}.cl li span{font:400 14px/20px Literata,serif;color:#2e3e41}
+.band.pk2{background:#eecfcf}.band.bl2{background:#afdfe8}.nlk{font:700 14px/20px "Cabinet Grotesk";letter-spacing:5px}
+.bt-hero h1{font:500 32px/38px "Cabinet Grotesk",sans-serif}.bt-hero h1 em{font:500 32px/38px Literata,serif;color:#1b6698}
+.bt-hero p.l{font:400 18px/24px Literata,serif;color:#2e3e41}
+.sbox{background:#eecfcf}.bfaq{background:#e8b8af}.bfaq summary{font:500 22px/28px "Cabinet Grotesk",sans-serif}.bfaq details p{font:400 14px/20px Literata,serif;color:#2e3e41}
+.chipline,.try,.tip{font-family:Literata,serif;color:#2e3e41}
+.of .blk,.pc{background:#f4dcd7}.ph2{font:500 22px/28px "Cabinet Grotesk",sans-serif}.fg small,.blk small{font:400 14px/20px Literata,serif;color:#2e3e41}.fg b,.blk b{font:500 20px/26px "Cabinet Grotesk",sans-serif}
+.pc h1{font:500 32px/38px "Cabinet Grotesk",sans-serif}
+.spot{grid-template-columns:1.03fr 1fr}.sh{margin-bottom:15px}main>.sec:first-child{padding-top:34px}.vcard,.tc{flex-basis:calc((100% - 60px)/3.35)}.track{gap:20px}
+header nav a{white-space:nowrap}
+
+/* ---- footer exactly as live ---- */
+footer{background:#f4dcd7;padding:0;margin-top:0}
+footer .fw{max-width:none;padding:0 72px}
+footer .fm{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:32px 0 30px;border-bottom:1px solid #555;gap:20px}
+footer .fm>a:first-child{display:block;padding-top:16px;padding-left:11px}
+footer .lg{height:40px;width:auto}
+footer .dl{text-align:center;font:400 18px/24px "Cabinet Grotesk",sans-serif;letter-spacing:0;color:#000;text-transform:uppercase}
+footer .stores{display:flex;gap:16px;justify-content:center;margin-top:10px}
+footer .stb{display:block;line-height:0}
+footer .fl{text-align:right;font:400 18px/24px "Cabinet Grotesk",sans-serif;letter-spacing:0;color:#000;padding-top:5px;text-transform:uppercase}
+footer .fl div{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+footer .so{width:30px;height:30px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}
+footer .so svg{width:20px;height:20px}
+footer .fb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:0;padding:30px 0 28px;font:500 12px/15px "Cabinet Grotesk",sans-serif;color:#2e3e41}
+footer .fb span:first-child{justify-self:start;font-size:14px;line-height:20px}footer .fb span:first-child a{margin-right:15px}
+footer .fb span:nth-child(2){justify-self:center}footer .fb span:nth-child(2) a{margin:0 3px}
+footer .fb span:last-child{justify-self:end}
+footer .fb a{color:#2e3e41}
+@media(max-width:900px){footer .fm,footer .fb{grid-template-columns:1fr;text-align:center}footer .fl,footer .fl div,footer .fb span{justify-self:center!important;text-align:center;justify-content:center}footer .fw{padding:0 16px}footer .fm>a:first-child{padding:0}}
+footer .stores,footer .stb{text-transform:none;letter-spacing:0}
+
+/* ---- loading skeleton (same pattern as live site: grey bars + progress shimmer) ---- */
+main{position:relative}
+#skel{position:absolute;inset:0;z-index:40;background:#f9edeb;overflow:hidden;transition:opacity .35s ease}
+#skel.out{opacity:0;pointer-events:none}
+#skel .w{padding-top:34px}
+#skel .sk{position:relative;overflow:hidden;display:block;background:rgba(0,0,0,.09);border-radius:4px;height:20px;margin-bottom:10px;width:100%}
+#skel .sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background-image:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.6),rgba(255,255,255,0));animation:skp 2s ease-in-out infinite}
+@keyframes skp{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+#skel .row{display:grid;gap:24px;margin-bottom:34px}
+#skel .r2{grid-template-columns:1.03fr 1fr}#skel .r3{grid-template-columns:repeat(3,1fr)}#skel .r4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:800px){#skel .r2,#skel .r3,#skel .r4{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#skel .sk::after{animation:none}}
+
+/* ---- Bureautrack hero + services: visual refinement ---- */
+.bt-hero{grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:64px;padding:44px 0 56px;align-items:center}
+.bt-hero h1{font:500 34px/42px "Cabinet Grotesk",sans-serif;margin:14px 0 12px;max-width:none}
+.bt-hero h1 em{display:block;font:500 34px/42px Literata,serif;color:#1b6698;margin-top:2px}
+.bt-hero p.l{font:400 16px/26px Literata,serif;max-width:470px;text-wrap:pretty}
+.sbox{margin-top:30px;padding:26px 28px 22px;max-width:620px}
+.chips{gap:0}.chip{border-right-width:0;padding:11px 26px;font-size:12px;letter-spacing:.14em;line-height:1}.chip:last-of-type{border-right-width:1px}
+.cadre{gap:12px;font-size:10px}.cadre select{width:170px;padding:6px 4px;font-size:14px}
+.sfield{height:60px;margin-top:16px;padding:5px 5px 5px 18px;border-color:#c98d86;gap:12px}
+.sfield input{font:400 16px "Cabinet Grotesk",sans-serif;color:#2e3e41}.sfield input::placeholder{color:#7b8689}
+.sfield button{height:100%;padding:0 30px;font-size:11px}
+.try{margin-top:16px;gap:10px}.try button{padding:6px 14px;font-size:13px}
+.tip{margin-top:18px;padding-top:16px}
+/* phone stage */
+.phw{padding:0}
+.stage{position:relative;width:min(380px,100%);margin:0 auto;padding:34px 0 34px 34px}
+.stage::before{content:"";position:absolute;right:-22px;top:0;bottom:0;left:74px;background:#f2d4d4;z-index:0}
+.phone3{position:relative;z-index:1;width:290px;margin:0 0 0 0;aspect-ratio:9/17.2;background:#2e3e41;border-radius:36px;padding:9px;box-shadow:0 24px 40px -18px rgba(46,62,65,.45)}
+.scr3{position:relative;height:100%;background:#f9edeb;border-radius:28px;overflow:hidden;padding:12px 16px 0;display:flex;flex-direction:column}
+.stat{display:flex;justify-content:space-between;align-items:center;font:700 10px "Cabinet Grotesk";margin-bottom:10px}.stat i{width:34px;height:10px;border-radius:6px;background:#2e3e41}
+.appbar{border-bottom:1px solid #b9604f;padding-bottom:8px;margin-bottom:12px}.appbar b{font:800 11px "Cabinet Grotesk";letter-spacing:.08em;text-transform:uppercase;color:#93402f}
+.prof{display:flex;gap:12px;align-items:center;background:#f4dcd7;padding:12px}
+.av3{flex:none;width:42px;height:42px;border:1px dashed #c98d86;border-radius:50%;display:grid;place-items:center;color:#1b6698;background:#f9edeb}
+.prof strong{display:block;font:500 14px/18px "Cabinet Grotesk"}.prof small{display:block;font:400 10.5px/15px Literata,serif;color:#2e3e41}
+.tabs3{display:flex;gap:6px;margin:12px 0}.tabs3 span{flex:1;text-align:center;background:#f4dcd7;font:700 8.5px "Cabinet Grotesk";padding:9px 0;color:#2e3e41}.tabs3 .on{background:#2e3e41;color:#fff}
+.d3{font:800 10px "Cabinet Grotesk";letter-spacing:.08em;margin:6px 0 8px}.d3 em{font-style:normal;background:#1b6698;color:#fff;font-size:8px;padding:2px 6px;margin-left:6px;letter-spacing:.06em}
+.k3{font:400 9px Literata,serif;color:#6a7578;margin:8px 0 1px}.v3{font:500 12px/17px "Cabinet Grotesk";margin:0}
+.cta3{position:absolute;left:16px;right:16px;bottom:16px;background:#2e3e41;color:#fff;text-align:center;font:700 9px "Cabinet Grotesk";letter-spacing:.14em;padding:12px 0}
+.stage .tagp{background:#fff;border:1px solid #c98d86;border-radius:0;font:700 11px "Cabinet Grotesk";padding:8px 13px;box-shadow:0 6px 14px rgba(46,62,65,.12);z-index:3;animation:none}
+.stage .t1{left:-58px;top:150px}.stage .t2{right:-14px;bottom:78px}
+/* services */
+.bsv{min-height:176px}.bsv .vb{height:100%;padding:22px 24px}.bsv .bp{flex:1}
+.bsv .go{opacity:1;transform:none;margin-top:18px;color:#1b6698;font:800 11px "Cabinet Grotesk";letter-spacing:.06em}.bsv:not(.act) .go{color:#93402f}
+.bsv.act{border-color:#1b6698;background:#fff}.bsv.act .lbl{color:#1b6698}
+@media(max-width:900px){.bt-hero{grid-template-columns:1fr;gap:36px}.stage{padding-left:0}.stage::before{left:30px}.stage .t1{left:0}}
+
+/* ---- hero polish 2 ---- */
+.bt-hero{padding:56px 0 64px;gap:72px}
+.bt-hero h1{margin:16px 0 16px}
+.bt-hero p.l{color:#2e3e41;margin-bottom:0}
+.sbox{background:#f4dcd7;padding:28px 30px 24px;margin-top:34px}
+.sfield{border-color:#d6aaa3}
+.tip{font-size:12.5px}
+.stage{width:min(400px,100%);padding:0;margin:0 auto}
+.stage::before{left:0;right:0;top:36px;bottom:-30px;background:#f4dcd7}
+.phone3{margin:0 auto;box-shadow:0 28px 44px -20px rgba(46,62,65,.5)}
+.stage .t1{left:-108px;top:260px;right:auto}
+.stage .t2{right:-70px;left:auto;bottom:150px}
+.phw{padding-bottom:30px}
+.scr3{padding-bottom:70px}
+.tl .ent{padding:10px 0 12px;border-top:1px solid rgba(185,96,79,.35)}.tl .ent:first-child{border-top:0;padding-top:2px}
+.tl .d3{margin:0 0 4px}
+.prof .av3{background:#f9edeb}
+@media(max-width:1100px){.stage .t1{left:-40px}.stage .t2{right:-30px}}
+@media(max-width:900px){.stage{width:min(340px,100%)}.stage .t1{left:-6px;top:300px}.stage .t2{right:-6px}}
+.phone3{aspect-ratio:9/18.6}
+
+/* ---- Bureautrack hero v3: rich style in our palette ---- */
+.bt-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:48px;align-items:center;padding:64px 0 120px}
+.bt-hero::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;z-index:-2;background:radial-gradient(1000px 520px at 78% 40%,#f2d4d4 0,rgba(242,212,212,0) 70%),radial-gradient(700px 400px at 5% 0,#fdf3f1 0,rgba(253,243,241,0) 70%),linear-gradient(180deg,#f9edeb 0,#fbf1ef 100%)}
+.bt-hero::after{content:"";position:absolute;left:-100vmax;right:-100vmax;bottom:0;height:260px;z-index:-1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20260%22%20preserveAspectRatio%3D%22xMidYMax%20slice%22%3E%3Cg%20fill%3D%22%23e6c3bd%22%20opacity%3D%22.75%22%3E%3Crect%20x%3D%22300%22%20y%3D%22170%22%20width%3D%22300%22%20height%3D%2270%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22150%22%20width%3D%22240%22%20height%3D%2222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22118%22%20width%3D%22110%22%20height%3D%2234%22%2F%3E%3Cpath%20d%3D%22M405%20118c0-38%2020-52%2045-60%2025%208%2045%2022%2045%2060z%22%2F%3E%3Crect%20x%3D%22446%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%2222%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%2238%22%20r%3D%225%22%2F%3E%3Crect%20x%3D%22262%22%20y%3D%22180%22%20width%3D%2244%22%20height%3D%2260%22%2F%3E%3Cpath%20d%3D%22M262%20180c0-26%2012-34%2022-38%2010%204%2022%2012%2022%2038z%22%2F%3E%3Crect%20x%3D%22594%22%20y%3D%22180%22%20width%3D%2244%22%20height%3D%2260%22%2F%3E%3Cpath%20d%3D%22M594%20180c0-26%2012-34%2022-38%2010%204%2022%2012%2022%2038z%22%2F%3E%3Crect%20x%3D%22340%22%20y%3D%22140%22%20width%3D%2220%22%20height%3D%2214%22%2F%3E%3Cpath%20d%3D%22M340%20140c0-12%205-16%2010-18%205%202%2010%206%2010%2018z%22%2F%3E%3Crect%20x%3D%22540%22%20y%3D%22140%22%20width%3D%2220%22%20height%3D%2214%22%2F%3E%3Cpath%20d%3D%22M540%20140c0-12%205-16%2010-18%205%202%2010%206%2010%2018z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f9edeb%22%20opacity%3D%22.9%22%3E%3Crect%20x%3D%22322%22%20y%3D%22180%22%20width%3D%228%22%20height%3D%2260%22%2F%3E%3Crect%20x%3D%22346%22%20y%3D%22180%22%20width%3D%228%22%20height%3D%2260%22%2F%3E%3Crect%20x%3D%22370%22%20y%3D%22180%22%20width%3D%228%22%20height%3D%2260%22%2F%3E%3Crect%20x%3D%22394%22%20y%3D%22180%22%20width%3D%228%22%20height%3D%2260%22%2F%3E%3Crect%20x%3D%22418%22%20y%3D%22180%22%20width%3D%228%22%20height%3D%2260%22%2F%3E%3Crect%20x%3D%22474%22%20y%3D%22180%22%20width%3D%228%22%20height%3D%2260%22%2F%3E%3Crect%20x%3D%22498%22%20y%3D%22180%22%20width%3D%228%22%20height%3D%2260%22%2F%3E%3Crect%20x%3D%22522%22%20y%3D%22180%22%20width%3D%228%22%20height%3D%2260%22%2F%3E%3Crect%20x%3D%22546%22%20y%3D%22180%22%20width%3D%228%22%20height%3D%2260%22%2F%3E%3Crect%20x%3D%22570%22%20y%3D%22180%22%20width%3D%228%22%20height%3D%2260%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23d3e0ea%22%20opacity%3D%22.8%22%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22215%22%20r%3D%2234%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%22222%22%20r%3D%2228%22%2F%3E%3Ccircle%20cx%3D%22750%22%20cy%3D%22212%22%20r%3D%2236%22%2F%3E%3Ccircle%20cx%3D%22800%22%20cy%3D%22224%22%20r%3D%2228%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22230%22%20r%3D%2224%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%20235c150-30%20300-8%20450-14s300-24%20450%208v31H0z%22%20fill%3D%22%23f2d4d4%22%20opacity%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M0%20250c200-18%20450-6%20900-22v32H0z%22%20fill%3D%22%23e8b8af%22%20opacity%3D%22.55%22%2F%3E%3C%2Fsvg%3E") center bottom/min(1100px,100%) auto no-repeat;opacity:.9;pointer-events:none}
+.pillb{display:inline-block;background:#f6d6c9;color:#93402f;font:800 15px "Cabinet Grotesk",sans-serif;letter-spacing:.1em;padding:9px 20px;border-radius:10px}
+.bt-hero h1{font:700 clamp(36px,4vw,54px)/1.12 Literata,serif;color:#1d2a2c;margin:22px 0 18px;max-width:640px;letter-spacing:-.01em}
+.bt-hero h1 em{display:block;font:700 clamp(36px,4vw,54px)/1.12 Literata,serif;color:#1b6698;margin-top:6px}
+.bt-hero p.l{font:400 18px/28px "Cabinet Grotesk",sans-serif;color:#2e3e41;max-width:520px;margin:0}
+.sbox{background:#fff;border:1px solid #f0dcd8;border-radius:22px;box-shadow:0 20px 44px -18px rgba(147,64,47,.28);padding:26px 28px 22px;margin-top:38px;max-width:640px}
+.chips{display:flex;align-items:center;gap:0;justify-content:space-between}
+.seg{display:inline-flex;background:#f6ecea;border:1px solid #ecd6d2;border-radius:14px;overflow:hidden}
+.chip{border:0!important;border-radius:0;background:transparent;color:#1d2a2c;font:800 15px "Cabinet Grotesk",sans-serif;letter-spacing:0;padding:13px 28px;line-height:1;min-width:84px;transition:background .15s,color .15s}
+.chip+.chip{border-left:1px solid #ecd6d2!important}
+.chip.on{background:linear-gradient(180deg,#1f7bb4,#145a88);color:#fff;border-left-color:transparent!important}
+.cadre{display:flex;align-items:center;gap:14px;font:700 12px "Cabinet Grotesk";letter-spacing:.16em;text-transform:uppercase;color:#2e3e41;margin-left:0}
+.cadre select{font:500 16px "Cabinet Grotesk",sans-serif;letter-spacing:0;text-transform:none;width:190px;border:0;border-bottom:1px solid #2e3e41;background:none;padding:8px 2px;color:#111}
+.sfield{display:flex;align-items:center;gap:12px;height:62px;margin-top:20px;background:#fff;border:1px solid #ead2cd;border-radius:14px;padding:5px 5px 5px 18px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.sfield:focus-within{border-color:#1b6698;outline:3px solid rgba(27,102,152,.15)}
+.sfield input{flex:1;border:0;outline:0;font:400 17px "Cabinet Grotesk",sans-serif;color:#1d2a2c;min-width:0;background:none}.sfield input::placeholder{color:#6f7b7e}
+.sfield button{display:flex;align-items:center;gap:10px;height:100%;border:0;border-radius:10px;padding:0 28px;background:linear-gradient(180deg,#1f7bb4,#145a88);color:#fff;font:800 16px "Cabinet Grotesk",sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.sfield button:hover{filter:brightness(1.08)}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px;font:600 16px "Cabinet Grotesk",sans-serif;color:#1d2a2c}
+.try button{border:1px solid #e3cbc6;background:#fff;border-radius:10px;padding:9px 18px;font:500 15px "Cabinet Grotesk",sans-serif;color:#1d2a2c;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:.15s}.try button:hover{border-color:#1b6698;color:#1b6698}
+.tip{display:flex;gap:10px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid #f0dcd8;font:400 15px "Cabinet Grotesk",sans-serif;color:#2e3e41}
+/* phone */
+.phw{padding:0;display:flex;justify-content:center}
+.stage{position:relative;width:min(440px,100%);height:640px;display:grid;place-items:center}
+.stage::before{display:none}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);border:1px solid rgba(27,102,152,.16);pointer-events:none}
+.r1{width:380px;height:380px;background:radial-gradient(circle,rgba(27,102,152,.10),rgba(27,102,152,.02))}.r2{width:520px;height:520px}.r3{width:660px;height:660px;border-color:rgba(147,64,47,.14)}
+.phone4{position:relative;z-index:1;width:310px;height:610px;background:#fff;border:7px solid #1d3347;border-radius:44px;box-shadow:0 30px 60px -20px rgba(29,51,71,.55),0 0 0 2px #fff;overflow:hidden}
+.scr4{height:100%;padding:12px 16px 0;background:linear-gradient(180deg,#fff,#fbf4f2);display:flex;flex-direction:column;position:relative}
+.stat4{display:flex;justify-content:space-between;align-items:center;font:700 11px "Cabinet Grotesk";margin-bottom:12px;padding:0 2px}.sig{display:flex;gap:5px;align-items:center}
+.ttl{margin:0 0 12px;font:800 16px "Cabinet Grotesk";letter-spacing:.01em;color:#1d2a2c}
+.prof4{display:flex;gap:12px;align-items:center;background:#e8f1f8;border-radius:16px;padding:14px}
+.av4{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(27,102,152,.15)}
+.prof4 strong{display:block;font:700 15px/19px "Cabinet Grotesk";color:#1d2a2c}.prof4 small{display:block;font:500 11.5px/16px "Cabinet Grotesk";color:#2e3e41}
+.tabs4{display:flex;gap:5px;margin:12px 0 14px}.tabs4 span{flex:1;text-align:center;background:#f2ecea;border-radius:8px;font:700 9px "Cabinet Grotesk";padding:9px 0;color:#2e3e41}.tabs4 .on{background:linear-gradient(180deg,#1f7bb4,#145a88);color:#fff}
+.tl4{position:relative;padding-left:20px}.tl4::before{content:"";position:absolute;left:5px;top:8px;bottom:70px;width:1px;background:#bcd3e3}
+.en{position:relative;padding:0 0 12px;margin-bottom:10px;border-bottom:1px solid #eadcd9}.en:last-child{border:0}
+.dt{position:absolute;left:-20px;top:3px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #1b6698}.dt.on{background:#1b6698}
+.d4{margin:0 0 5px;font:800 11px "Cabinet Grotesk";letter-spacing:.04em;display:flex;align-items:center;gap:8px}.d4 em{font:700 9px "Cabinet Grotesk";font-style:normal;background:#1b6698;color:#fff;border-radius:5px;padding:3px 8px;letter-spacing:.02em}
+.k4{margin:5px 0 0;font:500 10px "Cabinet Grotesk";color:#586366}.v4{margin:1px 0 0;font:700 12.5px/17px "Cabinet Grotesk";color:#1d2a2c}
+.cta4{position:absolute;left:16px;right:16px;bottom:18px;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#1f7bb4,#145a88);color:#fff;border-radius:999px;padding:14px 0;font:700 14px "Cabinet Grotesk"}
+.tg{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:13px 18px;font:700 14px "Cabinet Grotesk",sans-serif;color:#1d2a2c;box-shadow:0 14px 30px -8px rgba(29,51,71,.3);white-space:nowrap}
+.tg i{width:9px;height:9px;border-radius:50%;background:#1b6698}
+.t1{left:-34px;top:230px}.t2{right:-44px;bottom:152px}
+@media(max-width:1100px){.t1{left:-6px}.t2{right:-6px}.r3{display:none}}
+@media(max-width:900px){.bt-hero{grid-template-columns:1fr;padding:40px 0 100px}.stage{height:auto;min-height:640px}.chips{flex-wrap:wrap;gap:14px}}
+.bt-hero h1,.bt-hero h1 em{font-size:clamp(32px,3.5vw,50px)}.bt-hero h1{max-width:none}
+
+/* ---- hero fonts = home-page font style ---- */
+.bt-hero h1{font:500 clamp(32px,3.2vw,46px)/1.22 "Cabinet Grotesk",sans-serif;color:#000;letter-spacing:0}
+.bt-hero h1 em{font:500 clamp(32px,3.2vw,46px)/1.22 Literata,serif;font-style:normal;color:#1b6698;letter-spacing:0;margin-top:4px}
+.bt-hero p.l{font:400 18px/24px Literata,serif;color:#2e3e41}
+.pillb{font:800 14px "Cabinet Grotesk",sans-serif;letter-spacing:1.2px}
+.chip{font:700 15px "Cabinet Grotesk",sans-serif}
+.cadre{font:700 12px "Cabinet Grotesk",sans-serif;letter-spacing:.2em}
+.cadre select,.sfield input,.try button{font-family:"Cabinet Grotesk",sans-serif;font-weight:400}
+.try{font:500 16px "Cabinet Grotesk",sans-serif}
+.sfield button{font:700 16px "Cabinet Grotesk",sans-serif}
+.tip{font:400 14px/20px Literata,serif;color:#2e3e41}
+.ttl{font:800 14px "Cabinet Grotesk";letter-spacing:1.2px;color:#93402f}
+.prof4 strong{font:500 16px/20px "Cabinet Grotesk"}.prof4 small{font:400 12px/16px Literata,serif}
+.tabs4 span{font:700 9px "Cabinet Grotesk"}
+.d4{font:800 11px "Cabinet Grotesk";letter-spacing:.06em}
+.k4{font:400 10px Literata,serif;color:#586366}.v4{font:500 13px/17px "Cabinet Grotesk"}
+.cta4{font:700 14px "Cabinet Grotesk"}
+.tg{font:500 15px "Cabinet Grotesk"}
+.stat4{font:700 11px "Cabinet Grotesk"}
+.pillb{display:block;background:none;padding:0;border-radius:0;font:800 20px/24px "Cabinet Grotesk",sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#93402f}
+
+/* ---- hero: exact home-page type scale + rhythm ---- */
+.pillb{margin:0 0 15px}
+.bt-hero h1,.bt-hero h1 em{font-size:32px;line-height:38px}
+.bt-hero h1{font-family:"Cabinet Grotesk",sans-serif;font-weight:500;margin:0 0 14px}
+.bt-hero h1 em{font-family:Literata,serif;font-weight:500;margin-top:0}
+.bt-hero p.l{font:400 18px/24px Literata,serif;color:#2e3e41;margin:0}
+.sbox{margin-top:26px}
+.tip{font:400 12px/20px Literata,serif}
+.try{font-size:14px}.try button{font-size:14px}
+.chip{font-size:14px}.cadre{font-size:12px}.cadre select{font-size:14px}
+.sfield input{font-size:16px}.sfield button{font-size:14px}
+.bt-hero{padding-top:34px}
+.prof4 strong{font-size:16px}
+.bt-hero h1 em{font-family:"Cabinet Grotesk",sans-serif;font-weight:500;font-size:32px;line-height:38px;margin:0;letter-spacing:0}.bt-hero h1{margin-bottom:16px}.sfield input{font-size:18px;color:#2e3e41}.sfield input::placeholder{color:#2e3e41;opacity:.65}
+
+/* ---- search card refinement ---- */
+.sbox{border:1px solid #f2e0dc;border-radius:24px;padding:24px;box-shadow:0 18px 40px -22px rgba(147,64,47,.35),0 2px 6px rgba(147,64,47,.05)}
+.chips{gap:16px}
+.seg{background:#f6ecea;border:0;border-radius:14px;padding:4px;gap:2px}
+.chip{border:0!important;border-radius:10px;padding:12px 26px;min-width:88px;color:#2e3e41;font:700 14px "Cabinet Grotesk",sans-serif;background:transparent}
+.chip+.chip{border-left:0!important}
+.chip:hover:not(.on){background:rgba(255,255,255,.7)}
+.chip.on{background:#1b6698;color:#fff;box-shadow:0 4px 10px -2px rgba(27,102,152,.45)}
+.cadre{background:#f6ecea;border-radius:14px;height:52px;padding:0 16px 0 18px;gap:10px;font:700 11px "Cabinet Grotesk",sans-serif;letter-spacing:.18em}
+.cadre select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23222' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 2px center;border:0;border-bottom:0;width:128px;padding:0 22px 0 0;font:500 15px "Cabinet Grotesk",sans-serif;color:#111;cursor:pointer;outline:0}
+.sfield{height:64px;margin-top:18px;border:1.5px solid #ecd6d2;border-radius:16px;padding:6px 6px 6px 20px;box-shadow:none;background:#fff;transition:border-color .15s,box-shadow .15s}
+.sfield:hover{border-color:#dcb9b3}
+.sfield:focus-within{border-color:#1b6698;box-shadow:0 0 0 4px rgba(27,102,152,.14);outline:0}
+.sfield button{border-radius:11px;background:#1b6698;padding:0 26px;box-shadow:none;transition:background .15s}
+.sfield button:hover{background:#145a88;filter:none}
+.try{margin-top:20px;gap:10px}
+.try{color:#586366;font:700 11px "Cabinet Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.try button{border:0;background:#f6ecea;border-radius:999px;padding:9px 18px;font:500 14px "Cabinet Grotesk",sans-serif;letter-spacing:0;text-transform:none;color:#1d2a2c;box-shadow:none}
+.try button:hover{background:#1b6698;color:#fff}
+.tip{margin-top:20px;padding:13px 16px;border:0;background:#fbf3f1;border-radius:12px;gap:12px;font:400 13px/20px Literata,serif;color:#2e3e41}
+.tip svg{flex:none}
+.bt-hero h1 em{color:#000}
+
+/* ---- full-width red section lines + soft skyline edges ---- */
+html,body{overflow-x:clip}
+.bsec,.bsec2{border-top:0!important;position:relative}
+.bsec::before,.bsec2::before{content:"";position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);border-top:1px solid #b9604f;pointer-events:none}
+.bt-hero::after{left:50%;right:auto;width:min(1100px,100vw);transform:translateX(-50%);background-size:100% auto;background-position:center bottom;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+
+/* ---- red section lines: container width only ---- */
+.bsec,.bsec2{border-top:1px solid #b9604f!important}
+.bsec::before,.bsec2::before{display:none!important}
+
+/* ---- section lines like live ---- */
+.bsec,.bsec2{border-top:2px solid #93402f!important}
+.bar{border-bottom:1px solid rgba(175,223,232,.2)}
+
+/* ---- all 3 service cards identical (selected card no longer highlighted) ---- */
+.bsv,.bsv.act{background:#f4dcd7!important;border:1px solid transparent!important;box-shadow:none!important}
+.bsv .lbl,.bsv.act .lbl{color:#c2352b!important}
+.bsv .go,.bsv.act .go{color:#93402f!important;opacity:1;transform:none}
+
+/* ---- How to use: same style as From the Corridors on home ---- */
+.bsec .g3.num{gap:18px 24px}
+.bsec .ni{gap:6px}
+.bsec .ni .n{font:400 40px/40px "Cabinet Grotesk",sans-serif;color:#2e3e41;min-width:50px}
+.bsec .ni h3{font:500 22px/28px "Cabinet Grotesk",sans-serif;color:#000;margin:0}
+.bsec .ni .bp{font:400 14px/20px Literata,serif;color:#2e3e41;margin:8px 0 0}
+.bsec .ni .chipline{border:0;padding:0;margin-top:14px;font:400 12px/20px Literata,serif;color:#2e3e41}
+
+/* header search: smaller text so the placeholder fits */
+.osearch input{font:400 14px "Cabinet Grotesk",sans-serif!important;color:#2e3e41}
+.osearch input::placeholder{color:#2e3e41;opacity:.65}
+.osearch .svc-s{width:84px!important}.osearch .cad-s{width:118px!important;margin-right:8px!important}
+.osearch select{font-size:13px}
+
+/* ---- Services + How-to: cleaner spacing, home-page section rhythm ---- */
+.bsec{padding:44px 0 48px!important}
+.bsec .sh{margin-bottom:16px}
+.bsub{margin:0 0 32px!important}
+.bsec .g3{gap:24px}
+.bsv{min-height:0!important}
+.bsv .vb{padding:26px 28px!important;min-height:178px}
+.bsv .lbl{margin:0 0 10px!important}
+.bsv .h3,.bsv h3{margin:0 0 12px!important}
+.bsv .bp{margin:0!important;flex:0 0 auto!important}
+.bsv .go{margin-top:auto!important;padding-top:22px;font-size:11px}
+.bsec .g3.num{gap:36px 40px}
+.bsec .ni{gap:10px}
+.bsec .ni .bp{margin:10px 0 0!important;max-width:40ch}
+.bsec .ni .chipline{margin-top:18px!important}
+.bsec .ni .n{min-width:56px}
+
+/* ---- consistent rhythm: 40px above and below every red line; CTA line = container width ---- */
+.bsec{padding:40px 0 40px!important}
+.bsec2{border-top:0!important;margin-top:0!important;padding-top:40px;padding-bottom:0;position:relative}
+.bsec2::before{content:"";display:block!important;position:absolute;top:0;left:max(16px,calc(9.09vw - 47px));right:max(16px,calc(9.09vw - 47px));width:auto;transform:none;border-top:2px solid #93402f}
+.bsec2 .nlw{margin-left:max(16px,calc(9.09vw - 47px));margin-right:max(16px,calc(9.09vw - 47px));max-width:none;width:auto}
+.bfaq{margin-top:40px!important}
+@media(max-width:1000px){.bsec2::before{left:16px;right:16px}.bsec2 .nlw{margin:0 16px}}
+
+/* ---- bigger store buttons in the app banner ---- */
+.bigband .store{padding:16px 26px!important;border-radius:10px;min-width:160px;gap:2px}
+.bigband .store small{font-size:11px;line-height:13px;letter-spacing:.02em}
+.bigband .store b{font-size:20px;line-height:24px;font-weight:500}
+.bigband>div[style*="display:flex"]{gap:14px!important}
+@media(max-width:1000px){.bigband .store{min-width:0;flex:1}}
+
+.bigband .store{padding:14px 22px!important;min-width:0}
+.bigband .store b{font-size:19px}
+.bigband{gap:20px!important}
+.bigband .nlt{min-width:0!important;width:auto!important;flex:0 0 auto}
+.bigband p{flex:1 1 240px;min-width:220px}
+.bigband .nlt h2{font-size:28px!important;max-width:360px}
+
+.bigband .store{flex-direction:row!important;align-items:center;gap:12px!important}
+.bigband .store .stx{display:flex;flex-direction:column;gap:2px;text-align:left}
+.bigband .store .sti{flex:none;display:block}
+
+/* ---- FAQ icons: perfectly centred ---- */
+.bfaq summary{display:flex!important;align-items:center;justify-content:space-between;gap:16px;line-height:28px}
+.bfaq summary::after{content:""!important;flex:none;width:26px;height:26px;border:1px solid #2e3e41;border-radius:50%;display:block!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23111' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M6 1.5v9M1.5 6h9'/%3E%3C/svg%3E") center/12px 12px no-repeat!important;font-size:0}
+.bfaq details[open] summary::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23111' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M2 2l8 8M10 2l-8 8'/%3E%3C/svg%3E") center/12px 12px no-repeat!important}
+
+/* ---- app banner: centred title block (like home bands) + slightly smaller store buttons ---- */
+.bigband .nlt{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:360px!important;flex:0 0 360px!important}
+.bigband .nlt small{margin:0 0 18px!important;padding-left:5px;text-align:center}
+.bigband .nlt h2{text-align:center;max-width:none!important;font-size:28px!important;line-height:34px!important}
+.bigband .store{padding:11px 18px!important;gap:10px!important;border-radius:9px}
+.bigband .store small{font-size:10px;line-height:12px}
+.bigband .store b{font-size:17px!important;line-height:21px!important}
+.bigband .store .sti{width:22px;height:26px}
+@media(max-width:1000px){.bigband .nlt{width:100%!important;flex-basis:100%!important}}
+
+/* ---- search card: our home-page design language (flat, square, thin lines) ---- */
+.sbox{background:#f4dcd7!important;border:0!important;border-top:2px solid #93402f!important;border-radius:0!important;box-shadow:none!important;padding:26px 28px 24px!important;max-width:640px}
+.chips{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.seg{display:inline-flex;background:#fff!important;border:1px solid #2e3e41!important;border-radius:0!important;padding:0!important;gap:0!important;overflow:hidden}
+.chip{border:0!important;border-radius:0!important;background:transparent!important;color:#2e3e41!important;box-shadow:none!important;height:46px;min-width:88px;padding:0 24px!important;font:700 13px "Cabinet Grotesk",sans-serif!important;letter-spacing:.14em!important;display:grid;place-items:center}
+.chip+.chip{border-left:1px solid #2e3e41!important}
+.chip.on{background:#2e3e41!important;color:#fff!important}
+.chip:hover:not(.on){background:#f9edeb!important}
+.cadre{background:none!important;border-radius:0!important;height:auto;padding:0!important;gap:12px!important;font:700 11px "Cabinet Grotesk",sans-serif;letter-spacing:.2em;color:#2e3e41}
+.cadre select{height:46px;width:176px!important;background-color:#fff!important;border:1px solid #d6aaa3!important;border-radius:0!important;padding:0 36px 0 14px!important;font:500 15px "Cabinet Grotesk",sans-serif!important;color:#111;background-position:right 14px center!important}
+.sfield{height:58px!important;margin-top:18px!important;background:#fff;border:1px solid #d6aaa3!important;border-radius:0!important;padding:0 0 0 18px!important;box-shadow:none!important;gap:12px}
+.sfield:focus-within{border-color:#1b6698!important;outline:1px solid #1b6698!important;box-shadow:none!important}
+.sfield input{font:400 16px "Cabinet Grotesk",sans-serif!important;color:#2e3e41}.sfield input::placeholder{color:#2e3e41;opacity:.6}
+.sfield button{height:100%!important;border-radius:0!important;background:#1b6698!important;padding:0 32px!important;font:500 14px "Cabinet Grotesk",sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;box-shadow:none!important;gap:10px}
+.sfield button:hover{background:#145a88!important}
+.try{margin-top:20px!important;gap:10px!important;font:700 11px "Cabinet Grotesk",sans-serif;letter-spacing:.2em;color:#2e3e41;text-transform:uppercase;align-items:center}
+.try button{height:38px;border:1px solid #c98d86!important;background:transparent!important;border-radius:0!important;padding:0 16px!important;font:400 14px "Cabinet Grotesk",sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#111!important;box-shadow:none!important}
+.try button:hover{background:#fff!important;border-color:#1b6698!important;color:#1b6698!important}
+.tip{margin-top:22px!important;padding:16px 0 0!important;background:none!important;border:0!important;border-top:1px solid rgba(147,64,47,.35)!important;border-radius:0!important;font:400 12px/20px Literata,serif!important;color:#2e3e41!important;gap:10px}
+@media(max-width:700px){.chips{flex-wrap:wrap}.cadre select{width:100%!important}}
+
+/* ---- phone screen content: no rounded corners ---- */
+.prof4,.av4,.tabs4 span,.d4 em,.cta4,.dt,.stat4 i{border-radius:0!important}
+.av4{box-shadow:none;border:1px solid #d6e3ee}
+.cta4{box-shadow:none}
+
+/* ---- footer: pixel values measured from live site ---- */
+footer .fm{padding:30px 12px 31px!important}
+footer .fm>a:first-child{padding:18px 0 0 0!important}
+footer .lg{width:150px!important;height:auto!important}
+footer .stores{margin-top:8px!important}
+footer .fl{padding-top:5px!important}
+footer .fb{align-items:start!important;padding:29px 0 31px!important}
+footer .fb span:nth-child(2),footer .fb span:last-child{line-height:15px}
+footer{padding:0!important}
+@media(max-width:900px){footer .fm{padding:30px 0 28px!important}footer .fm>a:first-child{padding:0!important}footer .lg{width:150px!important;margin:auto}}
+footer .lg{width:150px!important;height:auto!important}
+footer .lg{width:150px!important;height:37px!important}
+
+/* ---- search card v2: fewer outlines, clearer hierarchy ---- */
+.sbox{padding:24px 28px 22px!important}
+.sblabel{font:800 12px/16px "Cabinet Grotesk",sans-serif;letter-spacing:.2em;color:#93402f;margin:0 0 18px}
+.seg{border:0!important;gap:2px!important;background:none!important}
+.chip{background:#fff!important;border:0!important;border-left:0!important;height:44px;min-width:84px;color:#2e3e41!important}
+.chip+.chip{border-left:0!important}
+.chip.on{background:#2e3e41!important;color:#fff!important}
+.cadre select{border:0!important;height:44px;background-color:#fff!important}
+.cadre{gap:10px!important}
+.sfield{height:56px!important;margin-top:16px!important;border:0!important;box-shadow:0 0 0 1px rgba(147,64,47,.22)!important}
+.sfield:focus-within{box-shadow:0 0 0 2px #1b6698!important;outline:0!important}
+.try{margin-top:18px!important}
+.try button{background:#fff!important;border:0!important;height:36px;color:#2e3e41!important}
+.try button:hover{background:#fff!important;color:#1b6698!important;box-shadow:inset 0 -2px 0 #1b6698}
+.tip{margin-top:20px!important;border-top:1px solid rgba(147,64,47,.25)!important}
+.bt-hero h1 em{color:#1b5c82!important}
+
+/* ---- app banner: bigger description, stacked store buttons ---- */
+.bigband p{font:500 18px/26px "Cabinet Grotesk",sans-serif!important;color:#2e3e41!important;flex:1 1 280px!important;min-width:260px;text-align:left}
+.bigband>div[style*="display:flex"]{flex-direction:column!important;gap:12px!important;align-items:stretch}
+.bigband .store{min-width:176px!important;justify-content:flex-start}
+@media(max-width:1000px){.bigband>div[style*="display:flex"]{flex-direction:row!important}}
+
+/* ---- app banner fonts = newsletter band fonts on live home ---- */
+.bigband .nlt{width:400px!important;flex:0 0 400px!important}
+.bigband .nlt small{font:700 14px/20px "Cabinet Grotesk",sans-serif!important;letter-spacing:5px!important;color:#000!important;margin:0 0 20px!important}
+.bigband .nlt h2{font:500 36px/40px Literata,serif!important;color:#000!important}
+.bigband p{font:500 22px/28px "Cabinet Grotesk",sans-serif!important;color:#000!important}
+@media(max-width:1000px){.bigband .nlt{width:100%!important;flex-basis:100%!important}.bigband .nlt h2{font-size:30px!important;line-height:36px!important}}
+.bigband .nlt{width:410px!important;flex:0 0 410px!important}.bigband .nlt h2{font-size:32px!important;line-height:38px!important;white-space:nowrap}
+@media(max-width:1000px){.bigband .nlt h2{white-space:normal;font-size:28px!important;line-height:34px!important}}
+
+/* ---- service cards = home page card anatomy (tile on top, label, title, byline row) ---- */
+.bsv{padding:0!important;display:flex!important;flex-direction:column;overflow:hidden;min-height:0!important;cursor:pointer}
+.bsv .tile{display:grid;place-items:center;height:150px;width:100%}
+.bsv .tile b{font:500 56px/1 Literata,serif;letter-spacing:.02em}
+.bsv .t-ias{background:#afdfe8;color:#1b5c82}.bsv .t-ips{background:#e8b8af;color:#93402f}.bsv .t-irs{background:#eecfcf;color:#93402f}
+.bsv .vb{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:14px 14px 14px!important;min-height:0!important;flex:1}
+.bsv .lbl{font:800 11px "Cabinet Grotesk",sans-serif!important;letter-spacing:.1em;color:#c2352b!important;margin:0 0 6px!important}
+.bsv .h3{font:500 20px/26px "Cabinet Grotesk",sans-serif!important;color:#000;margin:0 0 6px!important}
+.bsv .bp{font:400 14px/20px Literata,serif!important;color:#2e3e41;margin:0 0 14px!important}
+.bsv .meta2{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:center;font:400 12px/20px Literata,serif;color:#2e3e41}
+.bsv .meta2 svg{color:#1b6698}
+.bsv .go{display:none!important}
+.bsv .vb{padding-top:18px!important}.bsv .h3{margin-top:0!important}
+
+/* ---- How to use: home-page card style ---- */
+.bsec .g3.num{gap:24px!important;align-items:stretch}
+.bsec .g3.num .ni{background:#f4dcd7;flex-direction:column;gap:0!important;padding:22px 24px 18px;min-height:230px}
+.bsec .g3.num .ni .n{display:block;min-width:0!important;margin:0 0 14px;font:400 40px/40px "Cabinet Grotesk",sans-serif;color:#2e3e41}
+.bsec .g3.num .ni>div{display:flex;flex-direction:column;flex:1}
+.bsec .g3.num .ni h3{font:500 22px/28px "Cabinet Grotesk",sans-serif;margin:0}
+.bsec .g3.num .ni .bp{margin:8px 0 0!important;max-width:none!important}
+.bsec .g3.num .ni .chipline{margin-top:auto!important;padding-top:18px;font:400 12px/20px Literata,serif;color:#2e3e41}
+
+/* ---- How to use: exactly the From the Corridors layout ---- */
+.bsec .g3.num{gap:18px 24px!important}
+.bsec .g3.num .ni{background:none!important;flex-direction:row!important;gap:6px!important;padding:0!important;min-height:0!important;align-items:flex-start}
+.bsec .g3.num .ni .n{margin:0!important;min-width:50px!important;font:400 40px/40px "Cabinet Grotesk",sans-serif;color:#2e3e41}
+.bsec .g3.num .ni>div{display:block!important;flex:1}
+.bsec .g3.num .ni h3{font:500 22px/28px "Cabinet Grotesk",sans-serif;margin:0}
+.bsec .g3.num .ni .bp{margin:6px 0 0!important;font:400 14px/20px Literata,serif;color:#2e3e41}
+.bsec .g3.num .ni .meta{margin-top:14px!important;padding:0!important}
+@media(max-width:900px){.bsec .g3.num{gap:28px!important}}
+
+/* ---- search card v3: dark console style ---- */
+.sbox{background:#2e3e41!important;border:0!important;border-radius:0!important;box-shadow:0 24px 40px -24px rgba(46,62,65,.6)!important;padding:28px 30px 24px!important}
+.sblabel{color:#f4dcd7!important;letter-spacing:.22em!important}
+.seg{gap:0!important;border:1px solid rgba(249,237,235,.45)!important}
+.chip{background:transparent!important;color:#f9edeb!important;border:0!important;border-left:0!important}
+.chip+.chip{border-left:1px solid rgba(249,237,235,.45)!important}
+.chip:hover:not(.on){background:rgba(249,237,235,.12)!important}
+.chip.on{background:#f4dcd7!important;color:#2e3e41!important}
+.cadre{color:#f4dcd7!important}
+.cadre select{background-color:#fff!important}
+.sfield{box-shadow:none!important;border:0!important}
+.sfield:focus-within{box-shadow:0 0 0 3px #f4dcd7!important}
+.sfield button{background:#f4dcd7!important;color:#2e3e41!important;font-weight:700!important}
+.sfield button:hover{background:#fff!important}
+.try{color:#f4dcd7!important}
+.try button{background:transparent!important;color:#f9edeb!important;box-shadow:inset 0 -1px 0 rgba(249,237,235,.5)!important;padding:0 6px!important;height:30px}
+.try button:hover{color:#fff!important;box-shadow:inset 0 -2px 0 #f4dcd7!important;background:transparent!important}
+.tip{border-top:1px solid rgba(249,237,235,.25)!important;color:#f9edeb!important}
+.tip svg{stroke:#f4dcd7!important}
+
+/* ---- search card v4: home-page style (flat pink, square, maroon top line, thin lines) ---- */
+.sbox{background:#f4dcd7!important;border:0!important;border-top:2px solid #93402f!important;border-radius:0!important;box-shadow:none!important;padding:26px 28px 24px!important}
+.sblabel{color:#93402f!important;letter-spacing:.2em!important}
+.seg{border:0!important;gap:2px!important;background:none!important}
+.chip,.chip+.chip{background:#fff!important;color:#2e3e41!important;border:0!important;border-left:0!important}
+.chip:hover:not(.on){background:#f9edeb!important}
+.chip.on{background:#2e3e41!important;color:#fff!important}
+.cadre{color:#2e3e41!important}
+.cadre select{background-color:#fff!important}
+.sfield{border:1px solid #d6aaa3!important;box-shadow:none!important;background:#fff!important}
+.sfield:focus-within{border-color:#1b6698!important;box-shadow:0 0 0 1px #1b6698!important}
+.sfield button{background:#1b6698!important;color:#fff!important;font-weight:500!important}
+.sfield button:hover{background:#145a88!important}
+.try{color:#2e3e41!important}
+.try button{background:#fff!important;color:#000!important;box-shadow:none!important;padding:0 16px!important;height:36px}
+.try button:hover{background:#fff!important;color:#1b6698!important;box-shadow:inset 0 -2px 0 #1b6698!important}
+.tip{border-top:1px solid rgba(147,64,47,.35)!important;color:#2e3e41!important}
+.tip svg{stroke:#1b6698!important}
+</style></head><body><div class="bar"><div class="w"><span id="d">Tue, Dec 01, 2026</span><a href="#">Subscribe to TS</a></div></div><header><div class="w"><a href="index.html" aria-label="The Secretariat"><svg class="lg" width="512" height="138" viewBox="0 0 512 138" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#hclip0_1300_401)">
+<path d="M54.8466 78.8258C52.0905 67.7037 45.7038 61.5063 39.5151 61.5063C33.9205 61.5063 29.7781 64.5637 29.7781 71.6369C29.7781 79.5034 36.858 82.9574 43.8389 86.494C51.4964 90.2289 60.2596 94.2778 60.2596 106.672C60.2596 116.423 55.1436 127.049 36.5775 127.049C30.7848 127.049 23.1108 126.256 17.7968 121.629L16.328 104.508H18.3744C22.0051 116.423 29.2831 124.488 36.561 124.488C45.2087 124.488 46.8755 118.687 46.8755 114.06C46.8755 107.565 43.1458 103.929 34.5971 99.5993C26.4445 95.4677 17.4007 91.5345 17.4007 78.644C17.4007 67.0261 24.2826 58.9613 40.0102 58.9613C44.5321 58.9613 51.711 60.0355 56.8105 63.192V78.8423H54.8466V78.8258Z" fill="#F9EDEB"/>
+<path d="M82.9533 101.266C82.9533 112.388 86.0064 120.353 94.9511 120.353C100.546 120.353 104.886 118.882 108.517 111.297L110.184 112.09C106.949 120.948 101.14 126.65 90.0332 126.65C72.6387 126.749 68.0178 115.429 68.0178 102.736C68.0178 90.0443 73.6124 78.9221 90.4292 78.9221C108.517 78.9221 110.58 90.8375 110.58 97.7124C110.58 100.869 108.814 101.266 105.464 101.266H82.9533V101.266ZM93.3668 98.6048C95.2317 98.6048 96.1229 98.3074 96.1229 95.845C96.1229 88.6561 95.1492 81.4672 89.9341 81.4672C84.7191 81.4672 82.9533 90.3252 82.9533 98.5883H93.3668V98.6048Z" fill="#F9EDEB"/>
+<path d="M159.71 111.694C156.756 122.518 148.801 126.551 139.361 126.551C126.093 126.551 118.039 118.783 118.039 103.232C118.039 87.681 126.687 78.9221 141.622 78.9221C149.676 78.9221 159.017 82.3596 159.017 89.251C159.017 93.3826 154.297 95.1509 150.963 95.1509C148.405 95.1509 146.639 94.0601 146.243 91.6969C145.071 84.9046 144.081 81.4672 140.153 81.4672C136.226 81.4672 132.975 88.1603 132.975 100.274C132.975 116.023 139.361 120.353 144.675 120.353C149.395 120.353 154.61 118.883 158.142 110.999L159.71 111.694V111.694Z" fill="#F9EDEB"/>
+<path d="M183.495 118.784C183.495 122.618 183.99 122.816 190.971 123.213V125.477H163.642V123.213C168.659 122.915 169.137 122.618 169.137 118.784V89.0529C169.137 85.4172 168.444 84.6239 167.174 84.3264L164.219 83.9298V81.7649L182.01 79.005L183.083 88.458C188.677 82.0623 191.433 78.9224 195.46 78.9224C199.487 78.9224 202.144 81.3848 202.144 85.7146C202.144 89.2678 199.487 93.8786 195.262 93.8786C193.397 93.8786 192.308 93.0853 191.037 92.1103C188.974 90.4411 187.588 89.4496 186.218 89.4496C184.056 89.4496 183.462 91.5153 183.462 96.0435V118.784H183.495Z" fill="#F9EDEB"/>
+<path d="M221.727 101.266C221.727 112.388 224.78 120.353 233.725 120.353C239.319 120.353 243.643 118.882 247.29 111.297L248.957 112.09C245.723 120.948 239.913 126.65 228.807 126.65C211.412 126.749 206.791 115.429 206.791 102.736C206.791 90.0443 212.386 78.9221 229.203 78.9221C247.29 78.9221 249.353 90.8375 249.353 97.7124C249.353 100.869 247.587 101.266 244.237 101.266H221.727V101.266ZM232.14 98.6048C234.005 98.6048 234.896 98.3074 234.896 95.845C234.896 88.6561 233.906 81.4672 228.708 81.4672C223.509 81.4672 221.727 90.3252 221.727 98.5883H232.14V98.6048Z" fill="#F9EDEB"/>
+<path d="M273.517 83.5517V112.489C273.517 118.091 275.382 120.851 278.732 120.851C280.696 120.851 282.263 120.356 283.452 119.86L284.046 121.529C278.336 125.66 273.137 126.652 269.605 126.652C264.39 126.652 259.274 123.413 259.274 114.538V83.5352H254.059V80.0812H259.77L268.219 68.4633H273.533V80.0812H282.577V83.5352H273.533L273.517 83.5517Z" fill="#F9EDEB"/>
+<path d="M328.447 115.149C328.447 120.471 329.339 121.545 330.807 122.239C331.897 122.636 333.167 122.636 334.356 122.636L334.257 124.107C331.104 125.875 327.177 126.668 322.259 126.668C317.341 126.668 315.377 123.809 314.585 120.768C311.251 122.933 307.703 126.668 301.811 126.668C292.371 126.668 288.245 120.074 288.245 113.084C288.245 107.762 290.407 103.73 297.982 101.763C304.468 100.193 312.043 98.0283 314.288 95.665V89.5669C314.288 84.0471 312.126 81.4856 308.693 81.4856C305.557 81.4856 302.801 83.4522 300.639 92.9052C300.144 95.3676 298.577 96.1443 296.514 96.1443C294.055 96.1443 289.632 94.7726 289.632 90.4262C289.632 85.4023 296.316 78.9075 310.079 78.9075C326.682 78.9075 328.464 86.9723 328.464 92.6903V115.133L328.447 115.149ZM314.288 98.4249C312.027 99.4 308.974 100.986 306.333 102.656C303.775 104.226 302.801 106.391 302.801 110.72C302.801 116.521 305.161 121.148 309.485 121.148C311.251 121.148 314.304 119.959 314.304 115.249V98.4249H314.288Z" fill="#F9EDEB"/>
+<path d="M358.142 118.784C358.142 122.618 358.637 122.816 365.618 123.213V125.477H338.289V123.213C343.306 122.915 343.784 122.618 343.784 118.784V89.0529C343.784 85.4172 343.091 84.6239 341.82 84.3264L338.866 83.9298V81.7649L356.657 79.005L357.729 88.458C363.324 82.0623 366.08 78.9224 370.107 78.9224C374.134 78.9224 376.791 81.3848 376.791 85.7146C376.791 89.2678 374.134 93.8786 369.909 93.8786C368.044 93.8786 366.955 93.0853 365.684 92.1103C363.621 90.4411 362.235 89.4496 360.865 89.4496C358.703 89.4496 358.109 91.5153 358.109 96.0435V118.784H358.142Z" fill="#F9EDEB"/>
+<path d="M386.052 89.0697C386.052 85.3347 385.359 84.6406 384.089 84.3432L381.233 83.9465V81.7816L399.915 79.0217L400.41 79.3192V118.784C400.41 122.519 400.806 122.915 405.823 123.213V125.477H380.656V123.213C385.376 123.015 386.069 122.519 386.069 118.784V89.0531L386.052 89.0697Z" fill="#F9EDEB"/>
+<path d="M451.506 115.149C451.506 120.471 452.397 121.545 453.866 122.239C454.939 122.636 456.226 122.636 457.398 122.636L457.299 124.107C454.147 125.875 450.219 126.668 445.301 126.668C440.383 126.668 438.419 123.809 437.643 120.768C434.31 122.933 430.762 126.668 424.87 126.668C415.43 126.668 411.304 120.074 411.304 113.084C411.304 107.762 413.466 103.73 421.041 101.763C427.527 100.193 435.102 98.0283 437.363 95.665V89.5669C437.363 84.0471 435.201 81.4856 431.768 81.4856C428.616 81.4856 425.877 83.4522 423.715 92.9052C423.22 95.3676 421.652 96.1443 419.589 96.1443C417.13 96.1443 412.707 94.7726 412.707 90.4262C412.707 85.4023 419.391 78.9075 433.155 78.9075C449.773 78.9075 451.539 86.9723 451.539 92.6903V115.133L451.506 115.149ZM437.346 98.4249C435.085 99.4 432.032 100.986 429.392 102.656C426.834 104.226 425.86 106.391 425.86 110.72C425.86 116.521 428.22 121.148 432.544 121.148C434.31 121.148 437.363 119.959 437.363 115.249V98.4249H437.346Z" fill="#F9EDEB"/>
+<path d="M480.397 83.5514V112.489C480.397 118.091 482.261 120.851 485.612 120.851C487.575 120.851 489.143 120.355 490.332 119.86L490.926 121.529C485.216 125.66 480.017 126.652 476.485 126.652C471.27 126.652 466.154 123.413 466.154 114.538V83.5349H460.939V80.0809H466.649L475.099 68.463H480.413V80.0809H489.457V83.5349H480.413L480.397 83.5514Z" fill="#F9EDEB"/>
+<path d="M327.775 31.7958L321.405 57.8577C320.927 59.6756 321.009 61.1629 322.346 61.1629C324.392 61.1629 328.403 56.4364 330.135 53.5278L332.099 55.0978C329.112 60.7663 324.161 65.8068 318.022 65.8068C314.325 65.8068 313.071 62.6503 314.177 58.2543L320.778 31.7958H314.639L315.497 28.5732H321.554L323.204 21.8801L330.119 17.8643L331.225 18.4923L328.469 28.5732H337.347L336.489 31.7958H327.759H327.775Z" fill="#F9EDEB"/>
+<path d="M377.316 55.1C374.725 60.8511 370.318 65.809 364.889 65.809C360.4 65.809 359.146 62.5038 360.565 57.4633L366.456 37.2352C367.315 34.2439 366.456 32.1947 364.179 32.1947C358.122 32.1947 351.207 43.2177 348.93 49.2002C347.115 53.844 345.778 57.3145 343.748 64.867L336.833 65.7264L347.445 18.0152C348.072 15.1727 347.841 14.71 346.025 14.4786L341.85 13.9332L342.329 11.884L356.158 10L356.555 10.3966L348.534 43.2342H348.765C353.32 34.5745 361.027 27.65 368.024 27.65C373.998 27.65 375.187 32.6905 373.371 38.673L367.628 57.3311C366.919 59.6943 366.836 61.2643 368.173 61.2643C370.219 61.2643 373.602 56.1412 374.939 53.4639L377.299 55.1165L377.316 55.1Z" fill="#F9EDEB"/>
+<path d="M410.728 55.0109C405.612 63.4393 398.928 65.8025 392.723 65.8025C387.92 65.8025 381.633 63.8359 381.633 53.5236C381.633 47.3758 383.91 40.6827 387.772 35.8075C391.865 30.767 397.212 27.6105 403.961 27.6105C410.101 27.6105 413.005 31.2297 413.005 35.3282C413.005 45.7232 397.129 48.5492 389.571 49.4251C389.488 49.9704 389.488 51.557 389.488 51.9536C389.488 57.6221 391.056 61.7867 396.007 61.7867C401.585 61.7867 405.76 57.2915 408.665 53.3583L410.711 55.0109H410.728ZM406.008 34.7828C406.008 32.2709 404.589 30.5356 402.08 30.5356C396.337 30.5356 390.99 37.3775 389.818 46.5991C399.341 45.1778 406.008 41.79 406.008 34.7828Z" fill="#F9EDEB"/>
+</g>
+<defs>
+<clipPath id="hclip0_1300_401">
+<rect width="492" height="117.016" fill="white" transform="translate(10 10)"/>
+</clipPath>
+</defs>
+</svg>
+</a>
+<form class="search osearch" onsubmit="return false"><select class="svc-s" aria-label="Service"><option selected>IAS</option><option>IPS</option><option>IRS</option></select><select class="cad-s" aria-label="Cadre"><option disabled>Cadre</option><option>Gujarat</option><option selected>All</option><option>Andaman &amp; Nicobar</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli</option><option>Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu &amp; Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Pondicherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Tripura</option><option>Uttarakhand</option><option>Uttar Pradesh</option><option>West Bengal</option><option>Telangana</option></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5 5"/></svg><input placeholder="Search IAS officers by name, department or batch" aria-label="Search"></form>
+<nav><a href="deep-dive.html">Deep Dive</a><a href="bureautrack.html" class="on">Bureautrack</a><a href="policytrack.html">Policytrack</a><button class="ham" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></nav></div></header><main class="pg"><script>(function(){var m=document.querySelector("main");if(!m)return;var home=/(^|\/)(index\.html)?$/.test(location.pathname)||/index\.html$/.test(location.pathname);
+function b(h,w,c){return '<span class="sk" style="height:'+h+'px'+(w?';width:'+w:'')+'"></span>'}
+function col(h,n){var s='';for(var i=0;i<(n||1);i++)s+=b(h);return s}
+var h='<div class="w">'+b(35,'160px');
+if(home){h+='<div class="row r2"><div>'+b(400)+b(70)+b(20,'60%')+'</div><div>'+col(150,3)+'</div></div>'+b(35,'140px')+'<div class="row r4"><div>'+b(250)+b(70)+'</div><div>'+b(250)+b(70)+'</div><div>'+b(250)+b(70)+'</div><div>'+b(250)+b(70)+'</div></div>'+b(35,'180px')+'<div class="row r3"><div>'+b(250)+b(70)+'</div><div>'+b(250)+b(70)+'</div><div>'+b(250)+b(70)+'</div></div>'}
+else{h+=b(70,'60%')+b(20,'45%')+'<div class="row r2"><div>'+b(250)+'</div><div>'+b(400)+'</div></div>'+'<div class="row r3"><div>'+b(150)+'</div><div>'+b(150)+'</div><div>'+b(150)+'</div></div>'}
+h+='</div>';
+var s=document.createElement("div");s.id="skel";s.setAttribute("aria-hidden","true");s.innerHTML=h;m.insertBefore(s,m.firstChild);
+var t0=Date.now(),done=false;function hide(){if(done)return;done=true;var wait=Math.max(0,900-(Date.now()-t0));setTimeout(function(){s.classList.add("out");setTimeout(function(){s.remove()},400)},wait)}
+if(document.readyState==="complete")hide();else window.addEventListener("load",hide);setTimeout(hide,6000)})();</script><div class="w"><section class="bt-hero"><div class="hl"><span class="pillb">BUREAUTRACK</span>
+<h1>Who's posted where? <em>Find any IAS, IPS or IRS officer.</em></h1>
+<p class="l">Search by name, batch or department. See current posting, career path and latest transfers – from one place.</p>
+<form class="sbox" id="hs" onsubmit="go(event)"><div class="sblabel">FIND AN OFFICER</div><div class="chips" role="tablist" aria-label="Service">
+<div class="seg"><button type="button" role="tab" class="chip on" data-s="IAS" aria-selected="true">IAS</button><button type="button" role="tab" class="chip" data-s="IPS" aria-selected="false">IPS</button><button type="button" role="tab" class="chip" data-s="IRS" aria-selected="false">IRS</button></div>
+<label class="cadre">Cadre <select id="hc"><option>All</option><option>Gujarat</option><option>Himachal Pradesh</option><option>Uttar Pradesh</option></select></label></div>
+<div class="sfield"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2e3e41" stroke-width="2" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500l5 5"/></svg><input id="hq" placeholder="Search IAS officers by name, department or batch" autocomplete="off"><button type="submit">Search <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<div class="try">Try: <button type="button">Kumar</button><button type="button">Batch 1991</button><button type="button">Revenue</button><button type="button">Himachal Pradesh</button></div>
+<div class="tip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1b6698" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.500"/><path d="M12 11v5M12 7.800v.2"/></svg>Tip: a surname plus batch year (for example “Das 1990”) narrows results fastest.</div></form></div>
+<div class="phw"><div class="stage"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>
+<div class="phone4"><div class="scr4"><div class="stat4"><span>9:41</span><span class="sig"><svg width="16" height="11" viewBox="0 0 16 11" fill="#111"><rect x="0" y="7" width="3" height="4" rx=".6"/><rect x="4.300" y="5" width="3" height="6" rx=".6"/><rect x="8.600" y="2.500" width="3" height="8.500" rx=".6"/><rect x="13" y="0" width="3" height="11" rx=".6"/></svg><svg width="22" height="11" viewBox="0 0 22 11"><rect x=".5" y=".5" width="18" height="10" rx="2.500" fill="none" stroke="#111"/><rect x="2" y="2" width="14" height="7" rx="1.500" fill="#111"/><rect x="19.500" y="3.500" width="2" height="4" rx="1" fill="#111"/></svg></span></div>
+<h4 class="ttl">BUREAUTRACK</h4>
+<div class="prof4"><span class="av4"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1b6698" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c1.200-3.800 3.800-5.500 7-5.500s5.800 1.700 7 5.500"/></svg></span><div><strong>Sample Officer</strong><small>IAS | State | 2010</small><small>Secretary, Department</small></div></div>
+<div class="tabs4"><span class="on">Current Role</span><span>Personal</span><span>Education</span><span>Training</span></div>
+<div class="tl4"><div class="en"><i class="dt on"></i><p class="d4">JUL, 2026 <em>Current</em></p><p class="k4">Designation</p><p class="v4">Secretary</p><p class="k4">Ministry / Department / Location</p><p class="v4">Department / State</p></div>
+<div class="en"><i class="dt"></i><p class="d4">MAR, 2023</p><p class="k4">Designation</p><p class="v4">Divisional Commissioner</p><p class="k4">Ministry / Department / Location</p><p class="v4">Revenue Department / State</p></div>
+<div class="en"><i class="dt on"></i><p class="d4">JUN, 2019</p><p class="k4">Designation</p><p class="v4">Managing Director</p></div></div>
+<div class="cta4">Explore Connections <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></div>
+<span class="tg t1"><i></i>Latest transfer, in-app</span><span class="tg t2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1b6698" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.200"/><circle cx="5" cy="18" r="2.200"/><circle cx="19" cy="18" r="2.200"/><path d="M11 7l-5 9M13 7l5 9M7.500 18h9"/></svg>Explore connections</span></div></div></section>
+</div><div class="w"><section class="sec bsec"><div class="sh"><h2>SERVICES COVERED</h2></div><div class="g3"><button type="button" class="vcard bsv" data-s="IAS"><span class="tile t-ias"><b>IAS</b></span><span class="vb"><span class="h3">Indian Administrative Service</span><span class="bp">Full profiles: career, education, training</span><span class="meta2"><span>Search IAS officers</span></span></span></button><button type="button" class="vcard bsv" data-s="IPS"><span class="tile t-ips"><b>IPS</b></span><span class="vb"><span class="h3">Indian Police Service</span><span class="bp">Postings, career path and personal details</span><span class="meta2"><span>Search IPS officers</span></span></span></button><button type="button" class="vcard bsv" data-s="IRS"><span class="tile t-irs"><b>IRS</b></span><span class="vb"><span class="h3">Indian Revenue Service</span><span class="bp">Customs &amp; Indirect Taxes and Income Tax</span><span class="meta2"><span>Search IRS officers</span></span></span></button></div></section><section class="sec bsec"><div class="sh"><h2>HOW TO USE BUREAUTRACK</h2><a class="va" href="#hs">START SEARCHING</a></div><p class="bsub">Three steps from a name to a full career picture.</p><div class="g3 num"><article class="ni"><span class="n">1.</span><div><h3>Search</h3><p class="bp">Type a name, department or batch. Narrow to IAS, IPS or IRS with the service chips above the search bar.</p><div class="meta"><div class="by"><span>e.g. Kumar · 1991 · Revenue</span></div><span class="acts"><button aria-label="Bookmark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><button aria-label="Share"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></button></span></div></div></article><article class="ni"><span class="n">2.</span><div><h3>Open the profile</h3><p class="bp">Each profile shows the officer's current role, additional charge, previous postings, personal details and the latest transfer.</p><div class="meta"><div class="by"><span>Current Role · Past Experience</span></div><span class="acts"><button aria-label="Bookmark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><button aria-label="Share"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></button></span></div></div></article><article class="ni"><span class="n">3.</span><div><h3>Go deeper in the app</h3><p class="bp">Find connected officers and related policies, and get notified when postings change.</p><div class="meta"><div class="by"><span>Connections · Policy Finder · Notify me</span></div><span class="acts"><button aria-label="Bookmark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><button aria-label="Share"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></button></span></div></div></article></div></section><section class="sec bsec"><div class="sh"><h2>START HERE. GO FURTHER IN THE APP.</h2></div><p class="bsub">The website gets you the profile. The app gets you the context around it.</p>
+<div class="cmp2"><div class="band pk2"><small class="nlk">ON THE WEBSITE</small><h2 class="bt">Free, no sign-up</h2><ul class="cl"><li><b>Search IAS, IPS and IRS officers</b><span>By name, department or batch</span></li><li><b>View core profile</b><span>Current role, previous postings, personal details</span></li><li><b>Share a profile link</b><span>Send it to a colleague</span></li></ul></div>
+<div class="band bl2"><small class="nlk">ONLY IN THE APP</small><h2 class="bt">The Secretariat app</h2><p class="bp" style="margin:0 0 6px">Everything on the website, plus:</p><ul class="cl"><li><b>Explore Connections</b><span>Find officers by batch, home state, serving state and language</span></li><li><b>In Recent News</b><span>Transfers, details and more, as they happen</span></li><li><b>Policy Finder</b><span>Search policies with objectives, focus areas and beneficiaries</span></li><li><b>Full IAS profiles</b><span>Education, training, awards and professional journey</span></li></ul></div></div></section></div><section class="nl bsec2"><div class="w nlw bigband"><div class="nlt"><small>THE SECRETARIAT APP</small><h2>Don't just look them up.<br>Understand the system.</h2></div><p>Download The Secretariat app to map hierarchies, track transfers and explore connections across India's bureaucracy.</p>
+<div style="display:flex;gap:8px"><a class="store" href="#" style="padding:10px 16px"><svg class="sti" viewBox="0 0 21 24" width="26" height="30"><path d="M0 1.2v21.6c0 .5.3 1 .7 1.2L12.4 12 .7 0C.3.2 0 .7 0 1.2z" fill="#00d2ff"/><path d="M16.3 15.9L12.4 12l3.9-3.9 4.7 2.7c1.1.6 1.1 1.7 0 2.3z" fill="#ffd400"/><path d="M12.4 12L.7 24c.4.3 1 .3 1.6-.1l14-8-3.9-3.9z" fill="#f43249"/><path d="M12.4 12l3.9-3.9-14-8C1.7-.3 1.1-.3.7 0z" fill="#00f076"/></svg><span class="stx"><small>GET IT ON</small><b>Google Play</b></span></a><a class="store" href="#" style="padding:10px 16px"><svg class="sti" viewBox="0 0 22 26" width="26" height="30" fill="#fff"><path d="M15.1 1.3c.1 1.2-.4 2.4-1.1 3.2-.8.9-2 1.5-3.1 1.4-.1-1.1.4-2.3 1.1-3.1.8-.9 2.2-1.5 3.1-1.5zM19.500 17.700c-.6 1.400-.9 2-1.600 3.200-1 1.700-2.500 3.700-4.300 3.800-1.600 0-2-1-4.200-1s-2.600 1-4.200 1c-1.800 0-3.200-1.900-4.200-3.600C-1.700 16.200-2 11 .2 8c1.400-2 3.500-3.200 5.500-3.200 2 0 3.300 1.100 5 1.100 1.600 0 2.600-1.100 5-1.100 1.800 0 3.700 1 5 2.600-4.400 2.400-3.700 8.700-.2 10.300z" transform="translate(1 .5)"/></svg><span class="stx"><small>Download on the</small><b>App Store</b></span></a></div><div class="qr"><div id="qr"></div>Scan to install on your phone</div></div></div></section><section class="sec ed bfaq"><div class="w"><div class="sh"><h2>FREQUENTLY ASKED QUESTIONS</h2></div><details open><summary>What is Bureautrack?</summary><p>Bureautrack is The Secretariat's searchable directory of IAS, IPS and IRS officers, showing who holds which posting and how their careers have progressed.</p></details><details><summary>Which officers can I search?</summary><p>IAS, IPS and IRS officers. Use the service chips to narrow results.</p></details><details><summary>How do I search effectively?</summary><p>Use a surname plus batch year, for example “Das 1990”, or search by department.</p></details><details><summary>Why are some details only in the app?</summary><p>Connections, Policy Finder and full profiles need the app's richer data and notifications.</p></details><details><summary>How accurate is the data?</summary><p>Data is compiled from Government sources. Please send feedback to our verification team if you spot a discrepancy.</p></details><div class="disc"><b>Data source and disclaimer</b>Discrepancies in data from Government sources are possible. Please send feedback to our verification team to update any information.</div></div></section></main><footer><div class="fw"><div class="fm"><a href="index.html" aria-label="The Secretariat"><svg class="lg" width="512" height="138" viewBox="16.3 10 474.6 117" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#fclip0_1300_401)">
+<path d="M54.8466 78.8258C52.0905 67.7037 45.7038 61.5063 39.5151 61.5063C33.9205 61.5063 29.7781 64.5637 29.7781 71.6369C29.7781 79.5034 36.858 82.9574 43.8389 86.494C51.4964 90.2289 60.2596 94.2778 60.2596 106.672C60.2596 116.423 55.1436 127.049 36.5775 127.049C30.7848 127.049 23.1108 126.256 17.7968 121.629L16.328 104.508H18.3744C22.0051 116.423 29.2831 124.488 36.561 124.488C45.2087 124.488 46.8755 118.687 46.8755 114.06C46.8755 107.565 43.1458 103.929 34.5971 99.5993C26.4445 95.4677 17.4007 91.5345 17.4007 78.644C17.4007 67.0261 24.2826 58.9613 40.0102 58.9613C44.5321 58.9613 51.711 60.0355 56.8105 63.192V78.8423H54.8466V78.8258Z" fill="#2a6798"/>
+<path d="M82.9533 101.266C82.9533 112.388 86.0064 120.353 94.9511 120.353C100.546 120.353 104.886 118.882 108.517 111.297L110.184 112.09C106.949 120.948 101.14 126.65 90.0332 126.65C72.6387 126.749 68.0178 115.429 68.0178 102.736C68.0178 90.0443 73.6124 78.9221 90.4292 78.9221C108.517 78.9221 110.58 90.8375 110.58 97.7124C110.58 100.869 108.814 101.266 105.464 101.266H82.9533V101.266ZM93.3668 98.6048C95.2317 98.6048 96.1229 98.3074 96.1229 95.845C96.1229 88.6561 95.1492 81.4672 89.9341 81.4672C84.7191 81.4672 82.9533 90.3252 82.9533 98.5883H93.3668V98.6048Z" fill="#2a6798"/>
+<path d="M159.71 111.694C156.756 122.518 148.801 126.551 139.361 126.551C126.093 126.551 118.039 118.783 118.039 103.232C118.039 87.681 126.687 78.9221 141.622 78.9221C149.676 78.9221 159.017 82.3596 159.017 89.251C159.017 93.3826 154.297 95.1509 150.963 95.1509C148.405 95.1509 146.639 94.0601 146.243 91.6969C145.071 84.9046 144.081 81.4672 140.153 81.4672C136.226 81.4672 132.975 88.1603 132.975 100.274C132.975 116.023 139.361 120.353 144.675 120.353C149.395 120.353 154.61 118.883 158.142 110.999L159.71 111.694V111.694Z" fill="#2a6798"/>
+<path d="M183.495 118.784C183.495 122.618 183.99 122.816 190.971 123.213V125.477H163.642V123.213C168.659 122.915 169.137 122.618 169.137 118.784V89.0529C169.137 85.4172 168.444 84.6239 167.174 84.3264L164.219 83.9298V81.7649L182.01 79.005L183.083 88.458C188.677 82.0623 191.433 78.9224 195.46 78.9224C199.487 78.9224 202.144 81.3848 202.144 85.7146C202.144 89.2678 199.487 93.8786 195.262 93.8786C193.397 93.8786 192.308 93.0853 191.037 92.1103C188.974 90.4411 187.588 89.4496 186.218 89.4496C184.056 89.4496 183.462 91.5153 183.462 96.0435V118.784H183.495Z" fill="#2a6798"/>
+<path d="M221.727 101.266C221.727 112.388 224.78 120.353 233.725 120.353C239.319 120.353 243.643 118.882 247.29 111.297L248.957 112.09C245.723 120.948 239.913 126.65 228.807 126.65C211.412 126.749 206.791 115.429 206.791 102.736C206.791 90.0443 212.386 78.9221 229.203 78.9221C247.29 78.9221 249.353 90.8375 249.353 97.7124C249.353 100.869 247.587 101.266 244.237 101.266H221.727V101.266ZM232.14 98.6048C234.005 98.6048 234.896 98.3074 234.896 95.845C234.896 88.6561 233.906 81.4672 228.708 81.4672C223.509 81.4672 221.727 90.3252 221.727 98.5883H232.14V98.6048Z" fill="#2a6798"/>
+<path d="M273.517 83.5517V112.489C273.517 118.091 275.382 120.851 278.732 120.851C280.696 120.851 282.263 120.356 283.452 119.86L284.046 121.529C278.336 125.66 273.137 126.652 269.605 126.652C264.39 126.652 259.274 123.413 259.274 114.538V83.5352H254.059V80.0812H259.77L268.219 68.4633H273.533V80.0812H282.577V83.5352H273.533L273.517 83.5517Z" fill="#2a6798"/>
+<path d="M328.447 115.149C328.447 120.471 329.339 121.545 330.807 122.239C331.897 122.636 333.167 122.636 334.356 122.636L334.257 124.107C331.104 125.875 327.177 126.668 322.259 126.668C317.341 126.668 315.377 123.809 314.585 120.768C311.251 122.933 307.703 126.668 301.811 126.668C292.371 126.668 288.245 120.074 288.245 113.084C288.245 107.762 290.407 103.73 297.982 101.763C304.468 100.193 312.043 98.0283 314.288 95.665V89.5669C314.288 84.0471 312.126 81.4856 308.693 81.4856C305.557 81.4856 302.801 83.4522 300.639 92.9052C300.144 95.3676 298.577 96.1443 296.514 96.1443C294.055 96.1443 289.632 94.7726 289.632 90.4262C289.632 85.4023 296.316 78.9075 310.079 78.9075C326.682 78.9075 328.464 86.9723 328.464 92.6903V115.133L328.447 115.149ZM314.288 98.4249C312.027 99.4 308.974 100.986 306.333 102.656C303.775 104.226 302.801 106.391 302.801 110.72C302.801 116.521 305.161 121.148 309.485 121.148C311.251 121.148 314.304 119.959 314.304 115.249V98.4249H314.288Z" fill="#2a6798"/>
+<path d="M358.142 118.784C358.142 122.618 358.637 122.816 365.618 123.213V125.477H338.289V123.213C343.306 122.915 343.784 122.618 343.784 118.784V89.0529C343.784 85.4172 343.091 84.6239 341.82 84.3264L338.866 83.9298V81.7649L356.657 79.005L357.729 88.458C363.324 82.0623 366.08 78.9224 370.107 78.9224C374.134 78.9224 376.791 81.3848 376.791 85.7146C376.791 89.2678 374.134 93.8786 369.909 93.8786C368.044 93.8786 366.955 93.0853 365.684 92.1103C363.621 90.4411 362.235 89.4496 360.865 89.4496C358.703 89.4496 358.109 91.5153 358.109 96.0435V118.784H358.142Z" fill="#2a6798"/>
+<path d="M386.052 89.0697C386.052 85.3347 385.359 84.6406 384.089 84.3432L381.233 83.9465V81.7816L399.915 79.0217L400.41 79.3192V118.784C400.41 122.519 400.806 122.915 405.823 123.213V125.477H380.656V123.213C385.376 123.015 386.069 122.519 386.069 118.784V89.0531L386.052 89.0697Z" fill="#2a6798"/>
+<path d="M451.506 115.149C451.506 120.471 452.397 121.545 453.866 122.239C454.939 122.636 456.226 122.636 457.398 122.636L457.299 124.107C454.147 125.875 450.219 126.668 445.301 126.668C440.383 126.668 438.419 123.809 437.643 120.768C434.31 122.933 430.762 126.668 424.87 126.668C415.43 126.668 411.304 120.074 411.304 113.084C411.304 107.762 413.466 103.73 421.041 101.763C427.527 100.193 435.102 98.0283 437.363 95.665V89.5669C437.363 84.0471 435.201 81.4856 431.768 81.4856C428.616 81.4856 425.877 83.4522 423.715 92.9052C423.22 95.3676 421.652 96.1443 419.589 96.1443C417.13 96.1443 412.707 94.7726 412.707 90.4262C412.707 85.4023 419.391 78.9075 433.155 78.9075C449.773 78.9075 451.539 86.9723 451.539 92.6903V115.133L451.506 115.149ZM437.346 98.4249C435.085 99.4 432.032 100.986 429.392 102.656C426.834 104.226 425.86 106.391 425.86 110.72C425.86 116.521 428.22 121.148 432.544 121.148C434.31 121.148 437.363 119.959 437.363 115.249V98.4249H437.346Z" fill="#2a6798"/>
+<path d="M480.397 83.5514V112.489C480.397 118.091 482.261 120.851 485.612 120.851C487.575 120.851 489.143 120.355 490.332 119.86L490.926 121.529C485.216 125.66 480.017 126.652 476.485 126.652C471.27 126.652 466.154 123.413 466.154 114.538V83.5349H460.939V80.0809H466.649L475.099 68.463H480.413V80.0809H489.457V83.5349H480.413L480.397 83.5514Z" fill="#2a6798"/>
+<path d="M327.775 31.7958L321.405 57.8577C320.927 59.6756 321.009 61.1629 322.346 61.1629C324.392 61.1629 328.403 56.4364 330.135 53.5278L332.099 55.0978C329.112 60.7663 324.161 65.8068 318.022 65.8068C314.325 65.8068 313.071 62.6503 314.177 58.2543L320.778 31.7958H314.639L315.497 28.5732H321.554L323.204 21.8801L330.119 17.8643L331.225 18.4923L328.469 28.5732H337.347L336.489 31.7958H327.759H327.775Z" fill="#2a6798"/>
+<path d="M377.316 55.1C374.725 60.8511 370.318 65.809 364.889 65.809C360.4 65.809 359.146 62.5038 360.565 57.4633L366.456 37.2352C367.315 34.2439 366.456 32.1947 364.179 32.1947C358.122 32.1947 351.207 43.2177 348.93 49.2002C347.115 53.844 345.778 57.3145 343.748 64.867L336.833 65.7264L347.445 18.0152C348.072 15.1727 347.841 14.71 346.025 14.4786L341.85 13.9332L342.329 11.884L356.158 10L356.555 10.3966L348.534 43.2342H348.765C353.32 34.5745 361.027 27.65 368.024 27.65C373.998 27.65 375.187 32.6905 373.371 38.673L367.628 57.3311C366.919 59.6943 366.836 61.2643 368.173 61.2643C370.219 61.2643 373.602 56.1412 374.939 53.4639L377.299 55.1165L377.316 55.1Z" fill="#2a6798"/>
+<path d="M410.728 55.0109C405.612 63.4393 398.928 65.8025 392.723 65.8025C387.92 65.8025 381.633 63.8359 381.633 53.5236C381.633 47.3758 383.91 40.6827 387.772 35.8075C391.865 30.767 397.212 27.6105 403.961 27.6105C410.101 27.6105 413.005 31.2297 413.005 35.3282C413.005 45.7232 397.129 48.5492 389.571 49.4251C389.488 49.9704 389.488 51.557 389.488 51.9536C389.488 57.6221 391.056 61.7867 396.007 61.7867C401.585 61.7867 405.76 57.2915 408.665 53.3583L410.711 55.0109H410.728ZM406.008 34.7828C406.008 32.2709 404.589 30.5356 402.08 30.5356C396.337 30.5356 390.99 37.3775 389.818 46.5991C399.341 45.1778 406.008 41.79 406.008 34.7828Z" fill="#2a6798"/>
+</g>
+<defs>
+<clipPath id="fclip0_1300_401">
+<rect width="492" height="117.016" fill="white" transform="translate(10 10)"/>
+</clipPath>
+</defs>
+</svg></a>
+<div class="dl">Download The Secretariat App<div class="stores"><a class="stb" href="#" aria-label="Get it on Google Play"><svg viewBox="0 0 121 40" width="121" height="40"><rect x=".5" y=".5" width="120" height="39" rx="4.5" fill="#000" stroke="#a6a6a6"/><g transform="translate(9 8)"><path d="M0 1.2v21.6c0 .5.3 1 .7 1.2L12.4 12 .7 0C.3.2 0 .7 0 1.2z" fill="#00d2ff"/><path d="M16.3 15.9L12.4 12l3.9-3.9 4.7 2.7c1.1.6 1.1 1.7 0 2.3z" fill="#ffd400"/><path d="M12.4 12L.7 24c.4.3 1 .3 1.6-.1l14-8-3.9-3.9z" fill="#f43249"/><path d="M12.4 12l3.9-3.9-14-8C1.700-.3 1.100-.3.700 0z" fill="#00f076"/></g><text x="35" y="14" fill="#fff" font-family="Cabinet Grotesk,sans-serif" font-size="7" font-weight="500" letter-spacing=".5">GET IT ON</text><text x="34" y="30" fill="#fff" font-family="Cabinet Grotesk,sans-serif" font-size="15.5" font-weight="500">Google Play</text></svg></a><a class="stb" href="#" aria-label="Download on the App Store"><svg viewBox="0 0 120 40" width="120" height="40"><rect x=".5" y=".5" width="119" height="39" rx="4.5" fill="#000" stroke="#a6a6a6"/><g transform="translate(10 7) scale(.95)" fill="#fff"><path d="M15.1 1.3c.1 1.2-.4 2.4-1.100 3.200-.8.9-2 1.500-3.100 1.400-.1-1.100.4-2.300 1.100-3.100.8-.9 2.200-1.500 3.100-1.500zM19.500 17.700c-.6 1.400-.9 2-1.600 3.200-1 1.700-2.500 3.700-4.300 3.800-1.600 0-2-1-4.200-1s-2.600 1-4.200 1c-1.800 0-3.200-1.900-4.200-3.600C-1.700 16.200-2 11 .2 8c1.400-2 3.500-3.200 5.500-3.200 2 0 3.300 1.100 5 1.100 1.600 0 2.600-1.100 5-1.100 1.800 0 3.700 1 5 2.600-4.400 2.400-3.700 8.700-.2 10.300z" transform="translate(1 .5)"/></g><text x="38" y="14" fill="#fff" font-family="Cabinet Grotesk,sans-serif" font-size="7.5" font-weight="500" letter-spacing=".3">Download on the</text><text x="37" y="31" fill="#fff" font-family="Cabinet Grotesk,sans-serif" font-size="17" font-weight="500">App Store</text></svg></a></div></div>
+<div class="fl">Follow us on<div><a href="#" class="so" aria-label="f"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M14 8h2V5h-2.500C11 5 10 6.500 10 8.500V10H8v3h2v6h3v-6h2l.5-3H13V8.700c0-.5.2-.7 1-.7z" fill="currentColor"/></svg></a><a href="#" class="so" aria-label="x"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M5.500 5h3.400l3.600 5 4.200-5h1.800l-5.200 6.200L19 19h-3.400l-3.900-5.400L7.100 19H5.300l5.600-6.600z" fill="currentColor"/></svg></a><a href="#" class="so" aria-label="ig"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="5" y="5" width="14" height="14" rx="4" stroke="currentColor" stroke-width="2.400" fill="none"/><circle cx="12" cy="12" r="3.200" stroke="currentColor" stroke-width="2.400" fill="none"/><circle cx="16.200" cy="7.800" r="1" fill="currentColor"/></svg></a><a href="#" class="so" aria-label="in"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 10h3v8H6zM7.500 5.500a1.700 1.700 0 110 3.400 1.700 1.700 0 010-3.400zM11 10h3v1.200c.6-1 1.600-1.400 2.800-1.400 2.200 0 3.200 1.400 3.200 3.800V18h-3v-4c0-1.200-.4-2-1.500-2s-1.500.8-1.500 2v4h-3z" fill="currentColor"/></svg></a></div></div></div>
+<div class="fb"><span><a href="https://thesecretariat.in/about-us">About Us</a><a href="https://thesecretariat.in/contact-us">Contact Us</a><a href="https://thesecretariat.in/write-for-us">Write For Us</a></span><span><a href="https://thesecretariat.in/privacy-policy">Privacy Policy</a> · <a href="#">Terms &amp; Conditions</a> · <a href="https://thesecretariat.in/payment-policy">Payment Policy</a></span><span>Copyright © 2026 SML Digital. All rights reserved.</span></div></div></footer>
+<script>document.getElementById('d').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'2-digit',year:'numeric'});var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';s.onload=function(){var q=qrcode(0,'M');q.addData('https://thesecretariat.in/home');q.make();document.getElementById('qr').innerHTML=q.createImgTag(4,0)};document.head.appendChild(s);</script><script>var s=document.querySelector(".svc-s"),i=document.querySelector(".osearch input");s.onchange=function(){i.placeholder="Search "+s.value+" officers by name, department or batch"}</script><script>
+(function(){var S="IAS",q=document.getElementById("hq"),hs=document.querySelector(".svc-s"),hi=document.querySelector(".osearch input");
+function set(v){S=v;document.querySelectorAll(".chip").forEach(function(c){var on=c.dataset.s==v;c.classList.toggle("on",on);c.setAttribute("aria-selected",on)});
+document.querySelectorAll(".bsv").forEach(function(c){c.classList.toggle("act",c.dataset.s==v)});
+var p="Search "+v+" officers by name, department or batch";q.placeholder=p;if(hi)hi.placeholder=p;if(hs)hs.value=v}
+document.querySelectorAll(".chip").forEach(function(c){c.onclick=function(){set(c.dataset.s)}});
+document.querySelectorAll(".bsv").forEach(function(c){c.onclick=function(){set(c.dataset.s);q.focus();document.getElementById("hs").scrollIntoView({behavior:"smooth",block:"center"})}});
+document.querySelectorAll(".try button").forEach(function(c){c.onclick=function(){q.value=c.textContent;q.focus()}});
+if(hs)hs.onchange=function(){set(hs.value)};
+window.go=function(e){e.preventDefault();location.href="officer.html?s="+S+"&q="+encodeURIComponent(q.value)}})();
+</script></body></html>
