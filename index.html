@@ -314,6 +314,42 @@ footer .lg{width:150px!important;height:37px!important}
 .nl:not(.bsec2) p,.nl.pk:not(.bsec2) p{color:#000!important}
 .nl:not(.bsec2) .sb,.nl.pk:not(.bsec2) .sb{letter-spacing:1px!important}
 header nav a.nolink{pointer-events:none;cursor:default}
+header nav a.homelnk{display:none}
+
+/* ===== RESPONSIVE ===== */
+img,svg,video{max-width:100%}html,body{overflow-x:hidden}
+@media(max-width:900px){
+.bar .w{height:44px!important}.bar{height:44px!important}
+header .w{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"lg ham" "se se";gap:12px 16px!important;height:auto!important;padding-top:14px!important;padding-bottom:14px!important;align-items:center}
+header .w>a:first-child{grid-area:lg;justify-self:start}
+header nav{display:contents!important}
+header .ham{grid-area:ham;justify-self:end;display:flex!important;align-items:center;color:#fff;background:none;border:0;padding:4px;cursor:pointer}
+header .search{grid-area:se;display:flex!important;width:100%!important;max-width:none!important;margin:0!important;min-width:0}
+header .search input{flex:1;min-width:0;width:auto}
+header nav a{display:none!important;grid-column:1/-1;padding:12px 0;border-top:1px solid rgba(255,255,255,.2);font-size:16px}
+header.mo nav a{display:block!important}
+header nav a.on{text-decoration:none}
+.osearch .cad-s{display:none!important}
+}
+@media(max-width:600px){
+header .search{height:52px}
+.sh h2{font-size:18px!important}
+}
+
+@media(max-width:1000px){
+.spot{grid-template-columns:1fr!important;gap:28px!important}
+.g3{grid-template-columns:repeat(2,1fr)!important}
+.vcard,.tc,.pcard{flex-basis:46%!important;min-width:240px}
+}
+@media(max-width:700px){
+.nl:not(.bsec2) .nlw{flex-direction:column!important;align-items:flex-start!important}
+.g3{grid-template-columns:1fr!important}
+.vcard,.tc,.pcard{flex-basis:80%!important;min-width:0}
+.si{grid-template-columns:1fr 88px!important}
+.si h3{font-size:18px!important;line-height:24px!important}
+.sec{padding-top:28px!important;padding-bottom:20px!important}
+.cor,.ni{min-width:0}
+}
 </style></head><body>
 <div class="bar"><div class="w"><span id="d">Tue, Dec 01, 2026</span><a href="#">Subscribe to TS</a></div></div>
 <header><div class="w"><a href="https://thesecretariat.in/home" aria-label="The Secretariat"><svg class="lg" width="512" height="138" viewBox="0 0 512 138" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -384,4 +420,4 @@ if(document.readyState==="complete")hide();else window.addEventListener("load",h
 document.getElementById('d').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'2-digit',year:'numeric'})</script><script>
 (function(){document.querySelectorAll('.track').forEach(function(t){var w=t.closest('.w'),b=w.querySelectorAll('.arr button');if(!b.length)return;
 function u(){b[0].disabled=t.scrollLeft<=2;b[1].disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-2}t.addEventListener('scroll',u);window.addEventListener('resize',u);u()})})();
-</script></body></html>
+</script><script id="mobmenu">(function(){var h=document.querySelector("header"),b=h&&h.querySelector(".ham");if(!b)return;var n=h.querySelector("nav");if(!n.querySelector(".homelnk")){var a=document.createElement("a");a.className="homelnk";a.href="index.html";a.textContent="Home";n.insertBefore(a,n.firstChild)}b.setAttribute("aria-expanded","false");b.onclick=function(){var o=h.classList.toggle("mo");b.setAttribute("aria-expanded",o)}})()</script></body></html>
