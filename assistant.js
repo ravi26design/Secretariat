@@ -32,7 +32,7 @@
     "#tsa .ft{flex:none;background:#fff;border-top:2px solid #93402f;padding:14px max(16px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}",
     "#tsa form{max-width:820px;margin:0 auto;display:flex;gap:10px}",
     "#tsa input{flex:1;min-width:0;height:52px;padding:0 16px;border:1px solid #d6aaa3;background:#fff;font:400 16px 'Cabinet Grotesk',sans-serif;color:#000;border-radius:0}",
-    "#tsa input:focus{outline:2px solid #1b6698;outline-offset:0;border-color:#1b6698}",
+    "#tsa input:focus,#tsa input:focus-visible{outline:none!important;box-shadow:none!important;border-color:#93402f}",
     "#tsa form button{height:52px;padding:0 26px;background:#1b6698;color:#fff;border:0;cursor:pointer;font:700 16px 'Cabinet Grotesk',sans-serif;letter-spacing:.04em}",
     "#tsa form button:hover{background:#17557e}#tsa form button:disabled{opacity:.5;cursor:default}",
         "@media(max-width:600px){#tsa .hd button{white-space:nowrap;padding:0 12px;font-size:14px}#tsa .hd .ac{gap:8px}#tsa .hd h2{font-size:14px!important;line-height:18px!important}#tsa .hd .lgo{width:104px}#tsa .hd .ti{gap:10px}#tsa .hd .ti h2{padding-left:10px}#tsa-fab{height:52px;padding:0 18px 0 14px;font-size:15px}#tsa .hd h2{font-size:15px;letter-spacing:.8px}#tsa .b{max-width:94%;font-size:16px;line-height:24px}#tsa .em p{font-size:18px;line-height:26px}#tsa form button{padding:0 18px}}",
