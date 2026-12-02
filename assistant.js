@@ -11,7 +11,7 @@
     "body.tsa-open #tsa-fab{display:none}body.tsa-open{overflow:hidden}",
     "#tsa{position:fixed;inset:0;z-index:99990;display:none;flex-direction:column;background:#f9edeb;color:#000;font-family:'Cabinet Grotesk',system-ui,sans-serif;height:100dvh}",
     "#tsa.on{display:flex}",
-    "#tsa .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));background:#1b6698;color:#f9edeb;flex:none}",
+    "#tsa .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px calc(max(0px,(100vw - 1600px)/2) + max(16px,calc(9.09vw - 47px),env(safe-area-inset-right,0px))) 14px calc(max(0px,(100vw - 1600px)/2) + max(16px,calc(9.09vw - 47px),env(safe-area-inset-left,0px)));background:#1b6698;color:#f9edeb;flex:none}",
     "#tsa .hd .ti{display:flex;align-items:center;gap:16px;min-width:0}#tsa .hd .lgo{width:132px;height:auto;flex:none;display:block}#tsa .hd .ti h2{padding-left:16px;border-left:1px solid rgba(249,237,235,.45)}#tsa .hd h2{margin:0;font:800 18px/24px 'Cabinet Grotesk',sans-serif;letter-spacing:1.2px;text-transform:uppercase}",
     "#tsa .hd .ac{display:flex;gap:10px}",
     "#tsa .hd button{height:40px;padding:0 16px;background:transparent;color:#f9edeb;border:1.5px solid rgba(249,237,235,.7);cursor:pointer;font:500 15px/1 'Cabinet Grotesk',sans-serif}",

@@ -308,7 +308,9 @@ main select,main input{min-height:40px}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:rgba(147,64,47,.15)}
 body{overscroll-behavior-y:none}
 @supports(padding:max(0px)){
-header .w,.bar .w,footer .fw{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .w,.bar .w{padding-left:max(16px,calc(9.09vw - 47px),env(safe-area-inset-left,0px));padding-right:max(16px,calc(9.09vw - 47px),env(safe-area-inset-right,0px))}
+footer .fw{padding-left:max(72px,env(safe-area-inset-left,0px));padding-right:max(72px,env(safe-area-inset-right,0px))}
+@media(max-width:900px){footer .fw{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 footer{padding-bottom:env(safe-area-inset-bottom,0px)}
 }
 #splash{height:100dvh}
