@@ -765,6 +765,10 @@ header nav a.nolink{pointer-events:none;cursor:default}
 .fqa{padding-left:70px}
 .ofaq{position:relative;padding-top:44px}.ofaq::before{content:"";position:absolute;top:0;left:max(16px,calc(9.09vw - 47px));right:max(16px,calc(9.09vw - 47px));border-top:2px solid #93402f}.ofaq h2{font:800 20px/24px "Cabinet Grotesk",sans-serif!important;letter-spacing:1.2px;text-transform:uppercase;color:#93402f;margin:0}.ofaq{margin-top:40px}.ofaq .disc{margin-top:28px;font:400 13px/19px "Cabinet Grotesk",sans-serif;color:#2e3e41}.ofaq .disc b{display:block;color:#000;font-weight:500}
 @media(max-width:800px){.fqa{padding-left:24px}}
+.sg{position:fixed;z-index:9998;background:#fff;border:1px solid #d6aaa3;border-top:2px solid #93402f;box-shadow:0 12px 28px rgba(0,0,0,.14);max-height:340px;overflow:auto;display:none;text-align:left}
+.sg.on{display:block}.sg .gh{font:800 11px/14px "Cabinet Grotesk",sans-serif;letter-spacing:1.2px;color:#93402f;padding:12px 16px 4px;text-transform:uppercase}
+.sg .it{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;font:500 16px/22px "Cabinet Grotesk",sans-serif;color:#000;cursor:pointer}
+.sg .it small{font:400 13px/22px Literata,serif;color:#2e3e41}.sg .it.hl,.sg .it:hover{background:#f4dcd7}.sg mark{background:none;color:#93402f;font-weight:800}
 </style></head><body><div class="bar"><div class="w"><span id="d">Tue, Dec 01, 2026</span><a href="#">Subscribe to TS</a></div></div><header><div class="w"><a href="index.html" aria-label="The Secretariat"><svg class="lg" width="512" height="138" viewBox="0 0 512 138" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#hclip0_1300_401)">
 <path d="M54.8466 78.8258C52.0905 67.7037 45.7038 61.5063 39.5151 61.5063C33.9205 61.5063 29.7781 64.5637 29.7781 71.6369C29.7781 79.5034 36.858 82.9574 43.8389 86.494C51.4964 90.2289 60.2596 94.2778 60.2596 106.672C60.2596 116.423 55.1436 127.049 36.5775 127.049C30.7848 127.049 23.1108 126.256 17.7968 121.629L16.328 104.508H18.3744C22.0051 116.423 29.2831 124.488 36.561 124.488C45.2087 124.488 46.8755 118.687 46.8755 114.06C46.8755 107.565 43.1458 103.929 34.5971 99.5993C26.4445 95.4677 17.4007 91.5345 17.4007 78.644C17.4007 67.0261 24.2826 58.9613 40.0102 58.9613C44.5321 58.9613 51.711 60.0355 56.8105 63.192V78.8423H54.8466V78.8258Z" fill="#F9EDEB"/>
@@ -857,4 +861,23 @@ document.querySelectorAll(".bsv").forEach(function(c){c.onclick=function(){set(c
 document.querySelectorAll(".try button").forEach(function(c){c.onclick=function(){q.value=c.textContent;q.focus()}});
 if(hs)hs.onchange=function(){set(hs.value)};
 window.go=function(e){e.preventDefault();location.href="officer.html?s="+S+"&q="+encodeURIComponent(q.value)}})();
-</script></body></html>
+</script><script>(function(){
+var D={Officers:[["Shreya Singhal","IAS · AGMUT · 2020"],["Kumar","Surname"],["Singh","Surname"],["Sharma","Surname"],["Das","Surname"],["Gupta","Surname"],["Reddy","Surname"],["Iyer","Surname"]],
+Departments:[["Revenue","Department"],["Finance","Department"],["Home Affairs","Department"],["Health and Family Welfare","Department"],["Education","Department"],["Agriculture","Department"],["Tourism","Department"],["Urban Development","Department"]],
+Batch:[["Batch 1989",""],["Batch 1991",""],["Batch 1995",""],["Batch 2005",""],["Batch 2010",""],["Batch 2015",""],["Batch 2020",""]],
+Cadre:[["Jammu & Kashmir",""],["Himachal Pradesh",""],["Uttar Pradesh",""],["Tamil Nadu",""],["Maharashtra",""],["Gujarat",""],["Kerala",""],["Delhi",""]]};
+var box=document.createElement("div");box.className="sg";document.body.appendChild(box);var cur=null,idx=-1,items=[];
+function svc(){var c=document.querySelector(".chip.on"),h=document.querySelector(".svc-s");return c?c.dataset.s:(h?h.value:"IAS")}
+function esc(t){return t.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function hi(t,v){var i=t.toLowerCase().indexOf(v.toLowerCase());return i<0?esc(t):esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+v.length))+"</mark>"+esc(t.slice(i+v.length))}
+function pos(){var r=(cur.closest(".sfield")||cur.closest(".osearch")||cur).getBoundingClientRect();box.style.left=r.left+"px";box.style.top=(r.bottom+4)+"px";box.style.width=r.width+"px"}
+function render(){var v=cur.value.trim();if(!v){box.classList.remove("on");return}
+var h="",n=0;items=[];Object.keys(D).forEach(function(g){var m=D[g].filter(function(x){return x[0].toLowerCase().indexOf(v.toLowerCase())>-1}).slice(0,4);if(!m.length)return;h+='<div class="gh">'+g+'</div>';m.forEach(function(x){h+='<div class="it" data-i="'+n+'"><span>'+hi(x[0],v)+'</span><small>'+esc(x[1])+'</small></div>';items.push(x[0]);n++})});
+if(!n){h='<div class="it"><span>Search for “'+esc(v)+'”</span><small>Press Enter</small></div>';items=[]}
+box.innerHTML=h;idx=-1;pos();box.classList.add("on")}
+function pick(t){cur.value=t;box.classList.remove("on");location.href="officer.html?s="+svc()+"&q="+encodeURIComponent(t)}
+function bind(i){if(!i)return;i.setAttribute("autocomplete","off");i.addEventListener("input",function(){cur=i;render()});i.addEventListener("focus",function(){cur=i;render()});
+i.addEventListener("keydown",function(e){if(!box.classList.contains("on"))return;var els=box.querySelectorAll(".it[data-i]");if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();idx=(idx+(e.key==="ArrowDown"?1:-1)+els.length)%els.length;els.forEach(function(x,k){x.classList.toggle("hl",k===idx)})}else if(e.key==="Enter"&&idx>-1){e.preventDefault();pick(items[idx])}else if(e.key==="Escape")box.classList.remove("on")})}
+bind(document.getElementById("hq"));bind(document.querySelector(".osearch input"));
+box.addEventListener("mousedown",function(e){var it=e.target.closest(".it[data-i]");if(it){e.preventDefault();pick(items[+it.dataset.i])}});
+document.addEventListener("click",function(e){if(!box.contains(e.target)&&e.target!==cur)box.classList.remove("on")});window.addEventListener("resize",function(){if(cur&&box.classList.contains("on"))pos()});window.addEventListener("scroll",function(){if(cur&&box.classList.contains("on"))pos()},{passive:true})})()</script></body></html>
