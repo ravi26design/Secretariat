@@ -10,33 +10,33 @@
     "#tsa-fab svg{width:22px;height:22px;flex:none}",
     "body.tsa-open #tsa-fab{display:none}body.tsa-open{overflow:hidden}",
     "#tsa{position:fixed;inset:0;z-index:99990;display:none;flex-direction:column;background:#f9edeb;color:#000;font-family:'Cabinet Grotesk',system-ui,sans-serif;height:100dvh}",
-    "#tsa.on{display:flex}",
-    "#tsa .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px calc(max(0px,(100vw - 1600px)/2) + max(16px,calc(9.09vw - 47px),env(safe-area-inset-right,0px))) 14px calc(max(0px,(100vw - 1600px)/2) + max(16px,calc(9.09vw - 47px),env(safe-area-inset-left,0px)));background:#1b6698;color:#f9edeb;flex:none}",
-    "#tsa .hd .ti{display:flex;align-items:center;gap:16px;min-width:0}#tsa .hd .lgo{width:132px;height:auto;flex:none;display:block}#tsa .hd .ti h2{padding-left:16px;border-left:1px solid rgba(249,237,235,.45)}#tsa .hd h2{margin:0;font:800 18px/24px 'Cabinet Grotesk',sans-serif;letter-spacing:1.2px;text-transform:uppercase}",
-    "#tsa .hd .ac{display:flex;gap:10px}",
-    "#tsa .hd button{height:40px;padding:0 16px;background:transparent;color:#f9edeb;border:1.5px solid rgba(249,237,235,.7);cursor:pointer;font:500 15px/1 'Cabinet Grotesk',sans-serif}",
-    "#tsa .hd button:hover{background:rgba(255,255,255,.12)}#tsa .hd button:focus-visible{outline:3px solid #fff;outline-offset:2px}",
-    "#tsa .ms{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}",
-    "#tsa .in{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:14px;flex:1 0 auto;width:100%;box-sizing:border-box}",
-    "#tsa .em{margin:auto;text-align:center;max-width:560px}",
-    "#tsa .em p{margin:0 0 14px;font:400 22px/30px Literata,serif;color:#000}","#tsa .em p.nt{margin:0 0 26px;font:400 14px/21px 'Cabinet Grotesk',sans-serif;color:#2e3e41;max-width:520px;margin-left:auto;margin-right:auto}",
-    "#tsa .sg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}",
-    "#tsa .sg button{padding:12px 16px;background:#f4dcd7;border:0;color:#000;cursor:pointer;font:500 15px/20px 'Cabinet Grotesk',sans-serif;text-align:left}",
-    "#tsa .sg button:hover{background:#e8b6ad}",
-    "#tsa .b{max-width:88%;padding:14px 18px;font:400 17px/26px Literata,serif;white-space:pre-wrap;word-wrap:break-word}",
-    "#tsa .b.u{align-self:flex-end;background:#2f7aab;color:#fff;font-family:'Cabinet Grotesk',sans-serif;font-weight:500}",
-    "#tsa .b.a{align-self:flex-start;background:#f4dcd7;color:#000}","#tsa .b.a.ty::after{content:'';display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-.15em;background:#93402f;animation:tsac .8s steps(1) infinite}","@keyframes tsac{50%{opacity:0}}",
-    "#tsa .b a{color:#1b5c82;font-weight:700;text-decoration:underline;text-underline-offset:3px}",
-    "#tsa .b.t{display:flex;gap:5px;padding:18px}#tsa .b.t i{width:8px;height:8px;background:#93402f;border-radius:50%;animation:tsab 1s infinite ease-in-out}#tsa .b.t i:nth-child(2){animation-delay:.15s}#tsa .b.t i:nth-child(3){animation-delay:.3s}",
+    "#tsa.tsa-on{display:flex}",
+    "#tsa .tsa-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px calc(max(0px,(100vw - 1600px)/2) + max(16px,calc(9.09vw - 47px),env(safe-area-inset-right,0px))) 14px calc(max(0px,(100vw - 1600px)/2) + max(16px,calc(9.09vw - 47px),env(safe-area-inset-left,0px)));background:#1b6698;color:#f9edeb;flex:none}",
+    "#tsa .tsa-hd .tsa-ti{display:flex;align-items:center;gap:16px;min-width:0}#tsa .tsa-hd .tsa-lgo{width:132px;height:auto;flex:none;display:block}#tsa .tsa-hd .tsa-ti h2{padding-left:16px;border-left:1px solid rgba(249,237,235,.45)}#tsa .tsa-hd h2{margin:0;font:800 18px/24px 'Cabinet Grotesk',sans-serif;letter-spacing:1.2px;text-transform:uppercase}",
+    "#tsa .tsa-hd .tsa-ac{display:flex;gap:10px}",
+    "#tsa .tsa-hd button{height:40px;padding:0 16px;background:transparent;color:#f9edeb;border:1.5px solid rgba(249,237,235,.7);cursor:pointer;font:500 15px/1 'Cabinet Grotesk',sans-serif}",
+    "#tsa .tsa-hd button:hover{background:rgba(255,255,255,.12)}#tsa .tsa-hd button:focus-visible{outline:3px solid #fff;outline-offset:2px}",
+    "#tsa .tsa-ms{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}",
+    "#tsa .tsa-in{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:14px;flex:1 0 auto;width:100%;box-sizing:border-box}",
+    "#tsa .tsa-em{margin:auto;text-align:center;max-width:560px}",
+    "#tsa .tsa-em p{margin:0 0 14px;font:400 22px/30px Literata,serif;color:#000}","#tsa .tsa-em p.tsa-nt{margin:0 0 26px;font:400 14px/21px 'Cabinet Grotesk',sans-serif;color:#2e3e41;max-width:520px;margin-left:auto;margin-right:auto}",
+    "#tsa .tsa-sg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}",
+    "#tsa .tsa-sg button{padding:12px 16px;background:#f4dcd7;border:0;color:#000;cursor:pointer;font:500 15px/20px 'Cabinet Grotesk',sans-serif;text-align:left}",
+    "#tsa .tsa-sg button:hover{background:#e8b6ad}",
+    "#tsa .tsa-b{max-width:88%;padding:14px 18px;font:400 17px/26px Literata,serif;white-space:pre-wrap;word-wrap:break-word}",
+    "#tsa .tsa-b.tsa-u{align-self:flex-end;background:#2f7aab;color:#fff;font-family:'Cabinet Grotesk',sans-serif;font-weight:500}",
+    "#tsa .tsa-b.tsa-a{align-self:flex-start;background:#f4dcd7;color:#000}","#tsa .tsa-b.tsa-a.tsa-ty::after{content:'';display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-.15em;background:#93402f;animation:tsac .8s steps(1) infinite}","@keyframes tsac{50%{opacity:0}}",
+    "#tsa .tsa-b a{color:#1b5c82;font-weight:700;text-decoration:underline;text-underline-offset:3px}",
+    "#tsa .tsa-b.tsa-t{display:flex;gap:5px;padding:18px}#tsa .tsa-b.tsa-t i{width:8px;height:8px;background:#93402f;border-radius:50%;animation:tsab 1s infinite ease-in-out}#tsa .tsa-b.tsa-t i:nth-child(2){animation-delay:.15s}#tsa .tsa-b.tsa-t i:nth-child(3){animation-delay:.3s}",
     "@keyframes tsab{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}",
-    "#tsa .ft{flex:none;background:#fff;border-top:2px solid #93402f;padding:14px max(16px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}",
+    "#tsa .tsa-ft{flex:none;background:#fff;border-top:2px solid #93402f;padding:14px max(16px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}",
     "#tsa form{max-width:820px;margin:0 auto;display:flex;gap:10px}",
     "#tsa input{flex:1;min-width:0;height:52px;padding:0 16px;border:1px solid #d6aaa3;background:#fff;font:400 16px 'Cabinet Grotesk',sans-serif;color:#000;border-radius:0}",
     "#tsa input:focus,#tsa input:focus-visible{outline:none!important;box-shadow:none!important;border-color:#93402f}",
     "#tsa form button{height:52px;padding:0 26px;background:#1b6698;color:#fff;border:0;cursor:pointer;font:700 16px 'Cabinet Grotesk',sans-serif;letter-spacing:.04em}",
     "#tsa form button:hover{background:#17557e}#tsa form button:disabled{opacity:.5;cursor:default}",
-        "@media(max-width:600px){#tsa .hd button{white-space:nowrap;padding:0 12px;font-size:14px}#tsa .hd .ac{gap:8px}#tsa .hd h2{font-size:14px!important;line-height:18px!important}#tsa .hd .lgo{width:104px}#tsa .hd .ti{gap:10px}#tsa .hd .ti h2{padding-left:10px}#tsa-fab{height:52px;padding:0 18px 0 14px;font-size:15px}#tsa .hd h2{font-size:15px;letter-spacing:.8px}#tsa .b{max-width:94%;font-size:16px;line-height:24px}#tsa .em p{font-size:18px;line-height:26px}#tsa form button{padding:0 18px}}",
-    "@media(prefers-reduced-motion:reduce){#tsa-fab,#tsa .b.t i{transition:none;animation:none}}"
+        "@media(max-width:600px){#tsa .tsa-hd button{white-space:nowrap;padding:0 12px;font-size:14px}#tsa .tsa-hd .tsa-ac{gap:8px}#tsa .tsa-hd h2{font-size:14px!important;line-height:18px!important}#tsa .tsa-hd .tsa-lgo{width:104px}#tsa .tsa-hd .tsa-ti{gap:10px}#tsa .tsa-hd .tsa-ti h2{padding-left:10px}#tsa-fab{height:52px;padding:0 18px 0 14px;font-size:15px}#tsa .tsa-hd h2{font-size:15px;letter-spacing:.8px}#tsa .tsa-b{max-width:94%;font-size:16px;line-height:24px}#tsa .tsa-em p{font-size:18px;line-height:26px}#tsa form button{padding:0 18px}}",
+    "@media(prefers-reduced-motion:reduce){#tsa-fab,#tsa .tsa-b.tsa-t i{transition:none;animation:none}}"
   ].join("\n");
 
   var st = document.createElement("style");
@@ -77,13 +77,13 @@
   root.setAttribute("aria-modal", "true");
   root.setAttribute("aria-label", "The Secretariat Assistant");
 
-  var hd = el("div", "hd");
-  var ttl = el("div", "ti");
+  var hd = el("div", "tsa-hd");
+  var ttl = el("div", "tsa-ti");
   var srcLogo = document.querySelector("header a svg");
-  if (srcLogo) { var lg = srcLogo.cloneNode(true); lg.removeAttribute("width"); lg.removeAttribute("height"); lg.setAttribute("class", "lgo"); lg.setAttribute("aria-hidden", "true"); ttl.appendChild(lg); }
+  if (srcLogo) { var lg = srcLogo.cloneNode(true); lg.removeAttribute("width"); lg.removeAttribute("height"); lg.setAttribute("class", "tsa-lgo"); lg.setAttribute("aria-hidden", "true"); ttl.appendChild(lg); }
   ttl.appendChild(el("h2", "", "Assistant"));
   hd.appendChild(ttl);
-  var ac = el("div", "ac");
+  var ac = el("div", "tsa-ac");
   var bNew = el("button", "", "New chat");
   bNew.type = "button";
   var bClose = el("button", "", "Close");
@@ -93,12 +93,12 @@
   ac.appendChild(bClose);
   hd.appendChild(ac);
 
-  var ms = el("div", "ms");
+  var ms = el("div", "tsa-ms");
   ms.setAttribute("aria-live", "polite");
-  var inner = el("div", "in");
+  var inner = el("div", "tsa-in");
   ms.appendChild(inner);
 
-  var ft = el("div", "ft");
+  var ft = el("div", "tsa-ft");
   var form = el("form");
   var input = el("input");
   input.type = "text";
@@ -144,7 +144,7 @@
   }
 
   function bubble(role, text) {
-    var b = el("div", "b " + (role === "user" ? "u" : "a"));
+    var b = el("div", "tsa-b " + (role === "user" ? "tsa-u" : "tsa-a"));
     if (role === "user") b.textContent = text; else addLinks(b, text);
     inner.appendChild(b);
     scroll();
@@ -164,7 +164,7 @@
   }
 
   function typeBubble(text, done) {
-    var b = el("div", "b a ty");
+    var b = el("div", "tsa-b tsa-a tsa-ty");
     inner.appendChild(b);
     var parts = segs(text), pi = 0, ci = 0, node = null, finished = false, timer = null;
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -174,7 +174,7 @@
       clearTimeout(timer);
       b.textContent = "";
       addLinks(b, text);
-      b.classList.remove("ty");
+      b.classList.remove("tsa-ty");
       scroll();
       done();
     }
@@ -209,10 +209,10 @@
 
   function empty() {
     inner.textContent = "";
-    var em = el("div", "em");
+    var em = el("div", "tsa-em");
     em.appendChild(el("p", "", "Ask about The Secretariat's news, a Bureautrack officer, or a policy document."));
-    em.appendChild(el("p", "nt", "Demo assistant: answers are limited to what is on this portal. Avoid entering sensitive personal information; questions and answers may be retained for quality review."));
-    var sg = el("div", "sg");
+    em.appendChild(el("p", "tsa-nt", "Demo assistant: answers are limited to what is on this portal. Avoid entering sensitive personal information; questions and answers may be retained for quality review."));
+    var sg = el("div", "tsa-sg");
     ["Who is Shreya Singhal?", "How do I search for an IAS officer?", "What are today's top stories?", "Tell me about Policytrack"].forEach(function (q) {
       var b = el("button", "", q);
       b.type = "button";
@@ -253,7 +253,7 @@
     history.push({ r: "user", t: q });
     bubble("user", q);
     save();
-    var t = el("div", "b a t");
+    var t = el("div", "tsa-b tsa-a tsa-t");
     t.appendChild(el("i"));
     t.appendChild(el("i"));
     t.appendChild(el("i"));
@@ -267,20 +267,20 @@
       typeBubble(a, function () {
         busy = false;
         send.disabled = false;
-        if (root.classList.contains("on")) input.focus();
+        if (root.classList.contains("tsa-on")) input.focus();
       });
     }, 650);
   }
 
   function open() {
     lastFocus = document.activeElement;
-    root.classList.add("on");
+    root.classList.add("tsa-on");
     document.body.classList.add("tsa-open");
     render();
     setTimeout(function () { input.focus(); }, 30);
   }
   function close() {
-    root.classList.remove("on");
+    root.classList.remove("tsa-on");
     document.body.classList.remove("tsa-open");
     if (lastFocus && lastFocus.focus) lastFocus.focus(); else fab.focus();
   }
@@ -303,7 +303,7 @@
     ask(v);
   });
   document.addEventListener("keydown", function (e) {
-    if (!root.classList.contains("on")) return;
+    if (!root.classList.contains("tsa-on")) return;
     if (e.key === "Escape") { close(); return; }
     if (e.key === "Tab") {
       var f = root.querySelectorAll("button,input,a[href]");
