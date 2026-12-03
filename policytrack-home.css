@@ -232,3 +232,8 @@ main.pg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 .pth-hero .pth-st select,.pth-hero .pth-field{border-color:rgba(21,74,115,.35)}
 .pth-hero .pth-tip{border-top-color:rgba(21,74,115,.3)}
 .pth-hero .pth-card{background:rgba(27,102,152,.24)}
+
+/* hero illustration */
+.pth-art{display:flex;justify-content:center;align-items:center}
+.pth-art img{display:block;width:100%;max-width:580px;height:auto}
+@media(max-width:1100px){.pth-art img{max-width:440px}}
