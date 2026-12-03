@@ -243,3 +243,5 @@ main.pg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 .pth-photo img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
 .pth-photo figcaption{padding:10px 14px;font:400 13px/18px "Cabinet Grotesk",sans-serif;color:#2e3e41}
 @media(max-width:1100px){.pth-photo{max-width:560px;justify-self:start}}
+.pth-photo{background:none;border:0;align-self:center;line-height:0}
+.pth-photo img{vertical-align:top}
