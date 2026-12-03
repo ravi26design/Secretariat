@@ -344,3 +344,6 @@ section.pth-sec:nth-of-type(1),section.pth-sec:nth-of-type(2){padding-bottom:var
 /* "From a name you half-remember..." on one line */
 section.pth-sec:nth-of-type(1) h2{max-width:none;font-size:clamp(22px,2.4vw,32px);line-height:1.2}
 @media(min-width:768px){section.pth-sec:nth-of-type(1) h2{white-space:nowrap}}
+
+/* search card without background */
+.pth-hero .pth-card{background:transparent!important;padding:8px 0 0!important}
