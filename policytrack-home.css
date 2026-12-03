@@ -1,7 +1,7 @@
 /* Policytrack home: portal design style */
 .pth-wrap{max-width:1600px;margin:0 auto;padding:0 max(16px,calc(9.09vw - 47px))}
 .pth-hero{position:relative;padding:60px 0 150px;background:#fbefed;isolation:isolate}
-.pth-hero::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;z-index:-1;background:url("hero-bg.png") center top/auto 100% no-repeat,#fbefed}
+.pth-hero::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;z-index:-1;background:#dbecf3}
 .pth-hero .pth-wrap{position:relative}
 .pth-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
 .pth-label{font:800 20px/24px "Cabinet Grotesk",sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#93402f;margin:0 0 18px}
@@ -145,11 +145,15 @@
 
 /* hero in blue */
 .pth-hero{background:#e9f4f8}
-.pth-hero::before{background:url("hero-bg-blue.png") center top/auto 100% no-repeat,#e9f4f8}
 
 /* hero: new illustration */
-.pth-hero::before{background:url("policy-hero.svg?v=2") center bottom/min(1600px,100vw) auto no-repeat,linear-gradient(#e9f4f8,#e9f4f8)}
 
 .pth-hero{padding-bottom:calc(min(100vw,1600px)*.25)!important}
 @media(max-width:1100px){.pth-hero{padding-bottom:calc(min(100vw,1600px)*.37)!important}}
 @media(max-width:700px){.pth-hero{padding-bottom:calc(100vw*.36)!important}}
+
+/* hero: solid colour with grain texture (no illustration) */
+.pth-hero{background:#dbecf3;padding-bottom:84px!important}
+.pth-hero::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .38 0 0 0 0 .58 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E") repeat,#dbecf3}
+@media(max-width:1100px){.pth-hero{padding-bottom:64px!important}}
+@media(max-width:700px){.pth-hero{padding-bottom:48px!important}}
