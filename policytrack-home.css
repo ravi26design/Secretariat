@@ -199,3 +199,14 @@ main.pg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 
 /* no shadows on hero cards */
 .pth-hero .pth-card,.pth-hero .pth-prev,.pth-hero .pth-field{box-shadow:none}
+
+/* search card: solid portal blue with light text */
+.pth-hero .pth-card{background:#1b6698;border-top-color:#f9edeb}
+.pth-hero .pth-card .lb,.pth-hero .pth-for span,.pth-hero .pth-try b{color:#f9edeb}
+.pth-hero .pth-field{border-color:#f9edeb}
+.pth-hero .pth-field button{background:#154a73}
+.pth-hero .pth-field button:hover{background:#0f3a5c}
+.pth-hero .pth-try a:hover{background:#dbecf3}
+.pth-hero .pth-tip{border-top-color:rgba(249,237,235,.4);color:#f9edeb}
+.pth-hero .pth-tip svg circle,.pth-hero .pth-tip svg path{stroke:#f9edeb}
+.pth-hero .pth-st span{color:#f9edeb}
