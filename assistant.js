@@ -236,7 +236,7 @@
     if (/officer|ias|ips|irs|bureaucrat|posting|cadre|batch|transfer/.test(s))
       return "Bureautrack is The Secretariat's directory of IAS, IPS and IRS officers. Pick a service, optionally a cadre, then search by name, department or batch, for example “Das 1990”.\n\nOpen it here: [Bureautrack](bureautrack.html)";
     if (/polic|scheme|act\b|mission|budget/.test(s))
-      return "Policytrack explains government policies section by section: objectives, who benefits, who governs, how much money is behind each one. It is coming soon on this portal, and available in The Secretariat app.";
+      return "Policytrack explains government policies section by section: objectives, who benefits, who governs, how much money is behind each one.\n\nOpen it here: [Policytrack](policytrack.html)";
     if (/news|story|stories|latest|headline|spotlight|today/.test(s))
       return "The home page leads with Spotlight, then Videos, Policy Plunge, From the Corridors and the latest transfers. Start here: [Home](index.html)";
     if (/app|download|play store|app store/.test(s))
