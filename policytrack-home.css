@@ -319,3 +319,8 @@ section.pth-sec:nth-of-type(1),section.pth-sec:nth-of-type(2){padding-bottom:var
 .pth-chips button:hover{background:rgba(255,255,255,.28)}
 .pth-chips button[aria-pressed="true"]{background:#fff;color:#154a73}
 @media(max-width:600px){.pth-chips button{height:34px;padding:0 10px;font-size:11px}}
+
+/* example block: no background, line on top */
+.pth-tap .eg{background:transparent;border-top:1px solid rgba(249,237,235,.55);padding:18px 0 0}
+.pth-tap .eg small{color:#cfe6f1}
+.pth-tap .eg p{color:#f2f7fa}
