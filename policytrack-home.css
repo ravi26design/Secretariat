@@ -267,3 +267,8 @@ section.pth-sec:nth-of-type(2)::before{display:none!important}
 
 /* header card without top line */
 .pth-hc{border-top:0!important}
+
+/* divider between steps and elements, with room above it */
+section.pth-sec:nth-of-type(1){padding-bottom:56px}
+section.pth-sec:nth-of-type(2)::before{display:block!important}
+section.pth-sec:nth-of-type(2){padding-top:64px}
