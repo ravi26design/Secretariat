@@ -237,3 +237,9 @@ main.pg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 .pth-art{display:flex;justify-content:center;align-items:center}
 .pth-art img{display:block;width:100%;max-width:580px;height:auto}
 @media(max-width:1100px){.pth-art img{max-width:440px}}
+
+/* real photo in hero */
+.pth-photo{margin:0;width:100%;max-width:580px;justify-self:center;background:#f6fafc;border-top:2px solid #154a73}
+.pth-photo img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
+.pth-photo figcaption{padding:10px 14px;font:400 13px/18px "Cabinet Grotesk",sans-serif;color:#2e3e41}
+@media(max-width:1100px){.pth-photo{max-width:560px;justify-self:start}}
