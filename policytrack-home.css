@@ -312,3 +312,10 @@ section.pth-sec:nth-of-type(1),section.pth-sec:nth-of-type(2){padding-bottom:var
 .pth-tap h3{color:#f9edeb}
 .pth-tap .d{color:#f2f7fa}
 .pth-tap .eg{background:#fff}
+
+/* smaller section tabs in tones of the blue card */
+.pth-chips{gap:6px;margin:0 0 24px}
+.pth-chips button{height:36px;padding:0 13px;font:700 11.5px "Cabinet Grotesk",sans-serif;letter-spacing:.1em;background:rgba(255,255,255,.16);color:#eaf4f8}
+.pth-chips button:hover{background:rgba(255,255,255,.28)}
+.pth-chips button[aria-pressed="true"]{background:#fff;color:#154a73}
+@media(max-width:600px){.pth-chips button{height:34px;padding:0 10px;font-size:11px}}
