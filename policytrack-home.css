@@ -254,3 +254,7 @@ main.pg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 
 /* search card without top line */
 .pth-hero .pth-card{border-top:0!important}
+
+/* divider under the hero restored */
+.pth-hero + .pth-sec::before{display:block!important}
+.pth-hero + .pth-sec{padding-top:64px}
