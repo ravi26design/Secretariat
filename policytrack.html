@@ -369,14 +369,14 @@ var s=document.createElement("div");s.id="skel";s.setAttribute("aria-hidden","tr
 var t0=Date.now(),done=false;function hide(){if(done)return;done=true;var wait=Math.max(0,900-(Date.now()-t0));setTimeout(function(){s.classList.add("out");setTimeout(function(){s.remove()},400)},wait)}
 if(document.readyState==="complete")hide();else window.addEventListener("load",hide);setTimeout(hide,6000)})();</script><div class="pth-hero"><div class="pth-wrap"><div class="pth-grid">
 <div>
-<p class="pth-label">POLICYTRACK</p>
+<p class="pth-label">GOVERNMENT POLICIES, MADE READABLE</p>
 <h1>Roadmap to <em>Government Policies</em></h1>
 <p class="pth-lead">Find policies of different ministries and departments across India — and understand each one in minutes, not hours.</p>
 <form class="pth-card" id="ptForm" role="search">
 <p class="lb">FIND A POLICY</p>
 <div class="pth-row"><div class="pth-seg" role="group" aria-label="Policies for"><button type="button" class="on" data-g="All" aria-pressed="true">All</button><button type="button" data-g="Centre" aria-pressed="false">Centre</button></div><label class="pth-st"><span>STATE</span><select id="ptState" aria-label="Choose a state"><option value="">Select state</option></select></label></div>
 <select id="ptGeo" hidden aria-hidden="true" tabindex="-1"><option>All</option></select>
-<div class="pth-field" id="ptField"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2e3e41" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><input id="ptQ" type="text" placeholder="Search policy by name, ministry…" aria-label="Search policies" autocomplete="off"><button type="submit" id="ptGo">Search <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="margin:0"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<div class="pth-field" id="ptField"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2e3e41" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><input id="ptQ" type="text" placeholder="Search policy by name…" aria-label="Search policies" autocomplete="off"><button type="submit" id="ptGo">Search <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="margin:0"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 <div class="pth-try" id="ptTry"><b>Try:</b><a href="#">Steel</a><a href="#">Health</a><a href="#">Wind power</a><a href="#">Waste to energy</a><a href="#">Gujarat</a></div>
 <p class="pth-tip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b5c82" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Tip: type any part of the name, or a sector like “Health”, to narrow quickly.</span></p>
 </form>
