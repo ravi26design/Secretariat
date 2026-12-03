@@ -185,3 +185,9 @@ main.pg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 .pth-app{background:#1b6698;color:#f9edeb}
 .pth-app .lb,.pth-app h3,.pth-app p{color:#f9edeb}
 .pth-note{color:#2e3e41}
+
+/* accent colour: deep navy instead of maroon on this page */
+.pth-label,.pth-card .lb,.pth-prev .lb,.pth-hc .lb,.pth-tap .lb,.pth-tap .eg small,.pth-hc li::before{color:#154a73}
+.pth-card,.pth-prev,.pth-hc{border-top-color:#154a73}
+.pth-sec::before{border-top-color:#154a73}
+.pth-hero .pth-label{color:#154a73}
