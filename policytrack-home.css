@@ -347,3 +347,27 @@ section.pth-sec:nth-of-type(1) h2{max-width:none;font-size:clamp(22px,2.4vw,32px
 
 /* search card without background */
 .pth-hero .pth-card{background:transparent!important;padding:8px 0 0!important}
+
+/* search: one joined bar (scope | query | button) */
+.pth-hero .pth-card .lb{margin:0 0 14px}
+.pth-field.pth-big{display:flex;align-items:stretch;height:72px;background:#fff;border:0;gap:0}
+.pth-field.pth-big:focus-within{outline:2px solid #154a73;outline-offset:0}
+.pth-for2{position:relative;display:flex;flex-direction:column;justify-content:center;flex:0 0 230px;padding:0 44px 0 22px;border-right:1px solid #c9dde8;cursor:pointer}
+.pth-for2 span{font:800 10.5px/14px "Cabinet Grotesk",sans-serif;letter-spacing:1.8px;color:#154a73;margin-bottom:3px}
+.pth-for2 select{appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;margin:0;font:500 18px/24px "Cabinet Grotesk",sans-serif;color:#000;cursor:pointer;outline:0;width:100%;text-overflow:ellipsis;border-radius:0}
+.pth-for2::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border-right:2px solid #154a73;border-bottom:2px solid #154a73;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.pth-for2:focus-within{background:#f3f9fc}
+.pth-q{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:0 18px 0 22px}
+.pth-q svg{flex:none;margin:0}
+.pth-q input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 18px "Cabinet Grotesk",sans-serif;color:#000;padding:0;height:100%}
+.pth-q input::placeholder{color:#2e3e41;opacity:.55}
+.pth-field.pth-big button{flex:none;padding:0 38px;font-size:15px;background:#154a73}
+.pth-field.pth-big button:hover{background:#0f3a5c}
+.pth-hero .pth-try{margin:18px 0 0}
+.pth-hero .pth-try a{padding:10px 16px}
+@media(max-width:700px){
+.pth-field.pth-big{flex-wrap:wrap;height:auto}
+.pth-for2{flex:1 0 100%;padding:12px 44px 12px 16px;border-right:0;border-bottom:1px solid #c9dde8}
+.pth-q{flex:1 1 0;height:56px;padding:0 12px 0 16px}
+.pth-field.pth-big button{height:56px;padding:0 20px}
+}
