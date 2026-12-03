@@ -146,3 +146,10 @@
 /* hero in blue */
 .pth-hero{background:#e9f4f8}
 .pth-hero::before{background:url("hero-bg-blue.png") center top/auto 100% no-repeat,#e9f4f8}
+
+/* hero: new illustration */
+.pth-hero::before{background:url("policy-hero.svg?v=2") center bottom/min(1600px,100vw) auto no-repeat,linear-gradient(#e9f4f8,#e9f4f8)}
+
+.pth-hero{padding-bottom:calc(min(100vw,1600px)*.25)!important}
+@media(max-width:1100px){.pth-hero{padding-bottom:calc(min(100vw,1600px)*.37)!important}}
+@media(max-width:700px){.pth-hero{padding-bottom:calc(100vw*.36)!important}}
