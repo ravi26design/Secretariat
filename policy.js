@@ -119,13 +119,21 @@
   }
 
   function wireHeader() {
-    var inp = $("header form.search input");
-    if (!inp || inp.dataset.pt) return;
-    inp.dataset.pt = "1";
-    inp.placeholder = "Search policies…";
-    var form = inp.closest("form");
-    attach(inp, { anchor: form, submit: function (q) { location.href = resultsUrl(q, "All"); } });
-    form.addEventListener("submit", function (e) { e.preventDefault(); location.href = resultsUrl(inp.value.trim(), "All"); });
+    var form = $("header form.search");
+    if (!form || form.dataset.pt) return;
+    form.dataset.pt = "1";
+    form.classList.add("psearch");
+    form.innerHTML =
+      '<select class="ps-geo" aria-label="Policies for"><option value="All">All</option><option value="Centre">Centre</option>' + STATES.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + "</option>"; }).join("") + "</select>" +
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2e3e41" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg>' +
+      '<input type="text" placeholder="Search policy by name…" aria-label="Search policies" autocomplete="off">';
+    var inp = $("input", form), sel = $(".ps-geo", form);
+    var P = new URLSearchParams(location.search);
+    if (/policy-results/.test(location.pathname)) { var g = P.get("g"); if (g) sel.value = g; if (P.get("q")) inp.value = P.get("q"); }
+    function go() { location.href = resultsUrl(inp.value.trim(), sel.value); }
+    attach(inp, { anchor: form, geo: function () { return sel.value; }, submit: go });
+    form.addEventListener("submit", function (e) { e.preventDefault(); go(); });
+    sel.addEventListener("change", function () { if (inp.value.trim()) inp.dispatchEvent(new Event("input")); else if (/policy-results/.test(location.pathname)) go(); });
   }
 
   /* ---------- Policytrack home hero ---------- */
