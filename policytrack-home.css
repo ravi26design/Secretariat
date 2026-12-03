@@ -336,3 +336,7 @@ section.pth-sec:nth-of-type(1),section.pth-sec:nth-of-type(2){padding-bottom:var
 .pth-ar:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(max-width:600px){.pth-ar{width:34px;height:34px}}
 .pth-slide .pth-chips{position:relative}
+
+/* header card: same background as the search card */
+.pth-hc{background:rgba(27,102,152,.24)}
+.pth-hc li{border-top-color:rgba(21,74,115,.3)}
