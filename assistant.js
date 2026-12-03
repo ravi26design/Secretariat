@@ -235,8 +235,8 @@
       return "Shreya Singhal is an IAS officer of the 2020 batch, AGMUT cadre. She is currently Deputy Commissioner, Ganderbal District, Jammu and Kashmir, appointed on 09 Oct 2026, after serving as Managing Director of the J&K Tourism Development Corporation.\n\nSee her full profile: [Shreya Singhal on Bureautrack](officer.html)";
     if (/officer|ias|ips|irs|bureaucrat|posting|cadre|batch|transfer/.test(s))
       return "Bureautrack is The Secretariat's directory of IAS, IPS and IRS officers. Pick a service, optionally a cadre, then search by name, department or batch, for example “Das 1990”.\n\nOpen it here: [Bureautrack](bureautrack.html)";
-    if (/polic|scheme|act\b|mission|budget/.test(s))
-      return "Policytrack explains government policies section by section: objectives, who benefits, who governs, how much money is behind each one.\n\nOpen it here: [Policytrack](policytrack.html)";
+    if (/polic|scheme|act\b|mission|budget|guideline|steel|health|wind|waste|solar|water|education|housing|tourism|msme|energy|agricultur|transport|skill/.test(s))
+      return null;
     if (/news|story|stories|latest|headline|spotlight|today/.test(s))
       return "The home page leads with Spotlight, then Videos, Policy Plunge, From the Corridors and the latest transfers. Start here: [Home](index.html)";
     if (/app|download|play store|app store/.test(s))
@@ -259,9 +259,8 @@
     t.appendChild(el("i"));
     inner.appendChild(t);
     scroll();
-    setTimeout(function () {
+    function finish(a) {
       t.remove();
-      var a = reply(q);
       history.push({ r: "assistant", t: a });
       save();
       typeBubble(a, function () {
@@ -269,7 +268,43 @@
         send.disabled = false;
         if (root.classList.contains("tsa-on")) input.focus();
       });
+    }
+    setTimeout(function () {
+      var a = reply(q);
+      if (a === null) policyAnswer(q, finish); else finish(a);
     }, 650);
+  }
+
+  var STOP = /^(the|a|an|of|for|and|or|to|in|on|about|tell|me|give|show|find|what|is|are|was|who|how|do|you|please|policy|policies|scheme|schemes|guidelines|guideline|any|some|related|regarding)$/;
+  function policyAnswer(q, cb) {
+    function run() {
+      var idx = window.TS_POLICY_INDEX || [];
+      var tk = q.toLowerCase().split(/[^a-z0-9&+]+/).filter(function (w) { return w.length > 2 && !STOP.test(w); });
+      var hits = [];
+      if (tk.length) {
+        hits = idx.filter(function (p) {
+          var hay = (p.name + " " + p.sector + " " + p.geo + " " + p.snip).toLowerCase();
+          return tk.some(function (w) { return hay.indexOf(w) > -1; });
+        }).map(function (p) {
+          var hay = (p.name + " " + p.sector + " " + p.geo).toLowerCase();
+          var sc = 0;
+          tk.forEach(function (w) { if (hay.indexOf(w) > -1) sc += 2; if (p.name.toLowerCase().indexOf(w) > -1) sc += 3; });
+          return { p: p, sc: sc };
+        }).sort(function (a, b) { return b.sc - a.sc || b.p.year - a.p.year; });
+      }
+      if (!hits.length) {
+        cb("Policytrack explains government policies section by section: objectives, who benefits, who governs, how much money is behind each one.\n\nSearch by name or sector, for example Steel, Health or Wind power: [Open Policytrack](policytrack.html)");
+        return;
+      }
+      var top = hits.slice(0, 3).map(function (h) { return "• [" + h.p.name + "](policy.html?slug=" + encodeURIComponent(h.p.slug) + ") (" + h.p.year + ", " + (/^(national|india)$/i.test(h.p.geo) ? "Centre" : h.p.geo) + ")"; }).join("\n");
+      cb("I found " + hits.length + " polic" + (hits.length === 1 ? "y" : "ies") + " on Policytrack. The closest matches:\n\n" + top + "\n\nSee them all: [Search results](policy-results.html?q=" + encodeURIComponent(tk.join(" ")) + ")");
+    }
+    if (window.TS_POLICY_INDEX) { run(); return; }
+    var sc = document.createElement("script");
+    sc.src = "policy-index.js";
+    sc.onload = run;
+    sc.onerror = function () { cb("I couldn't load the policy list right now. You can search directly on [Policytrack](policytrack.html)."); };
+    document.head.appendChild(sc);
   }
 
   function open() {

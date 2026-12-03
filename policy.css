@@ -1,0 +1,136 @@
+/* Policytrack: shared styles for results + policy pages + typeahead */
+.pt-wrap{max-width:1600px;margin:0 auto;padding:0 max(16px,calc(9.09vw - 47px))}
+.pt-crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:28px 0 0;font:500 14px/20px "Cabinet Grotesk",sans-serif;color:#2e3e41}
+.pt-crumb a{color:#1b5c82;text-decoration:underline;text-underline-offset:3px}.pt-crumb span.sep{opacity:.5}
+.pt-crumb .cur{max-width:60ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#000}
+.pt-eyebrow{font:800 20px/24px "Cabinet Grotesk",sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#93402f;margin:0}
+
+/* ---------- typeahead ---------- */
+.pt-dd{position:fixed;z-index:9990;background:#fff;border:1px solid #d6aaa3;border-top:2px solid #93402f;box-shadow:0 14px 30px rgba(0,0,0,.16);max-height:min(420px,60vh);overflow:auto;display:none;text-align:left}
+.pt-dd.on{display:block}
+.pt-dd .hd{padding:12px 16px 8px;font:800 11px/14px "Cabinet Grotesk",sans-serif;letter-spacing:1.2px;color:#93402f;text-transform:uppercase}
+.pt-dd a.it{display:block;padding:10px 16px;color:#000;text-decoration:none;cursor:pointer}
+.pt-dd a.it .t{display:block;font:500 17px/23px "Cabinet Grotesk",sans-serif}
+.pt-dd a.it .m{display:block;font:400 13px/19px Literata,serif;color:#2e3e41}
+.pt-dd a.it.hl,.pt-dd a.it:hover{background:#f4dcd7}
+.pt-dd mark{background:none;color:#93402f;font-weight:800}
+.pt-dd .ft{display:block;padding:12px 16px;border-top:1px solid #efd3ce;font:700 14px/20px "Cabinet Grotesk",sans-serif;color:#1b5c82;cursor:pointer;text-decoration:none}
+.pt-dd .ft:hover{background:#f9edeb}
+.pt-dd .none{padding:16px;font:400 15px/22px Literata,serif;color:#2e3e41}
+
+/* ---------- results page ---------- */
+.pr-head{padding:36px 0 8px}
+.pr-head h1{font:500 36px/42px "Cabinet Grotesk",sans-serif;margin:8px 0 6px;color:#000}
+.pr-head p{margin:0;font:400 17px/26px Literata,serif;color:#2e3e41}
+.pr-bar{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1fr);gap:12px;align-items:end;margin:22px 0 8px;padding:20px;background:#f4dcd7;border-top:2px solid #93402f}
+.pr-bar label{display:flex;flex-direction:column;gap:6px;font:700 11px/14px "Cabinet Grotesk",sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#2e3e41;min-width:0}
+.pr-bar select{text-overflow:ellipsis}.pr-bar select,.pr-bar input{height:46px;border:1px solid #d6aaa3;background:#fff;padding:0 12px;font:500 16px "Cabinet Grotesk",sans-serif;color:#000;border-radius:0;min-width:0;width:100%}
+.pr-bar input:focus,.pr-bar select:focus{outline:none;border-color:#93402f}
+.pr-bar .q{position:relative}
+.pr-count{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 12px;font:500 16px/22px "Cabinet Grotesk",sans-serif;color:#2e3e41}
+.pr-count b{color:#000}
+.pr-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pr-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;background:#fff;border:1px solid #d6aaa3;font:500 14px/20px "Cabinet Grotesk",sans-serif;cursor:pointer}
+.pr-chip i{font-style:normal;font-size:18px;line-height:1;color:#93402f}
+.pr-list{display:grid;gap:14px}
+.pr-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;padding:24px 28px;background:#f4dcd7;text-decoration:none;color:#000;border-left:4px solid transparent;transition:border-color .15s}
+.pr-card:hover{border-left-color:#93402f}
+.pr-card h2{margin:0 0 6px;font:500 22px/28px "Cabinet Grotesk",sans-serif;color:#000}
+.pr-card .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font:700 12px/16px "Cabinet Grotesk",sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#93402f;margin-bottom:8px}
+.pr-card .meta span+span::before{content:"·";margin-right:14px;color:#93402f}
+.pr-card p{margin:0;font:400 15px/23px Literata,serif;color:#2e3e41}
+.pr-card .go{align-self:center;font:700 14px/20px "Cabinet Grotesk",sans-serif;color:#1b5c82;white-space:nowrap}
+.pr-card mark{background:none;color:#93402f;font-weight:800}
+.pr-more[hidden]{display:none}.pr-more{display:block;margin:22px auto 0;padding:0 28px;height:48px;background:transparent;border:1.5px solid #93402f;color:#93402f;font:700 15px "Cabinet Grotesk",sans-serif;cursor:pointer}
+.pr-more:hover{background:#93402f;color:#fff}
+.pr-empty{padding:40px 28px;background:#f4dcd7;text-align:center}
+.pr-empty h2{margin:0 0 8px;font:500 24px/30px "Cabinet Grotesk",sans-serif}
+.pr-empty p{margin:0 0 18px;font:400 16px/24px Literata,serif;color:#2e3e41}
+.pr-empty .try{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pr-empty .try a{padding:8px 14px;background:#fff;border:1px solid #d6aaa3;color:#000;text-decoration:none;font:500 14px "Cabinet Grotesk",sans-serif}
+
+/* ---------- policy detail ---------- */
+.pd-top{margin:20px 0 0;background:#f4dcd7;border-top:2px solid #93402f;padding:32px 36px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:28px}
+.pd-emb{width:96px;height:112px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font:600 11px/14px Literata,serif;color:#2e3e41}
+.pd-emb svg{width:44px;height:44px}
+.pd-top h1{margin:0 0 18px;font:500 34px/42px "Cabinet Grotesk",sans-serif;color:#000;word-wrap:break-word}
+.pd-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px;margin:0 0 22px}
+.pd-meta div small{display:block;font:400 14px/20px Literata,serif;color:#2e3e41;margin-bottom:2px}
+.pd-meta div b{display:block;font:500 19px/26px "Cabinet Grotesk",sans-serif;color:#000;word-wrap:break-word}
+.pd-act{display:flex;flex-wrap:wrap;gap:10px}
+.pd-btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;background:#1b6698;color:#fff;border:0;text-decoration:none;cursor:pointer;font:700 15px "Cabinet Grotesk",sans-serif;letter-spacing:.03em}
+.pd-btn:hover{background:#17557e}
+.pd-btn.o{background:transparent;color:#93402f;border:1.5px solid #93402f}.pd-btn.o:hover{background:#93402f;color:#fff}
+.pd-btn svg{width:18px;height:18px}
+.pd-body{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;margin:34px 0 60px;align-items:start}
+.pd-nav{position:sticky;top:110px}
+.pd-nav h3{margin:0 0 12px;font:800 12px/16px "Cabinet Grotesk",sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#93402f}
+.pd-nav ol{list-style:none;margin:0;padding:0;border-left:2px solid #e8b6ad}
+.pd-nav a{display:block;padding:9px 0 9px 16px;margin-left:-2px;border-left:2px solid transparent;font:500 16px/22px "Cabinet Grotesk",sans-serif;color:#2e3e41;text-decoration:none}
+.pd-nav a:hover{color:#000}.pd-nav a.on{border-left-color:#93402f;color:#000;font-weight:700}
+.pd-sec{scroll-margin-top:120px;margin:0 0 34px}
+.pd-sec h2{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:800 20px/24px "Cabinet Grotesk",sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#93402f}
+.pd-sec h2 svg{width:24px;height:24px;stroke:#93402f;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pd-card{background:#f4dcd7;padding:26px 30px}
+.pd-card ul,.pd-card ol{margin:0;padding-left:22px}
+.pd-card li{margin:0 0 12px;font:400 17px/27px Literata,serif;color:#000}
+.pd-card li:last-child{margin-bottom:0}
+.pd-card li::marker{color:#93402f}
+.pd-card li strong,.pd-card li b{font-family:"Cabinet Grotesk",sans-serif;font-weight:700;color:#000}
+.pd-card p{margin:0 0 12px;font:400 17px/27px Literata,serif}
+.pd-card .none{font:400 16px/24px Literata,serif;color:#2e3e41;margin:0}
+.pd-doc{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.pd-doc p{margin:0;font:400 16px/24px Literata,serif;color:#2e3e41;max-width:60ch}
+.pd-faq{display:grid;gap:8px}
+.pd-q{background:#f4dcd7}
+.pd-q button{all:unset;box-sizing:border-box;display:flex;gap:16px;align-items:center;width:100%;padding:18px 22px;cursor:pointer}
+.pd-q button:focus-visible{outline:3px solid #1b6698;outline-offset:-3px}
+.pd-q .n{font:500 14px/1 "Cabinet Grotesk",sans-serif;color:#93402f;min-width:26px}
+.pd-q .t{flex:1;font:500 18px/24px "Cabinet Grotesk",sans-serif;color:#000}
+.pd-q .c{width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#93402f;transition:transform .2s}
+.pd-q.open .c{transform:rotate(180deg)}
+.pd-q .a{display:none;padding:0 22px 20px 64px}.pd-q.open .a{display:block}
+.pd-q .a p{margin:0;padding-top:14px;border-top:1px solid #d9a99f;font:400 16px/25px Literata,serif;color:#2e3e41}
+.pd-rel{padding:44px 0 56px;background:#e8b6ad}
+.pd-rel .pr-list{margin-top:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pd-rel .pr-card{grid-template-columns:1fr;background:#f4dcd7}
+.pd-rel .pr-card .go{display:none}
+.pd-note{margin:0 0 40px;font:400 13px/19px "Cabinet Grotesk",sans-serif;color:#2e3e41}
+.pd-note b{display:block;color:#000;font-weight:500}
+.pd-miss{padding:60px 0;text-align:center}
+.pd-miss h1{font:500 32px/40px "Cabinet Grotesk",sans-serif;margin:0 0 10px}
+.pd-miss p{font:400 17px/26px Literata,serif;color:#2e3e41;margin:0 0 22px}
+.pd-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000;color:#fff;padding:12px 18px;font:500 15px "Cabinet Grotesk",sans-serif;z-index:9995;opacity:0;pointer-events:none;transition:opacity .2s}
+.pd-toast.on{opacity:1}
+
+@media(max-width:1000px){
+.pr-bar{grid-template-columns:1fr 1fr}.pr-bar .q{grid-column:1/-1}
+.pd-body{grid-template-columns:minmax(0,1fr);gap:18px}
+.pd-nav,.pd-main{min-width:0}
+.pd-nav{position:sticky;top:0;z-index:20;background:#f9edeb;margin:0 -16px;padding:10px 16px;border-bottom:1px solid #e8b6ad}
+.pd-nav h3{display:none}
+.pd-nav ol{display:flex;gap:8px;overflow-x:auto;border:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pd-nav ol::-webkit-scrollbar{display:none}
+.pd-nav li{flex:none}
+.pd-nav a{margin:0;padding:9px 14px;border:1px solid #d6aaa3;background:#fff;border-left-width:1px;white-space:nowrap;font-size:15px}
+.pd-nav a.on{background:#93402f;color:#fff;border-color:#93402f}
+.pd-sec{scroll-margin-top:130px}
+.pd-rel .pr-list{grid-template-columns:1fr 1fr}
+.pd-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+.pr-head h1{font-size:28px;line-height:34px}
+.pr-bar{grid-template-columns:1fr;padding:16px}
+.pr-card{grid-template-columns:1fr;padding:20px}
+.pr-card h2{font-size:19px;line-height:25px}
+.pr-card .go{justify-self:start}
+.pd-top{grid-template-columns:1fr;padding:22px 18px;gap:18px}
+.pd-emb{width:72px;height:84px}.pd-emb svg{width:32px;height:32px}
+.pd-top h1{font-size:25px;line-height:32px}
+.pd-card{padding:20px 18px}.pd-card li,.pd-card p{font-size:16px;line-height:25px}
+.pd-q .a{padding-left:22px}.pd-q .t{font-size:16px;line-height:22px}
+.pd-rel .pr-list{grid-template-columns:1fr}
+.pd-act .pd-btn{flex:1;justify-content:center}.pd-act .pd-btn:first-child{flex:1 1 100%}
+.pd-crumb .cur{max-width:30ch}
+}
+@media print{header,footer,.pd-nav,.pd-act,.pd-rel,.bar,#tsa-fab,#splash,.pt-dd{display:none!important}.pd-body{display:block}.pd-card{background:#fff;border:1px solid #ccc}}
