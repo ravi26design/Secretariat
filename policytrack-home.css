@@ -119,3 +119,16 @@
 .pth-prev{padding:20px 16px}.pth-prev h3{font-size:20px;line-height:26px}
 .pth-hc,.pth-tap{padding:22px 18px}
 }
+
+/* joined scope chips + state select (matches Bureautrack search card) */
+.pth-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 14px}
+.pth-seg{display:flex;gap:4px}
+.pth-seg button{min-width:96px;height:46px;padding:0 22px;border:0;background:#fff;color:#2e3e41;font:700 14px "Cabinet Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.pth-seg button.on{background:#2e3e41;color:#fff}
+.pth-seg button:not(.on):hover{background:#fbefed}
+.pth-seg button:focus-visible,.pth-st select:focus-visible{outline:3px solid #1b6698;outline-offset:2px}
+.pth-st{display:flex;align-items:center;gap:12px}
+.pth-st span{font:700 12px/16px "Cabinet Grotesk",sans-serif;letter-spacing:2px;color:#2e3e41}
+.pth-st select{appearance:none;-webkit-appearance:none;width:200px;height:46px;border:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23222' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center;padding:0 40px 0 16px;font:500 16px "Cabinet Grotesk",sans-serif;color:#000;border-radius:0;cursor:pointer;text-overflow:ellipsis}
+.pth-st select.on{outline:2px solid #2e3e41;outline-offset:-2px}
+@media(max-width:600px){.pth-row{flex-direction:column;align-items:stretch;gap:10px}.pth-seg button{flex:1;min-width:0}.pth-st{justify-content:space-between}.pth-st select{flex:1;width:auto}}
