@@ -324,3 +324,15 @@ section.pth-sec:nth-of-type(1),section.pth-sec:nth-of-type(2){padding-bottom:var
 .pth-tap .eg{background:transparent;border-top:1px solid rgba(249,237,235,.55);padding:18px 0 0}
 .pth-tap .eg small{color:#cfe6f1}
 .pth-tap .eg p{color:#f2f7fa}
+
+/* section tabs: one row with arrows */
+.pth-slide{display:flex;align-items:center;gap:8px;margin:0 0 24px}
+.pth-slide .pth-chips{flex:1;min-width:0;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.pth-slide .pth-chips::-webkit-scrollbar{display:none}
+.pth-slide .pth-chips button{flex:none;white-space:nowrap;scroll-snap-align:start}
+.pth-ar{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:0;background:rgba(255,255,255,.16);color:#eaf4f8;cursor:pointer}
+.pth-ar:hover:not(:disabled){background:rgba(255,255,255,.3)}
+.pth-ar:disabled{opacity:.35;cursor:default}
+.pth-ar:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:600px){.pth-ar{width:34px;height:34px}}
+.pth-slide .pth-chips{position:relative}
