@@ -142,3 +142,7 @@
 .pth-try b{flex:none}
 .pth-try a{flex:none;padding:10px 14px;font-size:15px;white-space:nowrap}
 @media(max-width:1400px) and (min-width:1101px){.pth-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}.pth-try{gap:6px}.pth-try a{padding:9px 12px;font-size:14px}}
+
+/* hero in blue */
+.pth-hero{background:#e9f4f8}
+.pth-hero::before{background:url("hero-bg-blue.png") center top/auto 100% no-repeat,#e9f4f8}
