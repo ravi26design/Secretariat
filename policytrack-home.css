@@ -300,3 +300,15 @@ section.pth-sec:nth-of-type(1),section.pth-sec:nth-of-type(2){padding-bottom:var
 .pth-tap .eg small{font:800 11px/14px "Cabinet Grotesk",sans-serif;letter-spacing:2px;color:#154a73;margin-bottom:8px}
 .pth-tap .eg p{font:400 16px/25px Literata,serif;color:#2e3e41}
 @media(max-width:600px){.pth-chips button{padding:0 12px;height:42px;font-size:12px}.pth-tap h3{font-size:24px;line-height:30px}.pth-tap .d{font-size:16px;line-height:25px}}
+
+/* make the two cards clearly different: light header card, solid blue tap card */
+.pth-hc{background:#f6fafc}
+.pth-hc li{border-top-color:#d3e6ee}
+.pth-tap{background:#1b6698}
+.pth-tap .lb{color:#cfe6f1}
+.pth-chips button{background:#fff;color:#154a73}
+.pth-chips button:hover{background:#eaf4f8}
+.pth-chips button[aria-pressed="true"]{background:#154a73;color:#fff}
+.pth-tap h3{color:#f9edeb}
+.pth-tap .d{color:#f2f7fa}
+.pth-tap .eg{background:#fff}
