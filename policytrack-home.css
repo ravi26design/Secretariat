@@ -30,7 +30,7 @@
 .pth-tip svg{flex:none;margin-top:3px}
 
 /* sample policy preview */
-.pth-prev{background:#fff;border-top:2px solid #93402f;padding:26px 28px 28px;box-shadow:0 24px 50px -20px rgba(29,51,71,.35)}
+.pth-prev{background:#fff;border-top:2px solid #93402f;padding:26px 28px 28px;}
 .pth-prev .lb{font:800 12px/16px "Cabinet Grotesk",sans-serif;letter-spacing:2px;text-transform:uppercase;color:#93402f;margin:0 0 16px}
 .pth-prev .hd{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:center;padding-bottom:18px;border-bottom:1px solid #efd3ce}
 .pth-emb{width:72px;height:84px;background:#f4dcd7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:600 9px/11px Literata,serif;color:#2e3e41;text-align:center}
@@ -164,7 +164,7 @@
 .pth-hero .pth-field:focus-within{border-color:#1b6698}
 .pth-hero .pth-tip{border-top-color:#9ec5d6}
 .pth-hero .pth-try a:hover{background:#eaf4f8}
-.pth-hero .pth-prev{background:#f6fafc;box-shadow:0 24px 50px -22px rgba(27,102,152,.45)}
+.pth-hero .pth-prev{background:#f6fafc;}
 .pth-hero .pth-prev .hd{border-bottom-color:#d3e6ee}
 .pth-hero .pth-emb{background:#dbecf3}
 .pth-hero .pth-pills span{background:#dbecf3}
@@ -193,12 +193,12 @@ main.pg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 .pth-hero .pth-label{color:#154a73}
 
 /* search card: a bit richer, lifted off the page */
-.pth-hero .pth-card{background:linear-gradient(180deg,#d3e8f2 0%,#b5d6e6 100%);box-shadow:0 22px 44px -22px rgba(21,74,115,.5),0 1px 0 rgba(255,255,255,.6) inset}
-.pth-hero .pth-field{border-color:#8fbcd1;box-shadow:0 2px 0 rgba(21,74,115,.08)}
+.pth-hero .pth-card{background:linear-gradient(180deg,#d3e8f2 0%,#b5d6e6 100%);}
+.pth-hero .pth-field{border-color:#8fbcd1;}
 .pth-hero .pth-tip{border-top-color:#8fbcd1}
 
 /* no shadows on hero cards */
-.pth-hero .pth-card,.pth-hero .pth-prev,.pth-hero .pth-field{box-shadow:none}
+.pth-hero .pth-card,.pth-hero .pth-prev,.pth-hero .pth-field{}
 
 /* search card: solid portal blue with light text */
 .pth-hero .pth-card{background:#1b6698;border-top-color:#f9edeb}
@@ -212,11 +212,11 @@ main.pg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 .pth-hero .pth-st span{color:#f9edeb}
 
 /* search card: light, same family as the sample card */
-.pth-hero .pth-card{background:#f6fafc;border-top-color:#154a73;box-shadow:none}
+.pth-hero .pth-card{background:#f6fafc;border-top-color:#154a73;}
 .pth-hero .pth-card .lb{color:#154a73}
 .pth-hero .pth-for span,.pth-hero .pth-try b,.pth-hero .pth-st span{color:#2e3e41}
 .pth-hero .pth-st select{border:1px solid #b9d4e1}
-.pth-hero .pth-field{border:1px solid #b9d4e1;box-shadow:none}
+.pth-hero .pth-field{border:1px solid #b9d4e1;}
 .pth-hero .pth-field:focus-within{border-color:#1b6698}
 .pth-hero .pth-field button{background:#1b6698}
 .pth-hero .pth-field button:hover{background:#154a73}
@@ -245,3 +245,9 @@ main.pg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 @media(max-width:1100px){.pth-photo{max-width:560px;justify-self:start}}
 .pth-photo{background:none;border:0;align-self:center;line-height:0}
 .pth-photo img{vertical-align:top}
+
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+
+/* no divider right under the hero */
+.pth-hero + .pth-sec::before{display:none}
+.pth-hero + .pth-sec{padding-top:48px}
