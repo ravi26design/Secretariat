@@ -371,3 +371,27 @@ section.pth-sec:nth-of-type(1) h2{max-width:none;font-size:clamp(22px,2.4vw,32px
 .pth-q{flex:1 1 0;height:56px;padding:0 12px 0 16px}
 .pth-field.pth-big button{height:56px;padding:0 20px}
 }
+
+/* search bar polish */
+.pth-hero .pth-card .lb{font-size:13px;letter-spacing:2.4px;margin-bottom:16px}
+.pth-field.pth-big{height:76px;border:1px solid #b7d2e1}
+.pth-for2{flex:0 0 220px;background:#eef6fa}
+.pth-for2 span{color:#2e3e41;opacity:.8}
+.pth-for2 select{font-weight:700;font-size:19px}
+.pth-for2:hover{background:#e6f1f7}
+.pth-q{padding:0 20px 0 24px}
+.pth-q input{font-size:19px}
+.pth-q svg{width:24px;height:24px}
+.pth-field.pth-big button{background:#1b6698;padding:0 42px;font-size:15px;letter-spacing:.12em}
+.pth-field.pth-big button:hover{background:#154a73}
+.pth-hero .pth-try{margin:22px 0 0;gap:10px}
+.pth-hero .pth-try b{letter-spacing:2.2px}
+.pth-hero .pth-try a{background:transparent;border:1px solid rgba(21,74,115,.4);color:#154a73;padding:9px 16px;font-weight:500}
+.pth-hero .pth-try a:hover{background:#fff;border-color:#fff}
+.pth-hero .pth-tip{margin-top:24px;padding-top:18px}
+@media(max-width:700px){.pth-field.pth-big{height:auto}.pth-for2{flex:1 0 100%}}
+.pth-for2{flex:0 0 190px;padding-left:20px}
+.pth-q{padding:0 12px 0 20px;gap:10px}
+.pth-q input{font-size:17px}
+.pth-field.pth-big button{padding:0 30px;font-size:14px}
+@media(max-width:700px){.pth-for2{flex:1 0 100%}.pth-q{padding:0 10px 0 16px}.pth-field.pth-big button{padding:0 20px}}
