@@ -169,3 +169,19 @@
 .pth-hero .pth-emb{background:#dbecf3}
 .pth-hero .pth-pills span{background:#dbecf3}
 .pth-hero .pth-pills span.on{background:#1b6698;color:#fff}
+
+/* ===== whole page in the blue family ===== */
+main.pg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .38 0 0 0 0 .58 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E") repeat,#dbecf3}
+.pth-ex{background:#c2deea}
+.pth-hc{background:#c2deea}
+.pth-hc li{border-top-color:#9ec5d6}
+.pth-tap{background:#f6fafc}
+.pth-tap .eg{background:#dbecf3}
+.pth-chips button{background:#dbecf3}
+.pth-chips button:hover{background:#c2deea}
+.pth-chips button[aria-pressed="true"]{background:#1b6698;color:#fff}
+.pth-sec h2,.pth-step h3{color:#000}
+.pth-step .n{color:#1b6698}
+.pth-app{background:#1b6698;color:#f9edeb}
+.pth-app .lb,.pth-app h3,.pth-app p{color:#f9edeb}
+.pth-note{color:#2e3e41}
