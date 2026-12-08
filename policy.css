@@ -188,3 +188,10 @@ body:has(#ptPolicy) .sh h2{color:#154a73!important}
 .pd-fh button{border:1px solid #154a73;background:none;color:#154a73;padding:9px 16px;font:700 14px "Cabinet Grotesk",sans-serif;cursor:pointer}
 .pd-fh button:hover{background:#154a73;color:#fff}
 @media print{.pd-fh{display:none}}
+/* suggestions in the page's blue on the Policytrack home and detail pages */
+body:has(#ptField) .pt-dd,body:has(#ptPolicy) .pt-dd{background:#f6fafc;border:1px solid #9ec5d6;border-top:2px solid #154a73}
+body:has(#ptField) .pt-dd .hd,body:has(#ptPolicy) .pt-dd .hd,body:has(#ptField) .pt-dd mark,body:has(#ptPolicy) .pt-dd mark{color:#154a73}
+body:has(#ptField) .pt-dd a.it,body:has(#ptPolicy) .pt-dd a.it{border-top:1px solid #d3e6ee}
+body:has(#ptField) .pt-dd a.it.hl,body:has(#ptField) .pt-dd a.it:hover,body:has(#ptPolicy) .pt-dd a.it.hl,body:has(#ptPolicy) .pt-dd a.it:hover{background:#dbecf3}
+body:has(#ptField) .pt-dd .ft,body:has(#ptPolicy) .pt-dd .ft{border-top-color:#9ec5d6;color:#154a73}
+body:has(#ptField) .pt-dd .ft:hover,body:has(#ptPolicy) .pt-dd .ft:hover{background:#dbecf3}
