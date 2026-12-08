@@ -212,3 +212,24 @@ body:has(#ptPolicy) .pt-dd .ft{border-top-color:#9ec5d6;color:#154a73}
 @media(max-width:1000px){body:has(#ptPolicy) .pd-nav{background:#dbecf3;border-bottom-color:#c3dce7}body:has(#ptPolicy) .pd-nav a{border-color:#9ec5d6;background:#f6fafc}body:has(#ptPolicy) .pd-nav a.on{background:#154a73;border-color:#154a73;color:#fff}}
 @media print{body:has(#ptPolicy) main.pg{background:#fff}}
 body:has(#ptPolicy){background:#dbecf3!important}body:has(#ptPolicy) main.pg{display:flow-root}
+
+/* search results in the Policytrack blue */
+body:has(#ptResults){background:#dbecf3!important}
+body:has(#ptResults) main.pg{display:flow-root;padding-bottom:56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .38 0 0 0 0 .58 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E") repeat,#dbecf3}
+body:has(#ptResults) .pt-eyebrow{color:#154a73}
+body:has(#ptResults) .pr-bar{background:#f6fafc;border-top-color:#154a73}
+body:has(#ptResults) .pr-bar select,body:has(#ptResults) .pr-bar input{border-color:#9ec5d6}
+body:has(#ptResults) .pr-bar input:focus,body:has(#ptResults) .pr-bar select:focus{border-color:#154a73}
+body:has(#ptResults) .pr-chip{border-color:#9ec5d6}
+body:has(#ptResults) .pr-chip i{color:#154a73}
+body:has(#ptResults) .pr-card,body:has(#ptResults) .pr-empty{background:#f6fafc}
+body:has(#ptResults) .pr-card:hover{border-left-color:#154a73}
+body:has(#ptResults) .pr-card .meta,body:has(#ptResults) .pr-card .meta span+span::before,body:has(#ptResults) .pr-card mark{color:#154a73}
+body:has(#ptResults) .pr-more{border-color:#154a73;color:#154a73}
+body:has(#ptResults) .pr-more:hover{background:#154a73;color:#fff}
+body:has(#ptResults) .pr-empty .try a{border-color:#9ec5d6}
+body:has(#ptResults) .pt-dd{background:#f6fafc;border:1px solid #9ec5d6;border-top:2px solid #154a73}
+body:has(#ptResults) .pt-dd .hd,body:has(#ptResults) .pt-dd mark{color:#154a73}
+body:has(#ptResults) .pt-dd a.it.hl,body:has(#ptResults) .pt-dd a.it:hover,body:has(#ptResults) .pt-dd .ft:hover{background:#dbecf3}
+body:has(#ptResults) .pt-dd .ft{border-top-color:#9ec5d6;color:#154a73}
+.pr-card .meta{justify-content:flex-start}
