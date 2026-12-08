@@ -145,53 +145,47 @@ header form.psearch input::placeholder{color:#2e3e41;opacity:.6}
 
 *,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
 
-/* detail page: card + section menu left, one panel right, blue */
-body:has(#ptPolicy),body:has(#ptPolicy) main.pg{background:#dbecf3}
-.pd-body{grid-template-columns:340px minmax(0,1fr);gap:28px;margin:22px 0 56px}
-.pd-side{display:grid;gap:16px;min-width:0}
-.pd-top{display:block;margin:0;padding:24px;background:#f6fafc;border:0}
-.pd-head{display:flex;gap:14px;align-items:flex-start}
-.pd-emb{flex:none;width:48px;height:48px;background:#dbecf3}.pd-emb svg{width:24px;height:24px;fill:none;stroke:#154a73;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pd-top h1{margin:0;min-width:0;font:700 21px/27px "Cabinet Grotesk",sans-serif}
-p.pd-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin:16px 0 12px;font:400 15px/22px Literata,serif;color:#2e3e41}
-p.pd-meta b{font:700 15px "Cabinet Grotesk",sans-serif;color:#000}
-.pd-chip{display:inline-block;padding:6px 12px;border:1px solid #9ec5d6;font:700 13px "Cabinet Grotesk",sans-serif;color:#154a73}
-.pd-act{margin-top:18px;gap:8px}.pd-act .pd-btn{flex:1;justify-content:center;height:40px;padding:0 12px;font-size:14px}.pd-act .pd-btn:first-child{flex:1 1 100%}
-.pd-btn.o{color:#154a73;border-color:#154a73}.pd-btn.o:hover{background:#154a73;color:#fff}
-.pd-nav{position:static;background:#f6fafc;padding:18px 14px;min-width:0}
-.pd-nav h3{color:#154a73;padding:0 8px 12px;border-bottom:1px solid #d3e6ee}
-.pd-nav ol{border:0}
-.pd-nav a{display:flex;align-items:center;gap:12px;margin:0;padding:8px;border:1px solid transparent;font-weight:500}
-.pd-nav a i{flex:none;display:grid;place-items:center;width:32px;height:32px;border:1px dashed #9ec5d6}
-.pd-nav a i svg{width:17px;height:17px;fill:none;stroke:#154a73;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pd-nav a.on{border-color:#154a73;color:#000;font-weight:700}.pd-nav a.on i{border-style:solid;border-color:#154a73}
-.pd-main{min-width:0}
-.pd-sec{display:none;margin:0 0 18px;padding:30px 36px;background:#f6fafc}.pd-sec.on{display:block}
-.pd-sec h2{color:#154a73;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid #d3e6ee}.pd-sec h2 svg{stroke:#154a73}
-.pd-card{background:none;padding:0}.pd-card li::marker,.pd-q .n,.pd-q .c{color:#154a73}
-.pd-q{background:#e6f1f6}.pd-q .a p{border-top-color:#c3dce7}
-.pd-note{margin:0}
-.pd-rel{background:#c9e0ea}.pd-rel .pr-card{background:#f6fafc}.pd-rel .pt-eyebrow{color:#154a73}
-@media(max-width:1000px){
-.pd-body{grid-template-columns:minmax(0,1fr);gap:16px}
-.pd-side{display:contents}
-.pd-nav{position:sticky;top:0;z-index:20;margin:0 -16px;padding:10px 16px;background:#dbecf3;border-bottom:1px solid #c3dce7}
-.pd-nav ol{display:flex}
-.pd-nav a{padding:8px 14px;border:1px solid #9ec5d6;background:#f6fafc}.pd-nav a i{display:none}
-.pd-nav a.on{background:#154a73;border-color:#154a73;color:#fff}
-}
-@media(max-width:600px){.pd-top{padding:18px}.pd-sec{padding:22px 18px}}
-@media print{.pd-sec{display:block}.pd-body{display:block}}
+/* detail page in the officer (Bureautrack) page style */
+.pd-body{grid-template-columns:360px minmax(0,1fr);gap:32px;margin:30px 0 56px;align-items:stretch}
+.pd-side{min-width:0}
+.pd-top{display:block;margin:0;padding:44px 28px;background:#b9dde6;border:0;text-align:center}
+.pd-emb{display:flex;align-items:center;justify-content:center;width:120px;height:120px;margin:0 auto 20px;background:#fff;border-radius:50%}
+.pd-emb svg{width:52px;height:52px;fill:none;stroke:#1b6698;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pd-top h1{margin:0;font:500 26px/33px "Cabinet Grotesk",sans-serif}
+p.pd-meta{display:flex;flex-wrap:wrap;justify-content:center;margin:14px 0 0;font:500 14px/20px "Cabinet Grotesk",sans-serif}
+p.pd-meta span+span{border-left:1px solid #8fb4bf;margin-left:10px;padding-left:10px}
+p.pd-chip{margin:20px 0 0;padding-top:20px;border-top:1px solid #8fb4bf;font:500 16px/22px "Cabinet Grotesk",sans-serif}
+.pd-act{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}.pd-act .pd-btn{flex:1;justify-content:center;height:42px;padding:0 12px;font-size:14px}.pd-act .pd-btn:first-child{flex:1 1 100%}
 .pd-btn svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-body:has(#ptPolicy) .sh h2{color:#154a73!important}
-.pd-fh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;font:700 13px "Cabinet Grotesk",sans-serif;letter-spacing:1.2px;color:#154a73}
-.pd-fh button{border:1px solid #154a73;background:none;color:#154a73;padding:9px 16px;font:700 14px "Cabinet Grotesk",sans-serif;cursor:pointer}
-.pd-fh button:hover{background:#154a73;color:#fff}
-@media print{.pd-fh{display:none}}
-/* suggestions in the page's blue on the Policytrack home and detail pages */
-body:has(#ptField) .pt-dd,body:has(#ptPolicy) .pt-dd{background:#f6fafc;border:1px solid #9ec5d6;border-top:2px solid #154a73}
-body:has(#ptField) .pt-dd .hd,body:has(#ptPolicy) .pt-dd .hd,body:has(#ptField) .pt-dd mark,body:has(#ptPolicy) .pt-dd mark{color:#154a73}
-body:has(#ptField) .pt-dd a.it,body:has(#ptPolicy) .pt-dd a.it{border-top:1px solid #d3e6ee}
-body:has(#ptField) .pt-dd a.it.hl,body:has(#ptField) .pt-dd a.it:hover,body:has(#ptPolicy) .pt-dd a.it.hl,body:has(#ptPolicy) .pt-dd a.it:hover{background:#dbecf3}
-body:has(#ptField) .pt-dd .ft,body:has(#ptPolicy) .pt-dd .ft{border-top-color:#9ec5d6;color:#154a73}
-body:has(#ptField) .pt-dd .ft:hover,body:has(#ptPolicy) .pt-dd .ft:hover{background:#dbecf3}
+.pd-nav{position:sticky;top:96px;margin:24px 0 0;border-left:3px solid #93402f;padding:4px 0 4px 20px;min-width:0}
+.pd-nav h3{margin:0 0 8px}
+.pd-nav ol{border:0}
+.pd-nav a{display:flex;align-items:center;gap:10px;margin:0;padding:5px 0;border:0;font:500 15px/20px "Cabinet Grotesk",sans-serif}
+.pd-nav a i{display:flex;flex:none}.pd-nav a i svg{width:16px;height:16px;fill:none;stroke:#93402f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pd-nav a.on{color:#93402f;font-weight:700}
+.pd-main{min-width:0}
+.pd-sec{margin:0 0 34px;scroll-margin-top:100px}
+.pd-card{background:#f4dcd7;padding:26px 28px}
+.pd-note{margin:0}
+.pd-fh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;font:700 13px "Cabinet Grotesk",sans-serif;letter-spacing:1.2px;color:#93402f}
+.pd-fh button{border:1px solid #93402f;background:none;color:#93402f;padding:9px 16px;font:700 14px "Cabinet Grotesk",sans-serif;cursor:pointer}
+.pd-fh button:hover{background:#93402f;color:#fff}
+@media(max-width:1000px){
+.pd-body{grid-template-columns:minmax(0,1fr);gap:20px}
+.pd-side{display:contents}
+.pd-act{margin:-8px 0 0}
+.pd-nav{top:0;z-index:20;margin:0 -16px;padding:10px 16px;border:0;border-bottom:1px solid #e8b6ad;background:#f9edeb}
+.pd-nav h3{display:none}.pd-nav ol{display:flex}
+.pd-nav a{padding:9px 14px;border:1px solid #d6aaa3;background:#fff}.pd-nav a i{display:none}
+.pd-nav a.on{background:#93402f;border-color:#93402f;color:#fff}
+.pd-sec{scroll-margin-top:130px}
+}
+@media(max-width:600px){.pd-top{padding:30px 18px}.pd-card{padding:20px 18px}}
+@media print{.pd-body{display:block}.pd-fh{display:none}}
+/* suggestions in the page's blue on the Policytrack home */
+body:has(#ptField) .pt-dd{background:#f6fafc;border:1px solid #9ec5d6;border-top:2px solid #154a73}
+body:has(#ptField) .pt-dd .hd,body:has(#ptField) .pt-dd mark{color:#154a73}
+body:has(#ptField) .pt-dd a.it{border-top:1px solid #d3e6ee}
+body:has(#ptField) .pt-dd a.it.hl,body:has(#ptField) .pt-dd a.it:hover,body:has(#ptField) .pt-dd .ft:hover{background:#dbecf3}
+body:has(#ptField) .pt-dd .ft{border-top-color:#9ec5d6;color:#154a73}
+header.pd-top{position:static!important;top:auto!important;z-index:auto!important;transform:none!important}
