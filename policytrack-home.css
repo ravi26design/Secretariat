@@ -407,3 +407,6 @@ section.pth-sec:nth-of-type(1) h2{max-width:none;font-size:clamp(22px,2.4vw,32px
 
 /* scope menu: white like the rest of the bar */
 .pth-hero .pth-for2,.pth-hero .pth-for2:hover,.pth-hero .pth-for2:focus-within{background:#fff}
+
+/* no line between How to use and What is inside */
+section.pth-sec + section.pth-sec:not([style])::before{display:none}
