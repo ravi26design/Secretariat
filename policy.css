@@ -189,3 +189,26 @@ body:has(#ptField) .pt-dd a.it{border-top:1px solid #d3e6ee}
 body:has(#ptField) .pt-dd a.it.hl,body:has(#ptField) .pt-dd a.it:hover,body:has(#ptField) .pt-dd .ft:hover{background:#dbecf3}
 body:has(#ptField) .pt-dd .ft{border-top-color:#9ec5d6;color:#154a73}
 header.pd-top{position:static!important;top:auto!important;z-index:auto!important;transform:none!important}
+
+/* detail page colours match the Policytrack home */
+body:has(#ptPolicy) main.pg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .38 0 0 0 0 .58 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E") repeat,#dbecf3}
+body:has(#ptPolicy) .pd-top{background:#f6fafc}
+body:has(#ptPolicy) .pd-emb{background:#dbecf3}body:has(#ptPolicy) .pd-emb svg{stroke:#154a73}
+body:has(#ptPolicy) p.pd-meta span+span,body:has(#ptPolicy) p.pd-chip{border-color:#9ec5d6}
+body:has(#ptPolicy) .pd-btn.o{color:#154a73;border-color:#154a73}body:has(#ptPolicy) .pd-btn.o:hover{background:#154a73;color:#fff}
+body:has(#ptPolicy) .pd-nav{border-left-color:#154a73}body:has(#ptPolicy) .pd-nav h3,body:has(#ptPolicy) .pd-nav a.on{color:#154a73}body:has(#ptPolicy) .pd-nav a i svg{stroke:#154a73}
+body:has(#ptPolicy) .pd-sec h2{color:#154a73}body:has(#ptPolicy) .pd-sec h2 svg{stroke:#154a73}
+body:has(#ptPolicy) .pd-card,body:has(#ptPolicy) .pd-q{background:#f6fafc}
+body:has(#ptPolicy) .pd-card li::marker,body:has(#ptPolicy) .pd-q .n,body:has(#ptPolicy) .pd-q .c,body:has(#ptPolicy) .pd-fh{color:#154a73}
+body:has(#ptPolicy) .pd-q .a p{border-top-color:#c3dce7}
+body:has(#ptPolicy) .pd-fh button{border-color:#154a73;color:#154a73}body:has(#ptPolicy) .pd-fh button:hover{background:#154a73;color:#fff}
+body:has(#ptPolicy) .pd-rel{background:#c9e0ea}body:has(#ptPolicy) .pd-rel .pr-card{background:#f6fafc}body:has(#ptPolicy) .pd-rel .pt-eyebrow{color:#154a73}
+body:has(#ptPolicy) .oapp{background:#c9e0ea!important}body:has(#ptPolicy) .oapp::before{display:none}body:has(#ptPolicy) .oapp h2{color:#154a73!important}
+body:has(#ptPolicy) .sh h2,body:has(#ptPolicy) .pp-h h2{color:#154a73!important}body:has(#ptPolicy) .pp-h{border-top-color:#154a73}
+body:has(#ptPolicy) .pt-dd{background:#f6fafc;border:1px solid #9ec5d6;border-top:2px solid #154a73}
+body:has(#ptPolicy) .pt-dd .hd,body:has(#ptPolicy) .pt-dd mark{color:#154a73}
+body:has(#ptPolicy) .pt-dd a.it.hl,body:has(#ptPolicy) .pt-dd a.it:hover,body:has(#ptPolicy) .pt-dd .ft:hover{background:#dbecf3}
+body:has(#ptPolicy) .pt-dd .ft{border-top-color:#9ec5d6;color:#154a73}
+@media(max-width:1000px){body:has(#ptPolicy) .pd-nav{background:#dbecf3;border-bottom-color:#c3dce7}body:has(#ptPolicy) .pd-nav a{border-color:#9ec5d6;background:#f6fafc}body:has(#ptPolicy) .pd-nav a.on{background:#154a73;border-color:#154a73;color:#fff}}
+@media print{body:has(#ptPolicy) main.pg{background:#fff}}
+body:has(#ptPolicy){background:#dbecf3!important}body:has(#ptPolicy) main.pg{display:flow-root}
