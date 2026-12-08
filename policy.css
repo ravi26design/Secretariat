@@ -144,3 +144,43 @@ header form.psearch input::placeholder{color:#2e3e41;opacity:.6}
 @media(max-width:900px){header form.psearch{width:100%;flex:1 1 100%;height:48px}header form.psearch .ps-geo{width:118px;padding-left:16px;margin-right:12px}}
 
 *,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+
+/* detail page: card + section menu left, one panel right, blue */
+body:has(#ptPolicy),body:has(#ptPolicy) main.pg{background:#dbecf3}
+.pd-body{grid-template-columns:340px minmax(0,1fr);gap:28px;margin:22px 0 56px}
+.pd-side{display:grid;gap:16px;min-width:0}
+.pd-top{display:block;margin:0;padding:24px;background:#f6fafc;border:0}
+.pd-head{display:flex;gap:14px;align-items:flex-start}
+.pd-emb{flex:none;width:48px;height:48px;background:#dbecf3}.pd-emb svg{width:24px;height:24px;fill:none;stroke:#154a73;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pd-top h1{margin:0;min-width:0;font:700 21px/27px "Cabinet Grotesk",sans-serif}
+p.pd-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin:16px 0 12px;font:400 15px/22px Literata,serif;color:#2e3e41}
+p.pd-meta b{font:700 15px "Cabinet Grotesk",sans-serif;color:#000}
+.pd-chip{display:inline-block;padding:6px 12px;border:1px solid #9ec5d6;font:700 13px "Cabinet Grotesk",sans-serif;color:#154a73}
+.pd-act{margin-top:18px;gap:8px}.pd-act .pd-btn{flex:1;justify-content:center;height:40px;padding:0 12px;font-size:14px}.pd-act .pd-btn:first-child{flex:1 1 100%}
+.pd-btn.o{color:#154a73;border-color:#154a73}.pd-btn.o:hover{background:#154a73;color:#fff}
+.pd-nav{position:static;background:#f6fafc;padding:18px 14px;min-width:0}
+.pd-nav h3{color:#154a73;padding:0 8px 12px;border-bottom:1px solid #d3e6ee}
+.pd-nav ol{border:0}
+.pd-nav a{display:flex;align-items:center;gap:12px;margin:0;padding:8px;border:1px solid transparent;font-weight:500}
+.pd-nav a i{flex:none;display:grid;place-items:center;width:32px;height:32px;border:1px dashed #9ec5d6}
+.pd-nav a i svg{width:17px;height:17px;fill:none;stroke:#154a73;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pd-nav a.on{border-color:#154a73;color:#000;font-weight:700}.pd-nav a.on i{border-style:solid;border-color:#154a73}
+.pd-main{min-width:0}
+.pd-sec{display:none;margin:0 0 18px;padding:30px 36px;background:#f6fafc}.pd-sec.on{display:block}
+.pd-sec h2{color:#154a73;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid #d3e6ee}.pd-sec h2 svg{stroke:#154a73}
+.pd-card{background:none;padding:0}.pd-card li::marker,.pd-q .n,.pd-q .c{color:#154a73}
+.pd-q{background:#e6f1f6}.pd-q .a p{border-top-color:#c3dce7}
+.pd-note{margin:0}
+.pd-rel{background:#c9e0ea}.pd-rel .pr-card{background:#f6fafc}.pd-rel .pt-eyebrow{color:#154a73}
+@media(max-width:1000px){
+.pd-body{grid-template-columns:minmax(0,1fr);gap:16px}
+.pd-side{display:contents}
+.pd-nav{position:sticky;top:0;z-index:20;margin:0 -16px;padding:10px 16px;background:#dbecf3;border-bottom:1px solid #c3dce7}
+.pd-nav ol{display:flex}
+.pd-nav a{padding:8px 14px;border:1px solid #9ec5d6;background:#f6fafc}.pd-nav a i{display:none}
+.pd-nav a.on{background:#154a73;border-color:#154a73;color:#fff}
+}
+@media(max-width:600px){.pd-top{padding:18px}.pd-sec{padding:22px 18px}}
+@media print{.pd-sec{display:block}.pd-body{display:block}}
+.pd-btn svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body:has(#ptPolicy) .sh h2{color:#154a73!important}

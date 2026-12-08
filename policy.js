@@ -293,10 +293,10 @@
       var pdfUrl = p.pdf ? "https://api.thesecretariat.in/the-secretariat-api/public/file/download-content-attachment?fileId=" + encodeURIComponent(p.pdf) : "";
       var h = "";
       h += '<nav class="pt-crumb" aria-label="Breadcrumb"><a href="policytrack.html">Policytrack</a><span class="sep">›</span><a href="' + resultsUrl("", geoLabel(p.geo) === "Centre" ? "Centre" : p.geo.split(",")[0].trim()) + '">' + esc(geoLabel(p.geo)) + '</a><span class="sep">›</span><span class="cur">' + esc(p.name) + "</span></nav>";
-      h += '<header class="pd-top"><div class="pd-emb"><svg viewBox="0 0 48 48" fill="none" stroke="#2e3e41" stroke-width="1.6" aria-hidden="true"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="3"/>' + (function () { var s = ""; for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6; s += '<path d="M' + (24 + 3 * Math.cos(a)).toFixed(1) + " " + (24 + 3 * Math.sin(a)).toFixed(1) + "L" + (24 + 14 * Math.cos(a)).toFixed(1) + " " + (24 + 14 * Math.sin(a)).toFixed(1) + '"/>'; } return s; })() + '</svg><span lang="hi">सत्यमेव जयते</span></div>';
-      h += '<div><h1>' + esc(p.name) + '</h1><div class="pd-meta"><div><small>Year</small><b>' + esc(p.year) + "</b></div><div><small>Geography</small><b>" + esc(geoLabel(p.geo)) + "</b></div><div><small>Document Type</small><b>" + esc(p.type) + "</b></div><div><small>Sector</small><b>" + esc(p.sector || "–") + "</b></div></div>";
-      h += '<div class="pd-act">' + (pdfUrl ? '<a class="pd-btn" href="' + pdfUrl + '" target="_blank" rel="noopener">' + svgIcon("M12 3v12M7 10l5 5 5-5M5 21h14") + "Original document</a>" : "") + '<button class="pd-btn o" id="pdCopy" type="button">' + svgIcon("M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1") + 'Copy link</button><button class="pd-btn o" id="pdPrint" type="button">' + svgIcon("M7 9V3h10v6M7 17H5v-6h14v6h-2M7 14h10v7H7z") + "Print</button></div></div></header>";
-      h += '<div class="pd-body"><aside class="pd-nav" aria-label="Sections"><h3>Sections</h3><ol>' + secs.map(function (s) { return '<li><a href="#pd-' + s[0] + '" data-s="' + s[0] + '">' + s[1] + "</a></li>"; }).join("") + "</ol></aside><div class=\"pd-main\">";
+      h += '<div class="pd-body"><div class="pd-side"><header class="pd-top"><div class="pd-head"><span class="pd-emb">' + svgIcon("M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18") + '</span><h1>' + esc(p.name) + "</h1></div>";
+      h += '<p class="pd-meta"><span><b>Year</b> ' + esc(p.year) + "</span><span><b>Geography</b> " + esc(geoLabel(p.geo)) + "</span><span><b>Document Type</b> " + esc(p.type) + "</span></p>" + (p.sector ? '<span class="pd-chip">' + esc(p.sector) + "</span>" : "");
+      h += '<div class="pd-act">' + (pdfUrl ? '<a class="pd-btn" href="' + pdfUrl + '" target="_blank" rel="noopener">' + svgIcon("M12 3v12M7 10l5 5 5-5M5 21h14") + "Original document</a>" : "") + '<button class="pd-btn o" id="pdCopy" type="button">' + svgIcon("M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1") + 'Copy link</button><button class="pd-btn o" id="pdPrint" type="button">' + svgIcon("M7 9V3h10v6M7 17H5v-6h14v6h-2M7 14h10v7H7z") + "Print</button></div></header>";
+      h += '<aside class="pd-nav" aria-label="Sections"><h3>Sections</h3><ol>' + secs.map(function (s) { return '<li><a href="#pd-' + s[0] + '" data-s="' + s[0] + '"><i>' + svgIcon(s[2]) + "</i>" + (s[0] === "faq" ? "Frequently Asked Questions" : s[1]) + "</a></li>"; }).join("") + '</ol></aside></div><div class="pd-main">';
       secs.forEach(function (s) {
         h += '<section class="pd-sec" id="pd-' + s[0] + '"><h2>' + svgIcon(s[2]) + s[1] + "</h2>";
         if (s[0] === "document") {
@@ -322,33 +322,23 @@
         else { var t = document.createElement("textarea"); t.value = u; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); toast("Link copied"); } catch (e) { toast("Copy failed"); } t.remove(); }
       });
       $("#pdPrint", app).addEventListener("click", function () { window.print(); });
-      $$(".pd-nav a", app).forEach(function (a) {
-        a.addEventListener("click", function (e) {
-          e.preventDefault();
-          var t = document.getElementById("pd-" + a.dataset.s);
-          if (t) { t.scrollIntoView({ behavior: "smooth", block: "start" }); try { history.replaceState(null, "", "#pd-" + a.dataset.s); } catch (er) {} }
+      // one section at a time
+      var links = {}; $$(".pd-nav a", app).forEach(function (a) { links[a.dataset.s] = a; });
+      function show(id) {
+        if (!links[id]) id = secs[0][0];
+        $$(".pd-sec", app).forEach(function (x) { x.classList.toggle("on", x.id === "pd-" + id); });
+        Object.keys(links).forEach(function (k) { links[k].classList.toggle("on", k === id); if (k === id) links[k].setAttribute("aria-current", "true"); else links[k].removeAttribute("aria-current"); });
+        if (innerWidth <= 1000) { var ol = links[id].closest("ol"); ol.scrollTo({ left: links[id].parentNode.offsetLeft - ol.offsetLeft - 16, behavior: "smooth" }); }
+      }
+      Object.keys(links).forEach(function (k) {
+        links[k].addEventListener("click", function (e) {
+          e.preventDefault(); show(k);
+          try { history.replaceState(null, "", "#pd-" + k); } catch (er) {}
+          var m = $(".pd-main", app), off = innerWidth <= 1000 ? 80 : 110;
+          if (m.getBoundingClientRect().top < off) window.scrollTo({ top: m.getBoundingClientRect().top + scrollY - off, behavior: "smooth" });
         });
       });
-      // scroll spy
-      var links = {}; $$(".pd-nav a", app).forEach(function (a) { links[a.dataset.s] = a; });
-      function setOn(id) {
-        Object.keys(links).forEach(function (k) { links[k].classList.toggle("on", k === id); });
-        var cur = links[id];
-        if (cur && innerWidth <= 1000) { var ol = cur.closest("ol"); ol.scrollTo({ left: cur.offsetLeft - 16, behavior: "smooth" }); }
-      }
-      setOn(secs[0][0]);
-      var secEls = $$(".pd-sec", app), ticking = false;
-      function spy() {
-        ticking = false;
-        var cur = secEls[0].id.slice(3);
-        secEls.forEach(function (x) { if (x.getBoundingClientRect().top <= 160) cur = x.id.slice(3); });
-        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = secEls[secEls.length - 1].id.slice(3);
-        setOn(cur);
-      }
-      window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
-      window.addEventListener("resize", spy);
-      spy();
-      if (location.hash && /^#pd-[a-z]+$/.test(location.hash)) { var t = document.querySelector(location.hash); if (t) setTimeout(function () { t.scrollIntoView(); }, 50); }
+      show(location.hash.replace("#pd-", ""));
     }
   }
 
