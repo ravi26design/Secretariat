@@ -233,3 +233,12 @@ body:has(#ptResults) .pt-dd .hd,body:has(#ptResults) .pt-dd mark{color:#154a73}
 body:has(#ptResults) .pt-dd a.it.hl,body:has(#ptResults) .pt-dd a.it:hover,body:has(#ptResults) .pt-dd .ft:hover{background:#dbecf3}
 body:has(#ptResults) .pt-dd .ft{border-top-color:#9ec5d6;color:#154a73}
 .pr-card .meta{justify-content:flex-start}
+
+/* cards as on the Policytrack home: translucent blue, no top line */
+body:has(#ptResults) .pr-bar,body:has(#ptResults) .pr-card,body:has(#ptResults) .pr-empty,
+body:has(#ptPolicy) .pd-top,body:has(#ptPolicy) .pd-card,body:has(#ptPolicy) .pd-q,body:has(#ptPolicy) .pd-rel .pr-card{background:rgba(27,102,152,.24)}
+body:has(#ptResults) .pr-bar{border-top:0}
+body:has(#ptResults) .pr-card p{color:#1d2b2e}
+body:has(#ptPolicy) .pd-emb{background:#f6fafc}
+body:has(#ptPolicy) p.pd-meta span+span,body:has(#ptPolicy) p.pd-chip,body:has(#ptPolicy) .pd-q .a p{border-color:rgba(21,74,115,.3)}
+@media print{body:has(#ptPolicy) .pd-card{background:#fff}}
