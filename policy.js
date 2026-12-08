@@ -281,7 +281,12 @@
       document.title = "Policy not found – Policytrack – The Secretariat";
     }
     if (!/^[a-z0-9\-]+$/i.test(slug)) { miss(); return; }
-    fetch("policies/" + slug + ".json").then(function (r) { if (!r.ok) throw new Error("nf"); return r.json(); }).then(render).catch(function () { miss(); });
+    // a script tag, not fetch, so it also works when the page is opened from a folder
+    var data = document.createElement("script");
+    data.src = "policies/" + slug + ".js";
+    data.onload = function () { if (window.TS_POLICY) render(window.TS_POLICY); else miss(); };
+    data.onerror = function () { miss(); };
+    document.head.appendChild(data);
 
     function render(p) {
       document.title = (p.name.indexOf(p.year) > -1 ? p.name : p.name + " " + p.year) + " – " + geoLabel(p.geo) + " – Policytrack – The Secretariat";
