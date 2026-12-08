@@ -184,3 +184,7 @@ p.pd-meta b{font:700 15px "Cabinet Grotesk",sans-serif;color:#000}
 @media print{.pd-sec{display:block}.pd-body{display:block}}
 .pd-btn svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 body:has(#ptPolicy) .sh h2{color:#154a73!important}
+.pd-fh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;font:700 13px "Cabinet Grotesk",sans-serif;letter-spacing:1.2px;color:#154a73}
+.pd-fh button{border:1px solid #154a73;background:none;color:#154a73;padding:9px 16px;font:700 14px "Cabinet Grotesk",sans-serif;cursor:pointer}
+.pd-fh button:hover{background:#154a73;color:#fff}
+@media print{.pd-fh{display:none}}

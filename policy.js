@@ -302,6 +302,7 @@
         if (s[0] === "document") {
           h += '<div class="pd-card pd-doc"><p>' + (pdfUrl ? "Read the original government document for authoritative wording before relying on any detail." : "The original document is not available for this policy.") + "</p>" + (pdfUrl ? '<a class="pd-btn" href="' + pdfUrl + '" target="_blank" rel="noopener">' + svgIcon("M12 3v12M7 10l5 5 5-5M5 21h14") + "Open PDF</a>" : "") + "</div>";
         } else if (s[0] === "faq") {
+          h += '<div class="pd-fh"><span>' + p.faq.length + (p.faq.length === 1 ? " QUESTION" : " QUESTIONS") + ' ANSWERED</span><button type="button" id="pdAll">Expand all</button></div>';
           h += '<div class="pd-faq">' + p.faq.map(function (f, i) {
             return '<div class="pd-q' + (i === 0 ? " open" : "") + '"><button type="button" aria-expanded="' + (i === 0) + '"><span class="n">' + ("0" + (i + 1)).slice(-2) + '</span><span class="t">' + esc(f.q) + '</span><span class="c"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="a"><p>' + esc(f.a) + "</p></div></div>";
           }).join("") + "</div>";
@@ -316,6 +317,17 @@
       app.innerHTML = '<div class="pt-wrap">' + h + "</div>" + (rel.length ? '<section class="pd-rel"><div class="pt-wrap"><div class="pt-eyebrow">MORE POLICIES' + (p.sector ? " IN " + esc(p.sector) : "") + '</div><div class="pr-list">' + rel.map(function (x) { return '<a class="pr-card" href="' + policyUrl(x.slug) + '"><div><div class="meta"><span>' + esc(x.year) + "</span><span>" + esc(geoLabel(x.geo)) + "</span></div><h2>" + esc(x.name) + "</h2></div></a>"; }).join("") + "</div></div></section>" : "");
 
       $$(".pd-q button", app).forEach(function (b) { b.addEventListener("click", function () { var q = b.parentNode, o = q.classList.toggle("open"); b.setAttribute("aria-expanded", o); }); });
+      var all = $("#pdAll", app), qs = $$(".pd-q", app);
+      function allLabel() { if (all) all.textContent = qs.every(function (q) { return q.classList.contains("open"); }) ? "Collapse all" : "Expand all"; }
+      if (all) {
+        all.addEventListener("click", function () {
+          var o = all.textContent === "Expand all";
+          qs.forEach(function (q) { q.classList.toggle("open", o); $("button", q).setAttribute("aria-expanded", o); });
+          allLabel();
+        });
+        qs.forEach(function (q) { $("button", q).addEventListener("click", function () { setTimeout(allLabel, 0); }); });
+        allLabel();
+      }
       $("#pdCopy", app).addEventListener("click", function () {
         var u = location.href;
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { toast("Link copied"); }, function () { toast("Copy failed"); });
