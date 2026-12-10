@@ -416,3 +416,6 @@ section.pth-sec:nth-of-type(1),section.pth-sec:nth-of-type(2){padding-bottom:0!i
 .pth-hero + .pth-sec{padding-top:40px!important}
 .pth-note{padding:32px 0 48px!important}
 main section.pth-sec:nth-of-type(3)::before{display:block!important}
+/* centre the divider between the cards and the app band */
+main section.pth-sec:nth-of-type(2){padding-bottom:var(--pg)!important}
+main section.pth-sec:nth-of-type(3){padding-top:var(--pg)!important}
