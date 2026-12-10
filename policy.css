@@ -255,3 +255,17 @@ p.pd-meta span,p.pd-meta span+span{display:flex;flex-direction:row;justify-conte
 p.pd-meta span:last-child{border-bottom:1px solid rgba(21,74,115,.3)}
 p.pd-meta small{flex:none;text-align:left;letter-spacing:1px}
 p.pd-chip{margin:0;padding-top:16px;border-top:0}
+
+/* section menu: a card with clear rows and a solid active row */
+@media(min-width:1001px){
+body:has(#ptPolicy) .pd-nav{margin-top:16px;padding:22px 14px 14px;border:0;background:rgba(27,102,152,.24)}
+body:has(#ptPolicy) .pd-nav h3{margin:0 8px 12px;padding:0 0 14px;border-bottom:1px solid rgba(21,74,115,.3);font:800 12px/16px "Cabinet Grotesk",sans-serif;letter-spacing:1.6px;color:#154a73}
+body:has(#ptPolicy) .pd-nav ol{display:grid;gap:2px}
+body:has(#ptPolicy) .pd-nav a{gap:14px;padding:10px 12px;font:500 16px/22px "Cabinet Grotesk",sans-serif;color:#1d2b2e;transition:background .15s,color .15s}
+body:has(#ptPolicy) .pd-nav a i{width:28px;height:28px;align-items:center;justify-content:center;background:rgba(246,250,252,.7)}
+body:has(#ptPolicy) .pd-nav a i svg{width:16px;height:16px;stroke:#154a73}
+body:has(#ptPolicy) .pd-nav a:hover{background:rgba(246,250,252,.55)}
+body:has(#ptPolicy) .pd-nav a.on{background:#154a73;color:#fff;font-weight:700}
+body:has(#ptPolicy) .pd-nav a.on i{background:rgba(255,255,255,.16)}
+body:has(#ptPolicy) .pd-nav a.on i svg{stroke:#fff}
+}
