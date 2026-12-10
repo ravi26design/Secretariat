@@ -249,3 +249,9 @@ p.pd-meta small{font:700 11px/14px "Cabinet Grotesk",sans-serif;letter-spacing:1
 p.pd-meta{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:0}
 p.pd-meta span+span{margin-left:0;padding-left:14px}
 p.pd-meta small{letter-spacing:.6px}
+/* label on the left, value on the right */
+p.pd-meta{display:block;margin:18px 0 0;text-align:left}
+p.pd-meta span,p.pd-meta span+span{display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;gap:16px;margin:0;padding:10px 0;border:0;border-top:1px solid rgba(21,74,115,.3);font:500 16px/22px "Cabinet Grotesk",sans-serif;text-align:right}
+p.pd-meta span:last-child{border-bottom:1px solid rgba(21,74,115,.3)}
+p.pd-meta small{flex:none;text-align:left;letter-spacing:1px}
+p.pd-chip{margin:0;padding-top:16px;border-top:0}
