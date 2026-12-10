@@ -282,3 +282,10 @@ body:has(#ptPolicy) p.pd-meta small{color:rgba(249,237,235,.78)}
 body:has(#ptPolicy) p.pd-chip{border:0}
 body:has(#ptPolicy) p.pd-meta span,body:has(#ptPolicy) p.pd-meta span+span,body:has(#ptPolicy) p.pd-meta span:last-child{border-color:rgba(249,237,235,.4)}
 body:has(#ptPolicy) p.pd-chip{border-color:rgba(249,237,235,.4)}
+.pd-note-d{display:none}
+@media(min-width:1001px){
+body:has(#ptPolicy) .pd-note-m{display:none}
+body:has(#ptPolicy) .pd-nav{max-height:calc(100vh - 116px);overflow-y:auto;scrollbar-width:none}
+body:has(#ptPolicy) .pd-note-d{display:block;margin:18px 8px 6px;padding-top:16px;border-top:1px solid rgba(21,74,115,.3);font:400 13px/19px "Cabinet Grotesk",sans-serif;color:#2e3e41}
+body:has(#ptPolicy) .pd-note-d b{display:block;color:#000;font-weight:500;margin-bottom:4px}
+}

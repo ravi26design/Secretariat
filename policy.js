@@ -299,7 +299,7 @@
       var h = "";
       h += '<div class="pd-body"><div class="pd-side"><header class="pd-top"><span class="pd-emb">' + svgIcon("M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18") + '</span><h1>' + esc(p.name) + "</h1>";
       h += '<p class="pd-meta"><span><small>Year</small>' + esc(p.year) + "</span><span><small>Geography</small>" + esc(geoLabel(p.geo)) + "</span><span><small>Document Type</small>" + esc(p.type) + "</span></p>" + (p.sector ? '<p class="pd-chip">' + esc(p.sector) + "</p>" : "") + "</header>";
-      h += '<aside class="pd-nav" aria-label="Sections"><h3>Sections</h3><ol>' + secs.map(function (s) { return '<li><a href="#pd-' + s[0] + '" data-s="' + s[0] + '"><i>' + svgIcon(s[2]) + "</i>" + (s[0] === "faq" ? "Frequently Asked Questions" : s[1]) + "</a></li>"; }).join("") + '</ol></aside></div><div class="pd-main">';
+      h += '<aside class="pd-nav" aria-label="Sections"><h3>Sections</h3><ol>' + secs.map(function (s) { return '<li><a href="#pd-' + s[0] + '" data-s="' + s[0] + '"><i>' + svgIcon(s[2]) + "</i>" + (s[0] === "faq" ? "Frequently Asked Questions" : s[1]) + "</a></li>"; }).join("") + '</ol>' + '<p class="pd-note pd-note-d"><b>Data source and disclaimer</b>Policy summaries are prepared from official government documents. Discrepancies in data from government sources may exist. Always refer to the original policy document for authoritative wording before relying on any detail.</p></aside></div><div class="pd-main">';
       secs.forEach(function (s) {
         h += '<section class="pd-sec" id="pd-' + s[0] + '"><h2>' + svgIcon(s[2]) + s[1] + "</h2>";
         if (s[0] === "document") {
@@ -315,7 +315,7 @@
         }
         h += "</section>";
       });
-      h += '<p class="pd-note"><b>Data source and disclaimer</b>Policy summaries are prepared from official government documents. Discrepancies in data from government sources may exist. Always refer to the original policy document for authoritative wording before relying on any detail.</p></div></div>';
+      h += '<p class="pd-note pd-note-m"><b>Data source and disclaimer</b>Policy summaries are prepared from official government documents. Discrepancies in data from government sources may exist. Always refer to the original policy document for authoritative wording before relying on any detail.</p></div></div>';
       var rel = IDX.filter(function (x) { return x.slug !== p.slug && (x.sector === p.sector || x.geo === p.geo); }).sort(function (a, b) { return (b.sector === p.sector) - (a.sector === p.sector) || b.year - a.year; }).slice(0, 3);
       app.innerHTML = '<div class="pt-wrap">' + h + "</div>" + (rel.length ? '<section class="pd-rel"><div class="pt-wrap"><div class="pt-eyebrow">MORE POLICIES' + (p.sector ? " IN " + esc(p.sector) : "") + '</div><div class="pr-list">' + rel.map(function (x) { return '<a class="pr-card" href="' + policyUrl(x.slug) + '"><div><div class="meta"><span>' + esc(x.year) + "</span><span>" + esc(geoLabel(x.geo)) + "</span></div><h2>" + esc(x.name) + "</h2></div></a>"; }).join("") + "</div></div></section>" : "");
 
