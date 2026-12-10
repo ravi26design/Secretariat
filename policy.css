@@ -242,3 +242,10 @@ body:has(#ptResults) .pr-card p{color:#1d2b2e}
 body:has(#ptPolicy) .pd-emb{background:#f6fafc}
 body:has(#ptPolicy) p.pd-meta span+span,body:has(#ptPolicy) p.pd-chip,body:has(#ptPolicy) .pd-q .a p{border-color:rgba(21,74,115,.3)}
 @media print{body:has(#ptPolicy) .pd-card{background:#fff}}
+
+p.pd-meta{align-items:flex-start}
+p.pd-meta span{display:flex;flex-direction:column;align-items:center;gap:2px}
+p.pd-meta small{font:700 11px/14px "Cabinet Grotesk",sans-serif;letter-spacing:1px;text-transform:uppercase;color:#2e3e41}
+p.pd-meta{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:0}
+p.pd-meta span+span{margin-left:0;padding-left:14px}
+p.pd-meta small{letter-spacing:.6px}
