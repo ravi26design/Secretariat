@@ -272,3 +272,11 @@ body:has(#ptPolicy) .pd-nav a.on i svg{stroke:#fff}
 @media(min-width:1001px){
 body:has(#ptPolicy) .pd-nav a i,body:has(#ptPolicy) .pd-nav a.on i{background:none}
 }
+
+/* policy card in the solid Policytrack blue */
+body:has(#ptPolicy) .pd-top{background:#1b6698}
+body:has(#ptPolicy) .pd-top h1,body:has(#ptPolicy) p.pd-chip{color:#fff}
+body:has(#ptPolicy) .pd-emb{background:#f6fafc}
+body:has(#ptPolicy) p.pd-meta span,body:has(#ptPolicy) p.pd-meta span:last-child{color:#fff;border-color:rgba(249,237,235,.4)}
+body:has(#ptPolicy) p.pd-meta small{color:rgba(249,237,235,.78)}
+body:has(#ptPolicy) p.pd-chip{border:0}
