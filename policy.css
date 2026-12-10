@@ -280,3 +280,5 @@ body:has(#ptPolicy) .pd-emb{background:#f6fafc}
 body:has(#ptPolicy) p.pd-meta span,body:has(#ptPolicy) p.pd-meta span:last-child{color:#fff;border-color:rgba(249,237,235,.4)}
 body:has(#ptPolicy) p.pd-meta small{color:rgba(249,237,235,.78)}
 body:has(#ptPolicy) p.pd-chip{border:0}
+body:has(#ptPolicy) p.pd-meta span,body:has(#ptPolicy) p.pd-meta span+span,body:has(#ptPolicy) p.pd-meta span:last-child{border-color:rgba(249,237,235,.4)}
+body:has(#ptPolicy) p.pd-chip{border-color:rgba(249,237,235,.4)}
