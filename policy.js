@@ -305,7 +305,6 @@
         if (s[0] === "document") {
           h += '<div class="pd-card pd-doc"><p>' + (pdfUrl ? "Read the original government document for authoritative wording before relying on any detail." : "The original document is not available for this policy.") + "</p>" + (pdfUrl ? '<a class="pd-btn" href="' + pdfUrl + '" target="_blank" rel="noopener">' + svgIcon("M12 3v12M7 10l5 5 5-5M5 21h14") + "Open PDF</a>" : "") + "</div>";
         } else if (s[0] === "faq") {
-          h += '<div class="pd-fh"><span>' + p.faq.length + (p.faq.length === 1 ? " QUESTION" : " QUESTIONS") + ' ANSWERED</span><button type="button" id="pdAll">Expand all</button></div>';
           h += '<div class="pd-faq">' + p.faq.map(function (f, i) {
             return '<div class="pd-q' + (i === 0 ? " open" : "") + '"><button type="button" aria-expanded="' + (i === 0) + '"><span class="n">' + ("0" + (i + 1)).slice(-2) + '</span><span class="t">' + esc(f.q) + '</span><span class="c"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="a"><p>' + esc(f.a) + "</p></div></div>";
           }).join("") + "</div>";
