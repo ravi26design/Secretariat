@@ -269,3 +269,6 @@ body:has(#ptPolicy) .pd-nav a.on{background:#154a73;color:#fff;font-weight:700}
 body:has(#ptPolicy) .pd-nav a.on i{background:rgba(255,255,255,.16)}
 body:has(#ptPolicy) .pd-nav a.on i svg{stroke:#fff}
 }
+@media(min-width:1001px){
+body:has(#ptPolicy) .pd-nav a i,body:has(#ptPolicy) .pd-nav a.on i{background:none}
+}
