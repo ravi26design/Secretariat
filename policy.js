@@ -56,6 +56,10 @@
     if (g && g !== "All") a.push("g=" + encodeURIComponent(g));
     return u + (a.length ? "?" + a.join("&") : "");
   }
+  function goUrl(q, g) {
+    if (q) { var r = search(q, g || "All"); if (r.length) return policyUrl(r[0].slug); }
+    return resultsUrl(q, g);
+  }
   function policyUrl(slug) { return "policy.html?slug=" + encodeURIComponent(slug); }
 
   /* ---------- typeahead ---------- */
@@ -130,7 +134,7 @@
     var inp = $("input", form), sel = $(".ps-geo", form);
     var P = new URLSearchParams(location.search);
     if (/policy-results/.test(location.pathname)) { var g = P.get("g"); if (g) sel.value = g; if (P.get("q")) inp.value = P.get("q"); }
-    function go() { location.href = resultsUrl(inp.value.trim(), sel.value); }
+    function go() { location.href = goUrl(inp.value.trim(), sel.value); }
     attach(inp, { anchor: form, geo: function () { return sel.value; }, submit: go });
     form.addEventListener("submit", function (e) { e.preventDefault(); go(); });
     sel.addEventListener("change", function () { if (inp.value.trim()) inp.dispatchEvent(new Event("input")); else if (/policy-results/.test(location.pathname)) go(); });
@@ -141,7 +145,7 @@
     var sel = $("#ptGeo"), inp = $("#ptQ"), btn = $("#ptGo");
     if (!sel || !inp) return;
     sel.innerHTML = '<option value="All">All</option><option value="Centre">Centre</option>' + STATES.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + "</option>"; }).join("");
-    function go() { location.href = resultsUrl(inp.value.trim(), sel.value); }
+    function go() { location.href = goUrl(inp.value.trim(), sel.value); }
     attach(inp, { anchor: $("#ptField"), geo: function () { return sel.value; }, submit: go });
     $("#ptForm").addEventListener("submit", function (e) { e.preventDefault(); go(); });
     if (btn) btn.addEventListener("click", function (e) { e.preventDefault(); go(); });
@@ -150,7 +154,7 @@
         e.preventDefault();
         var t = a.textContent.trim();
         if (STATES.indexOf(t) > -1) { sel.value = t; inp.value = ""; location.href = resultsUrl("", t); }
-        else { sel.value = "All"; inp.value = t; location.href = resultsUrl(t, "All"); }
+        else { sel.value = "All"; inp.value = t; location.href = goUrl(t, "All"); }
       });
     });
     sel.addEventListener("change", function () { if (inp.value.trim()) inp.dispatchEvent(new Event("input")); });
